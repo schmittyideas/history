@@ -1,0 +1,249 @@
+batch:
+  title: "Roman leaders: Sulla and Cinna"
+  requested: "Start adding Roman leaders, beginning with Sulla and Cinna"
+  date: 2026-12-26
+
+# Built from the English Wikipedia articles on Sulla (revision 1386993001), Lucius Cornelius Cinna (1382092062),
+# Sulla's civil war (1390983680), the Roman Republic (1393346226), and the battle, siege, treaty and place articles
+# cited below. The first batch on ancient Rome, so it sets the pattern: realm "Roman Republic", type Government
+# (elected or appointed offices), titles "Consul of Rome" and "Dictator of Rome", back-to-back years in one title row.
+#
+# Dates are BC years only (the format has no BC full dates); the day, where a source gives one, is in the note.
+#
+# Left out:
+# - Cinna's birth year: his article says only "some time before 130 BC". His birthplace is not given.
+# - Battle of Mount Tifata (83 BC): Wikipedia's civil war article puts Norbanus's stand at Canusium, some way from
+#   Tifata, so the place is unclear.
+# - The Battle of Sacriportus has no place: the articles say only "near Signia" and give no coordinates.
+# - Sulla's service under Marius, his praetorship and Cilicia: named in his coverage note.
+# - Marius, Mithridates VI, Octavius, Carbo and both men's families: not in the database, and not asked for here. The
+#   event notes name them, so they can be linked when they are added.
+# - Cinna's picture: the Commons file is an engraving "in the style of" an ancient bust, taken from a fan wiki, with a
+#   doubtful licence. The Munich bust often called Sulla is only "so-called", so Sulla has his grandson's coin instead.
+# - Realm countries: only those the Republic article dates. Spain, Greece, Tunisia and the rest need their own sources.
+
+sources:
+  - {key: wp-sulla, title: "Sulla (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sulla"}
+  - {key: wp-lucius-cornelius-cinna, title: "Lucius Cornelius Cinna (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lucius_Cornelius_Cinna"}
+  - {key: wp-roman-republic, title: "Roman Republic (Wikipedia)", url: "https://en.wikipedia.org/wiki/Roman_Republic"}
+  - {key: wp-sullas-civil-war, title: "Sulla's civil war (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sulla%27s_civil_war"}
+  - {key: wp-constitutional-reforms-of-sulla, title: "Constitutional reforms of Sulla (Wikipedia)", url: "https://en.wikipedia.org/wiki/Constitutional_reforms_of_Sulla"}
+  - {key: wp-battle-of-nola-89-bc, title: "Battle of Nola (89 BC) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Nola_(89_BC)"}
+  - {key: wp-march-on-rome-88-bc, title: "March on Rome (88 BC) (Wikipedia)", url: "https://en.wikipedia.org/wiki/March_on_Rome_(88_BC)"}
+  - {key: wp-siege-of-athens-and-piraeus, title: "Siege of Athens and Piraeus (87–86 BC) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Siege_of_Athens_and_Piraeus_(87%E2%80%9386_BC)"}
+  - {key: wp-battle-of-chaeronea-86-bc, title: "Battle of Chaeronea (86 BC) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Chaeronea_(86_BC)"}
+  - {key: wp-battle-of-orchomenus, title: "Battle of Orchomenus (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Orchomenus"}
+  - {key: wp-treaty-of-dardanos, title: "Treaty of Dardanos (Wikipedia)", url: "https://en.wikipedia.org/wiki/Treaty_of_Dardanos"}
+  - {key: wp-battle-of-sacriportus, title: "Battle of Sacriportus (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Sacriportus"}
+  - {key: wp-battle-of-the-colline-gate, title: "Battle of the Colline Gate (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_the_Colline_Gate"}
+  - {key: wp-porta-collina, title: "Porta Collina (Wikipedia)", url: "https://en.wikipedia.org/wiki/Porta_Collina"}
+  - {key: wp-nola, title: "Nola (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nola"}
+  - {key: wp-piraeus, title: "Piraeus (Wikipedia)", url: "https://en.wikipedia.org/wiki/Piraeus"}
+  - {key: wp-orchomenus-boeotia, title: "Orchomenus (Boeotia) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Orchomenus_(Boeotia)"}
+  - {key: wp-dardanus-city, title: "Dardanus (city) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dardanus_(city)"}
+  - {key: wp-brindisi, title: "Brindisi (Wikipedia)", url: "https://en.wikipedia.org/wiki/Brindisi"}
+  - {key: wp-pozzuoli, title: "Pozzuoli (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pozzuoli"}
+
+people:
+  - key: lucius-cornelius-sulla
+    name: Sulla
+    type: Government
+    roles: [general]
+    sex: male
+    born: -138
+    born_estimated: true
+    died: -78
+    realm: Roman Republic
+    prominence: 4
+    sitelinks: 68
+    sitelinks_on: 2026-12-26
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Q._Pompeius_Rufus%2C_denarius%2C_54_BC%2C_RRC_434-1_%28Sulla_only%29.jpg"
+    image_thumb: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Q._Pompeius_Rufus%2C_denarius%2C_54_BC%2C_RRC_434-1_%28Sulla_only%29.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Q._Pompeius_Rufus,_denarius,_54_BC,_RRC_434-1_(Sulla_only).jpg"
+    image_license: CC BY-SA 2.5
+    coverage: partly
+    coverage_note: "Article read: life dates, consulships, dictatorship, the march on Rome, the war with Mithridates, the civil war and the proscriptions. Not captured: his service under Marius against Jugurtha and the Cimbri, his praetorship and Cilicia, his five wives and children, and his reforms one by one."
+    note: "Lucius Cornelius Sulla, Roman general, twice consul, and dictator. He marched on Rome in 88 BC, beat Mithridates in Greece, won the civil war of 83-82 BC, killed his enemies by published lists, rewrote the constitution and then gave up power. The picture is a coin his grandson struck in 54 BC."
+    sources: [wp-sulla]
+
+  - key: lucius-cornelius-cinna
+    name: Cinna
+    type: Government
+    sex: male
+    died: -84
+    realm: Roman Republic
+    prominence: 3
+    sitelinks: 40
+    sitelinks_on: 2026-12-26
+    coverage: partly
+    coverage_note: "Article read: consulships, expulsion and capture of Rome, death at Ancona. Not captured: his Social War service, his wife Annia and three children (his daughter Cornelia married Julius Caesar), and the laws of his consulships."
+    note: "Lucius Cornelius Cinna, consul four years running, 87-84 BC, and Sulla's chief opponent. Driven out of Rome in 87 BC, he came back with an army and Marius and took the city. Born some time before 130 BC; killed by his own mutinous troops at Ancona."
+    sources: [wp-lucius-cornelius-cinna]
+
+realms:
+  - name: Roman Republic
+    region: Western Europe
+    country: Italy
+    from: -509
+    to: -27
+    countries:
+      - {country: Italy, note: "from the city of Rome outwards; the start date, 509 BC, is traditional"}
+      - {country: France, from: -121, note: "southern France at first (Gallia Narbonensis)"}
+    note: "From the overthrow of the Roman Kingdom, traditionally 509 BC, to 27 BC, when Octavian became Augustus."
+    sources: [wp-roman-republic]
+
+titles:
+  - {person: lucius-cornelius-sulla, title: Consul of Rome, realm: Roman Republic, from: -88, to: -88, note: "With Quintus Pompeius Rufus", sources: [wp-sulla]}
+  - {person: lucius-cornelius-sulla, title: "Proconsul, war against Mithridates", realm: Roman Republic, kind: military, from: -87, to: -84, note: "Declared a public enemy by Cinna's government in 87 BC, but kept his army", sources: [wp-sulla]}
+  - {person: lucius-cornelius-sulla, title: Dictator of Rome, realm: Roman Republic, from: -82, to: -80, to_estimated: true, note: "Appointed under the lex Valeria, without a time limit, to make laws and settle the republic. Resigned at the end of 81 or the start of 80 BC", sources: [wp-sulla, wp-constitutional-reforms-of-sulla]}
+  - {person: lucius-cornelius-sulla, title: Consul of Rome, realm: Roman Republic, from: -80, to: -80, note: "Second consulship, with Metellus Pius", sources: [wp-sulla]}
+  - {person: lucius-cornelius-cinna, title: Consul of Rome, realm: Roman Republic, from: -87, to: -84, note: "Four consulships in a row: with Gnaeus Octavius (87 BC), Marius and then Lucius Valerius Flaccus (86), and Gnaeus Papirius Carbo (85 and 84). The Senate removed him for part of 87 BC, then recognised him again", sources: [wp-lucius-cornelius-cinna]}
+
+places:
+  - {key: nola, name: Nola, kind: town, region: Campania, country: Italy, lat: 40.9261, lng: 14.5275, sources: [wp-nola]}
+  - {key: colline-gate-rome, name: Colline Gate, historical_name: Porta Collina, kind: city gate, city: Rome, region: Lazio, country: Italy, lat: 41.9073, lng: 12.4987, sources: [wp-porta-collina]}
+  - {key: piraeus, name: Piraeus, kind: harbour, region: Attica, country: Greece, lat: 37.943, lng: 23.6469, sources: [wp-piraeus]}
+  - {key: chaeronea-battlefield, name: Chaeronea battlefield, kind: battlefield, region: Boeotia, country: Greece, lat: 38.5011, lng: 22.8639, sources: [wp-battle-of-chaeronea-86-bc]}
+  - {key: orchomenus-boeotia, name: Orchomenus, kind: ancient town, region: Boeotia, country: Greece, lat: 38.483, lng: 22.983, sources: [wp-orchomenus-boeotia]}
+  - {key: dardanus, name: Dardanus, historical_name: Dardanos, kind: ancient town, city: Çanakkale, country: Turkey, lat: 40.1453, lng: 26.3953, sources: [wp-dardanus-city]}
+  - {key: brindisi, name: Brindisi, historical_name: Brundisium, kind: city, region: Apulia, country: Italy, lat: 40.633, lng: 17.933, sources: [wp-brindisi]}
+  - {key: pozzuoli, name: Pozzuoli, historical_name: Puteoli, kind: town, region: Campania, country: Italy, lat: 40.8444, lng: 14.0933, sources: [wp-pozzuoli]}
+
+events:
+  - key: battle-of-nola-89-bc
+    name: Battle of Nola
+    type: Battle
+    year: -89
+    place: nola
+    people: [{person: lucius-cornelius-sulla, role: victor}]
+    prominence: 2
+    note: "In the Social War, Sulla chased the Italian rebels of Lucius Cluentius from Pompeii to Nola and killed Cluentius before its walls. He was awarded the grass crown, Rome's highest military honour."
+    sources: [wp-battle-of-nola-89-bc, wp-sulla]
+  - key: sullas-march-on-rome-88-bc
+    name: Sulla's march on Rome
+    type: Coup
+    year: -88
+    month: 8
+    place: rome
+    people: [{person: lucius-cornelius-sulla, role: led the march}]
+    prominence: 4
+    note: "When Marius and the tribune Sulpicius took the command against Mithridates from him, the consul Sulla led his legions from Campania and seized Rome. Marius fled and Sulpicius was killed."
+    sources: [wp-march-on-rome-88-bc, wp-sulla]
+  - key: cinna-takes-rome-87-bc
+    name: Cinna and Marius take Rome
+    type: Civil war
+    year: -87
+    place: rome
+    people: [{person: lucius-cornelius-cinna, role: victor}]
+    prominence: 3
+    note: "The Bellum Octavianum. Driven out by his fellow consul Octavius, Cinna won over the army at Nola, joined Marius and besieged Rome until the Senate took him back as consul. Octavius was killed, other opponents were purged, and Sulla was declared a public enemy."
+    sources: [wp-lucius-cornelius-cinna]
+  - key: siege-of-athens-and-piraeus-87-bc
+    name: Siege of Athens and Piraeus
+    type: Siege
+    year: -87
+    end_year: -86
+    place: athens
+    places: [{place: piraeus, role: siege, note: "Archelaus held the port for Mithridates; Sulla burned it"}]
+    people: [{person: lucius-cornelius-sulla, role: victor}]
+    prominence: 3
+    note: "Sulla besieged Athens, which had sided with Mithridates of Pontus, and its port. The city was stormed and sacked on 1 March 86 BC."
+    sources: [wp-siege-of-athens-and-piraeus, wp-sulla]
+  - key: battle-of-chaeronea-86-bc
+    name: Battle of Chaeronea
+    type: Battle
+    year: -86
+    place: chaeronea-battlefield
+    people: [{person: lucius-cornelius-sulla, role: victor}]
+    prominence: 3
+    note: "Sulla routed the army of Mithridates under Archelaus, in the early summer."
+    sources: [wp-battle-of-chaeronea-86-bc, wp-sulla]
+  - key: battle-of-orchomenus-86-bc
+    name: Battle of Orchomenus
+    type: Battle
+    year: -86
+    place: orchomenus-boeotia
+    people: [{person: lucius-cornelius-sulla, role: victor}]
+    prominence: 2
+    note: "Later in the same year as Chaeronea, Sulla beat Archelaus again and ended Mithridates's invasion of Europe."
+    sources: [wp-battle-of-orchomenus, wp-sulla]
+  - key: treaty-of-dardanos-85-bc
+    name: Treaty of Dardanos
+    type: Treaty
+    year: -85
+    place: dardanus
+    people: [{person: lucius-cornelius-sulla, role: negotiated for Rome}]
+    prominence: 2
+    note: "Sulla met Mithridates VI in the autumn. The king gave up his conquests and paid 2,000 talents, which freed Sulla to turn on his enemies in Italy."
+    sources: [wp-treaty-of-dardanos, wp-sulla]
+  - key: mutiny-at-ancona-84-bc
+    name: Cinna killed by his own troops
+    type: Mutiny
+    year: -84
+    place: ancona
+    people: [{person: lucius-cornelius-cinna, role: killed}]
+    prominence: 3
+    note: "Early in the year Cinna began shipping an army across the Adriatic. The men still waiting at Ancona refused to board, mutinied and killed him."
+    sources: [wp-lucius-cornelius-cinna]
+  - key: sulla-lands-at-brundisium-83-bc
+    name: Sulla lands at Brundisium
+    type: Civil war
+    year: -83
+    place: brindisi
+    people: [{person: lucius-cornelius-sulla, role: led the landing}]
+    prominence: 2
+    note: "Sulla came back to Italy in the spring with five legions of veterans and took the port without a fight, opening the civil war."
+    sources: [wp-sulla, wp-sullas-civil-war]
+  - key: battle-of-sacriportus-82-bc
+    name: Battle of Sacriportus
+    type: Battle
+    year: -82
+    month: 4
+    people: [{person: lucius-cornelius-sulla, role: victor}]
+    prominence: 2
+    note: "Sulla beat the younger Marius near Signia, when five of Marius's cohorts changed sides. Marius was then besieged in Praeneste."
+    sources: [wp-battle-of-sacriportus, wp-sulla, wp-sullas-civil-war]
+  - key: battle-of-the-colline-gate-82-bc
+    name: Battle of the Colline Gate
+    type: Battle
+    year: -82
+    month: 11
+    place: colline-gate-rome
+    people: [{person: lucius-cornelius-sulla, role: victor}]
+    prominence: 4
+    note: "On 1 November, outside the walls of Rome, Sulla and Crassus beat the Samnites and Lucanians. The victory decided the civil war."
+    sources: [wp-battle-of-the-colline-gate, wp-sulla]
+  - key: sullan-proscriptions-82-bc
+    name: Sulla's proscriptions
+    type: Purge
+    year: -82
+    month: 11
+    place: rome
+    people: [{person: lucius-cornelius-sulla, role: ordered them}]
+    prominence: 3
+    note: "From 3 November Sulla published lists of enemies whom anyone could kill for a reward, and whose property was seized. About 1,500 nobles were condemned; some estimates put the dead as high as 9,000."
+    sources: [wp-sulla, wp-sullas-civil-war]
+
+moments:
+  - {person: lucius-cornelius-sulla, role: born, place: rome, year: -138, sources: [wp-sulla]}
+  - {person: lucius-cornelius-sulla, role: died, place: pozzuoli, year: -78, sources: [wp-sulla]}
+  - {person: lucius-cornelius-sulla, role: buried, place: rome, year: -78, sources: [wp-sulla]}
+  - {person: lucius-cornelius-cinna, role: died, place: ancona, year: -84, sources: [wp-lucius-cornelius-cinna]}
+
+discrepancies:
+  - key: sulla-dictatorship-end
+    question: When did Sulla resign the dictatorship?
+    about: [{person: lucius-cornelius-sulla}]
+    field: date
+    claims:
+      - {value: "Start of 80 BC", sources: [wp-sulla]}
+      - {value: "End of 81 BC", sources: [wp-constitutional-reforms-of-sulla, wp-sullas-civil-war]}
+    note: "The record uses 80 BC, from his own article, marked approximate. Either way he was an ordinary consul for 80 BC."
+  - key: battle-of-orchomenus-86-bc-season
+    question: In which season of 86 BC was the Battle of Orchomenus fought?
+    about: [{event: battle-of-orchomenus-86-bc}]
+    field: date
+    claims:
+      - {value: "High summer, before the autumn rains", sources: [wp-sulla]}
+      - {value: "Autumn", sources: [wp-battle-of-orchomenus]}
+    note: "The record gives the year only."
