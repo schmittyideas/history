@@ -1,0 +1,351 @@
+batch:
+  title: "Wars 3: Asia, the Ottomans and early modern Europe, with their battles"
+  requested: "Let events belong to a larger event, then add the missing wars"
+  date: 2026-12-26
+
+# Needs sql/023 (events.part_of_id). Each link follows the "part of" line of the event's own English Wikipedia article,
+# read on 2026-12-26, or its opening text where there is no such line (mostly treaties). An event whose article names two
+# wars goes under the closer one, and the war's note names the other.
+# - "End of the Jin dynasty" and "Fall of Caizhou and end of the Jin" describe the same event. Both are linked; merging
+#   them would mean a deletion, which intake files can't do.
+# - Left for later: wars whose articles cover centuries of loosely linked fighting (Ghurid campaigns in India,
+#   Mughal-Rajput wars, Muscovite-Lithuanian Wars, Mongol invasions of Syria, Ottoman wars in Europe).
+
+sources:
+  - {key: wp-goryeo-khitan-war, title: "Goryeo–Khitan War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Goryeo%E2%80%93Khitan_War"}
+  - {key: wp-byzantine-seljuk-wars, title: "Byzantine–Seljuk wars (Wikipedia)", url: "https://en.wikipedia.org/wiki/Byzantine%E2%80%93Seljuk_wars"}
+  - {key: wp-jin-song-wars, title: "Jin–Song wars (Wikipedia)", url: "https://en.wikipedia.org/wiki/Jin%E2%80%93Song_wars"}
+  - {key: wp-mongol-conquest-of-the-jin-dynasty, title: "Mongol conquest of the Jin dynasty (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Jin_dynasty"}
+  - {key: wp-mongol-conquest-of-the-song-dynasty, title: "Mongol conquest of the Song dynasty (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mongol_conquest_of_the_Song_dynasty"}
+  - {key: wp-mongol-invasions-of-vietnam, title: "Mongol invasions of Vietnam (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mongol_invasions_of_Vietnam"}
+  - {key: wp-byzantine-ottoman-wars, title: "Byzantine–Ottoman wars (Wikipedia)", url: "https://en.wikipedia.org/wiki/Byzantine%E2%80%93Ottoman_wars"}
+  - {key: wp-genko-war, title: "Genkō War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Genk%C5%8D_War"}
+  - {key: wp-hungarian-ottoman-wars, title: "Hungarian–Ottoman Wars (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hungarian%E2%80%93Ottoman_Wars"}
+  - {key: wp-ottoman-interregnum, title: "Ottoman Interregnum (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ottoman_Interregnum"}
+  - {key: wp-polish-lithuanian-teutonic-war, title: "Polish–Lithuanian–Teutonic War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Polish%E2%80%93Lithuanian%E2%80%93Teutonic_War"}
+  - {key: wp-war-of-the-league-of-cambrai, title: "War of the League of Cambrai (Wikipedia)", url: "https://en.wikipedia.org/wiki/War_of_the_League_of_Cambrai"}
+  - {key: wp-ottoman-mamluk-war-1516, title: "Ottoman–Mamluk War (1516–1517) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ottoman%E2%80%93Mamluk_War_(1516%E2%80%931517)"}
+  - {key: wp-italian-war-of-1551, title: "Italian War of 1551–1559 (Wikipedia)", url: "https://en.wikipedia.org/wiki/Italian_War_of_1551%E2%80%931559"}
+  - {key: wp-eighty-years-war, title: "Eighty Years' War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Eighty_Years%27_War"}
+  - {key: wp-anglo-spanish-war-1585, title: "Anglo-Spanish War (1585–1604) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Anglo-Spanish_War_(1585%E2%80%931604)"}
+  - {key: wp-monmouth-rebellion, title: "Monmouth Rebellion (Wikipedia)", url: "https://en.wikipedia.org/wiki/Monmouth_Rebellion"}
+  - {key: wp-williamite-war-in-ireland, title: "Williamite War in Ireland (Wikipedia)", url: "https://en.wikipedia.org/wiki/Williamite_War_in_Ireland"}
+  - {key: wp-american-revolutionary-war, title: "American Revolutionary War (Wikipedia)", url: "https://en.wikipedia.org/wiki/American_Revolutionary_War"}
+  - {key: wp-hundred-days, title: "Hundred Days (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hundred_Days"}
+
+events:
+  # The wars
+  - key: goryeo-khitan-war
+    name: "Goryeo-Khitan War"
+    type: War
+    year: 993
+    end_year: 1019
+    prominence: 3
+    people:
+      - {person: hyeonjong-of-goryeo, role: "king of Goryeo"}
+    note: "Three invasions of Goryeo by the Khitan-led Liao dynasty, in 993, 1010 and 1018-1019. Goryeo won."
+    sources: [wp-goryeo-khitan-war]
+  - key: byzantine-seljuk-wars
+    name: "Byzantine-Seljuk wars"
+    type: War
+    year: 1048
+    end_year: 1308
+    prominence: 3
+    note: "The long struggle for Asia Minor between the Byzantine Empire and the Seljuks, 1048 to 1308. Manzikert in 1071 is widely seen as the turning point."
+    sources: [wp-byzantine-seljuk-wars]
+  - key: jin-song-wars
+    name: "Jin-Song wars"
+    type: War
+    year: 1125
+    month: 11
+    end_year: 1234
+    prominence: 4
+    note: "The Jurchen-led Jin dynasty against Song China, November 1125 to 9 February 1234. The Jin conquered the north, and the Song court moved south to Lin'an."
+    sources: [wp-jin-song-wars]
+  - key: mongol-conquest-of-the-jin-dynasty
+    name: "Mongol conquest of the Jin dynasty"
+    type: War
+    year: 1211
+    end_year: 1234
+    prominence: 4
+    people:
+      - {person: genghis-khan, role: "Mongol ruler to 1227"}
+      - {person: ogedei-khan, role: "Mongol ruler from 1229"}
+    note: "The Mongol Empire against the Jin dynasty in Manchuria and north China. It began in 1211 and ended with the destruction of the Jin in 1234."
+    sources: [wp-mongol-conquest-of-the-jin-dynasty]
+  - key: mongol-conquest-of-the-song-dynasty
+    name: "Mongol conquest of the Song dynasty"
+    type: War
+    year: 1235
+    end_year: 1279
+    prominence: 5
+    people:
+      - {person: ogedei-khan, role: "began it"}
+      - {person: kublai-khan, role: "completed it"}
+    note: "Begun under Ögedei Khan in 1235 and finished under Kublai Khan at Yamen on 19 March 1279. It put all of China under the Yuan dynasty."
+    sources: [wp-mongol-conquest-of-the-song-dynasty]
+  - key: mongol-invasions-of-vietnam
+    name: "Mongol invasions of Vietnam"
+    type: War
+    year: 1257
+    end_year: 1288
+    prominence: 4
+    people:
+      - {person: kublai-khan, role: "ordered the later invasions"}
+      - {person: tran-thai-tong, role: "Vietnamese ruler in the first"}
+      - {person: tran-nhan-tong, role: "Vietnamese ruler in the later ones"}
+      - {person: tran-hung-dao, role: "Vietnamese commander"}
+    note: "Three invasions of Dai Viet, the last beaten at Bach Dang in 1288. The article dates the first to 1258 and lists its commanders under 1257-1258; the record starts in 1257, when that invasion began."
+    sources: [wp-mongol-invasions-of-vietnam]
+  - key: byzantine-ottoman-wars
+    name: "Byzantine-Ottoman wars"
+    type: War
+    year: 1299
+    end_year: 1490
+    prominence: 4
+    note: "The wars that destroyed the Byzantine Empire and made the Ottoman one, 1299 to 1490. Constantinople fell in 1453."
+    sources: [wp-byzantine-ottoman-wars]
+  - key: genko-war
+    name: "Genkō War"
+    type: Civil war
+    year: 1331
+    end_year: 1333
+    prominence: 3
+    people:
+      - {person: emperor-go-daigo, role: "victor"}
+      - {person: ashikaga-takauji, role: "changed sides to the emperor"}
+    note: "Emperor Go-Daigo against the Kamakura shogunate. The shogunate fell with Kamakura in 1333."
+    sources: [wp-genko-war]
+  - key: hungarian-ottoman-wars
+    name: "Hungarian-Ottoman wars"
+    type: War
+    year: 1366
+    end_year: 1526
+    prominence: 3
+    note: "Battles between the Ottoman Empire and the medieval Kingdom of Hungary, 1366 to 1526. They ended with the Ottoman victory at Mohács."
+    sources: [wp-hungarian-ottoman-wars]
+  - key: ottoman-interregnum
+    name: "Ottoman Interregnum"
+    type: Civil war
+    date: 1402-07-28
+    end_year: 1413
+    prominence: 3
+    people:
+      - {person: mehmed-i, role: "victor"}
+      - {person: suleiman-celebi, role: "rival claimant"}
+    note: "Civil war between the sons of Bayezid I after Timur captured him at Ankara, 28 July 1402 to 5 July 1413. Mehmed I won."
+    sources: [wp-ottoman-interregnum]
+  - key: polish-lithuanian-teutonic-war
+    name: "Polish-Lithuanian-Teutonic War"
+    type: War
+    date: 1409-08-06
+    end_year: 1411
+    prominence: 3
+    people:
+      - {person: wladyslaw-ii-jagiello, role: "king of Poland"}
+      - {person: vytautas-the-great, role: "grand duke of Lithuania"}
+    note: "Poland and Lithuania against the Teutonic Knights, 6 August 1409 to 1 February 1411. They won at Grunwald in 1410."
+    sources: [wp-polish-lithuanian-teutonic-war]
+  - key: war-of-the-league-of-cambrai
+    name: "War of the League of Cambrai"
+    type: War
+    year: 1508
+    end_year: 1516
+    prominence: 3
+    people:
+      - {person: julius-ii, role: "pope"}
+      - {person: louis-xii-of-france, role: "king of France"}
+      - {person: maximilian-i-holy-roman-emperor, role: "emperor"}
+    note: "Part of the Italian Wars, February 1508 to December 1516. France, the Papal States, Venice and the Holy Roman Empire fought throughout, joined at times by nearly every power in western Europe. The article's opening text gives December 1508 as the start."
+    sources: [wp-war-of-the-league-of-cambrai]
+  - key: ottoman-mamluk-war-1516
+    name: "Ottoman-Mamluk War of 1516-1517"
+    type: War
+    year: 1516
+    end_year: 1517
+    prominence: 4
+    people:
+      - {person: selim-i, role: "victor"}
+    note: "Selim I destroyed the Mamluk Sultanate and took the Levant, Egypt and the Hejaz."
+    sources: [wp-ottoman-mamluk-war-1516]
+  - key: italian-war-of-1551
+    name: "Italian War of 1551-1559"
+    type: War
+    year: 1551
+    end_year: 1559
+    prominence: 3
+    people:
+      - {person: philip-ii-of-spain, role: "king of Spain"}
+      - {person: mary-i-of-england, role: "queen of England"}
+    note: "Henry II of France against Charles V and then Philip II, with England drawn in. The Treaty of Cateau-Cambrésis ended it in 1559; England lost Calais."
+    sources: [wp-italian-war-of-1551]
+  - key: eighty-years-war
+    name: "Eighty Years' War"
+    type: War
+    year: 1568
+    end_year: 1648
+    estimated: true
+    prominence: 4
+    people:
+      - {person: philip-ii-of-spain, role: "king of Spain"}
+    note: "The Dutch revolt against Habsburg Spain. The article gives 1566 or 1568 as its start; the Peace of Münster ended it on 30 January 1648."
+    sources: [wp-eighty-years-war]
+  - key: anglo-spanish-war-1585
+    name: "Anglo-Spanish War of 1585-1604"
+    type: War
+    year: 1585
+    end_year: 1604
+    prominence: 4
+    people:
+      - {person: elizabeth-i-of-england, role: "queen of England"}
+      - {person: philip-ii-of-spain, role: "king of Spain"}
+    note: "Never formally declared. It began with an English expedition to help the Dutch against Spain, and the Treaty of London ended it. The article also counts it within the Eighty Years' War."
+    sources: [wp-anglo-spanish-war-1585]
+  - key: monmouth-rebellion
+    name: "Monmouth Rebellion"
+    type: Rebellion
+    year: 1685
+    month: 6
+    end_year: 1685
+    prominence: 3
+    people:
+      - {person: james-ii-of-england, role: "king"}
+    note: "The Duke of Monmouth, eldest illegitimate son of Charles II, tried to depose James II in June and July 1685. He was beaten at Sedgemoor and executed."
+    sources: [wp-monmouth-rebellion]
+  - key: williamite-war-in-ireland
+    name: "Williamite War in Ireland"
+    type: War
+    date: 1689-03-12
+    end_year: 1691
+    prominence: 3
+    people:
+      - {person: william-iii-of-england, role: "victor"}
+      - {person: james-ii-of-england, role: "defeated"}
+    note: "James II's failed attempt to win back his throne from William III, 12 March 1689 to 3 October 1691. The Treaty of Limerick ended it."
+    sources: [wp-williamite-war-in-ireland]
+  - key: american-revolutionary-war
+    name: "American Revolutionary War"
+    type: War
+    date: 1775-04-19
+    end_year: 1783
+    prominence: 5
+    people:
+      - {person: george-washington, role: "American commander"}
+      - {person: george-iii, role: "king of Great Britain"}
+    note: "19 April 1775 to 3 September 1783, when the Treaty of Paris recognised the independence of the United States."
+    sources: [wp-american-revolutionary-war]
+  - key: hundred-days
+    name: "Hundred Days (War of the Seventh Coalition)"
+    type: War
+    date: 1815-03-20
+    end_year: 1815
+    prominence: 4
+    people:
+      - {person: napoleon-i, role: "defeated"}
+    note: "From Napoleon's return to Paris on 20 March 1815 to the restoration of Louis XVIII on 8 July 1815. It ended the Napoleonic Wars."
+    sources: [wp-hundred-days]
+
+  # goryeo-khitan-war
+  - {key: khitan-invasion-of-goryeo-1010, part_of: goryeo-khitan-war}
+  - {key: battle-of-kwiju-1019, part_of: goryeo-khitan-war}
+
+  # byzantine-seljuk-wars
+  - {key: battle-of-manzikert-1071, part_of: byzantine-seljuk-wars}
+  - {key: battle-of-myriokephalon-1176, part_of: byzantine-seljuk-wars}
+
+  # jin-song-wars
+  - {key: jingkang-incident-1127, part_of: jin-song-wars}
+  - {key: treaty-of-shaoxing-1142, part_of: jin-song-wars}
+  - {key: battles-of-tangdao-and-caishi-1161, part_of: jin-song-wars}
+  - {key: jin-song-war-1206, part_of: jin-song-wars}
+
+  # mongol-conquest-of-the-jin-dynasty
+  - {key: fall-of-zhongdu-1215, part_of: mongol-conquest-of-the-jin-dynasty}
+  - {key: mongol-conquest-of-jin-1234, part_of: mongol-conquest-of-the-jin-dynasty}
+  - {key: mongol-conquest-of-the-jin-1234, part_of: mongol-conquest-of-the-jin-dynasty}
+
+  # mongol-conquest-of-the-song-dynasty
+  - {key: surrender-of-lin-an-1276, part_of: mongol-conquest-of-the-song-dynasty}
+  - {key: fall-of-southern-song-1279, part_of: mongol-conquest-of-the-song-dynasty}
+  - {key: battle-of-yamen-1279, part_of: mongol-conquest-of-the-song-dynasty}
+
+  # mongol-invasions-of-korea-1231
+  - {key: first-mongol-invasion-of-korea-1231, part_of: mongol-invasions-of-korea-1231}
+  - {key: third-mongol-invasion-of-korea-1235, part_of: mongol-invasions-of-korea-1231}
+  - {key: goryeo-mongol-peace-1259, part_of: mongol-invasions-of-korea-1231}
+
+  # mongol-invasions-of-vietnam
+  - {key: first-mongol-invasion-of-dai-viet-1257, part_of: mongol-invasions-of-vietnam}
+  - {key: second-mongol-invasion-of-dai-viet-1284, part_of: mongol-invasions-of-vietnam}
+  - {key: third-mongol-invasion-of-dai-viet-1287, part_of: mongol-invasions-of-vietnam}
+
+  # third-mongol-invasion-of-dai-viet-1287
+  - {key: battle-of-bach-dang-1288, part_of: third-mongol-invasion-of-dai-viet-1287}
+
+  # genpei-war-1180
+  - {key: battle-of-dan-no-ura-1185, part_of: genpei-war-1180}
+
+  # genko-war
+  - {key: kamakura-shogunate-ended-1333, part_of: genko-war}
+
+  # byzantine-ottoman-wars
+  - {key: battle-of-bapheus-1302, part_of: byzantine-ottoman-wars}
+  - {key: capture-of-bursa-1326, part_of: byzantine-ottoman-wars}
+  - {key: battle-of-pelekanon-1329, part_of: byzantine-ottoman-wars}
+  - {key: fall-of-constantinople-1453, part_of: byzantine-ottoman-wars}
+
+  # hungarian-ottoman-wars
+  - {key: battle-of-varna-1444, part_of: hungarian-ottoman-wars}
+  - {key: siege-of-belgrade-1521, part_of: hungarian-ottoman-wars}
+  - {key: battle-of-mohacs-1526, part_of: hungarian-ottoman-wars}
+
+  # ottoman-interregnum
+  - {key: battle-of-camurlu-1413, part_of: ottoman-interregnum}
+
+  # polish-lithuanian-teutonic-war
+  - {key: battle-of-grunwald-1410, part_of: polish-lithuanian-teutonic-war}
+
+  # lam-son-uprising-1418
+  - {key: battle-of-tot-dong-chuc-dong-1426, part_of: lam-son-uprising-1418}
+  - {key: battle-of-chi-lang-xuong-giang-1427, part_of: lam-son-uprising-1418}
+  - {key: dong-quan-oath-1427, part_of: lam-son-uprising-1418}
+
+  # war-of-the-league-of-cambrai
+  - {key: battle-of-flodden-1513, part_of: war-of-the-league-of-cambrai}
+
+  # ottoman-mamluk-war-1516
+  - {key: battle-of-marj-dabiq-1516, part_of: ottoman-mamluk-war-1516}
+  - {key: battle-of-ridaniya-1517, part_of: ottoman-mamluk-war-1516}
+
+  # italian-war-of-1551
+  - {key: loss-of-calais, part_of: italian-war-of-1551}
+
+  # imjin-war-1592
+  - {key: fall-of-hanseong-1592, part_of: imjin-war-1592}
+  - {key: battle-of-okpo-1592, part_of: imjin-war-1592}
+  - {key: battle-of-hansan-island-1592, part_of: imjin-war-1592}
+  - {key: first-siege-of-jinju-1592, part_of: imjin-war-1592}
+  - {key: battle-of-chilcheollyang-1597, part_of: imjin-war-1592}
+  - {key: battle-of-myeongnyang-1597, part_of: imjin-war-1592}
+  - {key: battle-of-noryang-1598, part_of: imjin-war-1592}
+
+  # eighty-years-war
+  - {key: battle-of-zutphen-1586, part_of: eighty-years-war}
+
+  # anglo-spanish-war-1585
+  - {key: spanish-armada, part_of: anglo-spanish-war-1585}
+
+  # monmouth-rebellion
+  - {key: battle-of-sedgemoor, part_of: monmouth-rebellion}
+
+  # williamite-war-in-ireland
+  - {key: battle-of-the-boyne, part_of: williamite-war-in-ireland}
+
+  # jacobite-rising-1745
+  - {key: battle-of-culloden, part_of: jacobite-rising-1745}
+
+  # american-revolutionary-war
+  - {key: treaty-of-paris-1783, part_of: american-revolutionary-war}
+
+  # hundred-days
+  - {key: battle-of-waterloo, part_of: hundred-days}
