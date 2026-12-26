@@ -552,10 +552,15 @@ const MODERN_HEAD = t => !NOT_HEAD.test(t) && /^(president of|führer of|chief o
 // Heads of government, and leaders of a movement or a government in exile (de Gaulle's Free France), who rank below a
 // sitting head of state (Pétain, 1940-1944).
 const HEAD_OF_GOVERNMENT = t => /^(prime minister|premier|chancellor|leader) of\b/i.test(t);
-const HEAD_OF_STATE = t => SOVEREIGN.test(t) || MODERN_HEAD(t);
-// 0 = sovereign, 1 = co-ruler of one (Byzantine co-emperor, co-king), 2 = a modern head of state, 3 = a head of
-// government (prime minister, premier, chancellor), 4 = everything else (dukes, regents, offices, commands).
-const titleRank = t => /\bco-/i.test(t) ? 1 : SOVEREIGN.test(t) ? 0 : MODERN_HEAD(t) ? 2 : HEAD_OF_GOVERNMENT(t) ? 3 : 4;
+// The Roman Republic had no king: two consuls led it each year, and a dictator, while there was one, stood above them.
+const ROMAN_DICTATOR = /^dictator of rome\b/i, ROMAN_CONSUL = /^consul of rome\b/i;
+const HEAD_OF_STATE = t => SOVEREIGN.test(t) || MODERN_HEAD(t) || ROMAN_DICTATOR.test(t) || ROMAN_CONSUL.test(t);
+// Order for naming who led a realm: heads of state first, with consuls after a dictator, then everyone else.
+const leadRank = t => ROMAN_CONSUL.test(t) ? 1 : HEAD_OF_STATE(t) ? 0 : 2;
+// 0 = sovereign, 1 = co-ruler of one (Byzantine co-emperor, co-king), 2 = a modern head of state or a Roman dictator,
+// 3 = a head of government (prime minister, premier, chancellor) or a Roman consul, 4 = everything else (dukes, regents,
+// offices, commands).
+const titleRank = t => /\bco-/i.test(t) ? 1 : SOVEREIGN.test(t) ? 0 : MODERN_HEAD(t) || ROMAN_DICTATOR.test(t) ? 2 : HEAD_OF_GOVERNMENT(t) || ROMAN_CONSUL.test(t) ? 3 : 4;
 // The title to show under a name: one held in the view's years if it asks for some, else the highest held in life.
 function headlineTitle(id, from, to) {
   let ts = S.db.titlesOf(id);
@@ -2893,7 +2898,7 @@ function worldCard() {
   away.sort((a, b) => REGIONS.indexOf(regionOf(a)) - REGIONS.indexOf(regionOf(b)) || a.localeCompare(b));
   // A realm's leaders that year: its sovereign or president first.
   const leaderRow = (r, withRegion) => {
-    const ts = titles.filter(t => t.realm === r).sort((a, b) => !HEAD_OF_STATE(a.title) - !HEAD_OF_STATE(b.title) || byYear(a.start_year, b.start_year));
+    const ts = titles.filter(t => t.realm === r).sort((a, b) => leadRank(a.title) - leadRank(b.title) || byYear(a.start_year, b.start_year));
     const realmBtn = xBtn(r, `Put ${realmCountry(r) || r} first`, () => realmCountry(r) && setCountry(realmCountry(r)));
     realmBtn.classList.add("xrealm");
     return h("li", {}, h("span", {}, realmBtn, " ",
@@ -3067,9 +3072,8 @@ async function placeBorderMap() {
 function partOf(pl) {
   const db = S.db, y = X.year;
   if (y == null) return null;
-  const sovereign = t => HEAD_OF_STATE(t.title) ? 0 : 1;
   const realmNode = r => {
-    const ts = db.titles.filter(t => t.realm === r && overlaps(t.start_year, t.end_year, y, y) && db.byId[t.entity_id]).sort((a, b) => sovereign(a) - sovereign(b));
+    const ts = db.titles.filter(t => t.realm === r && overlaps(t.start_year, t.end_year, y, y) && db.byId[t.entity_id]).sort((a, b) => leadRank(a.title) - leadRank(b.title));
     const note = (db.realmInfo[r]?.countries || []).find(c => normCountry(c.country) === placeCountry(pl))?.note;
     return h("span", {}, h("b", { text: r }), note ? h("span", { class: "yrs", text: ` (${note})` }) : null, ts.length ? [" · ", xPerson(db.byId[ts[0].entity_id])] : null);
   };
