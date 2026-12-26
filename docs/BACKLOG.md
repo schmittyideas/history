@@ -62,6 +62,12 @@ Source: `docs/intake-format.md` ("used for lanes later").
 
 ### In progress
 
+#### [P2] Wars: link battles to their war, and add the missing wars
+`type: enhancement` · `area: data` · `status: in-progress` · `issue: —`
+
+An event can be part of a larger one (`part_of`, sql/023), so a war lists its battles and maps their places, and a battle links back to its war. The site, the intake tool and the format are ready. Left: apply `sql/023` to the History database (it needs the History Supabase connector or Ty), then the batches: about 30 missing wars and 150 to 200 links, WWII and the English Civil War first.
+Source: Ty, 2026-12-26.
+
 #### [P1] Places: today's location (city, county, country) and current coordinates
 `type: task` · `area: data` · `status: ready` · `issue: #39`
 
