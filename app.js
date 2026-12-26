@@ -34,6 +34,7 @@ const fmtDate = iso => { if (!iso) return null; const [y, m, d] = iso.split("-")
 const fmtYear = y => y == null ? null : y < 0 ? `${-y} BC` : y === 0 ? "BC/AD" : `${y}`;
 const fmtSpan = (a, b) => a == null || b == null || b >= 0 && a >= 0 ? `${fmtYear(a) ?? "?"}–${fmtYear(b) ?? "?"}`
   : b < 0 ? `${-a}–${-b} BC` : `${-a} BC–AD ${Math.max(1, b)}`;
+const eventYears = e => e.end_year != null && e.end_year !== e.start_year ? fmtSpan(e.start_year, e.end_year) : fmtYear(e.start_year) ?? "date unknown";
 const yearsBetween = (a, b) => b - a - (a < 0 && b > 0 ? 1 : 0);
 const byYear = (a, b) => (a ?? Infinity) - (b ?? Infinity) || 0;  // unknown years last
 // Years written so parseQuery reads them back: "384 BC", "AD 14", "1066".
@@ -115,6 +116,19 @@ function indexData(raw) {
   const byId = byIdEarly;
   const eventById = Object.fromEntries(events.map(e => [e.id, e]));
   const placeById = Object.fromEntries(places.map(p => [p.id, p]));
+  // An event can be part of a larger one (sql/023: a battle of its war). partsOf lists what belongs directly to an
+  // event, in date order; allPartsOf adds the parts of its parts (a campaign's battles); wholesOf goes the other way,
+  // the nearest first. `seen` guards against a loop, which the intake tool refuses.
+  const partsBy = {};
+  (raw.events || []).forEach(e => { if (e.part_of_id != null) (partsBy[e.part_of_id] ||= []).push(e); });
+  Object.values(partsBy).forEach(l => l.sort((a, b) => byYear(a.start_year, b.start_year) || monthOf(a) - monthOf(b) || (a.start_date || "").localeCompare(b.start_date || "")));
+  const partsOf = id => partsBy[id] || [];
+  const allPartsOf = (id, seen = new Set([id])) => partsOf(id).filter(e => !seen.has(e.id) && seen.add(e.id)).flatMap(e => [e, ...allPartsOf(e.id, seen)]);
+  const wholesOf = id => {
+    const out = [], seen = new Set([id]);
+    for (let e = eventById[eventById[id]?.part_of_id]; e && !seen.has(e.id); e = eventById[e.part_of_id]) { seen.add(e.id); out.push(e); }
+    return out;
+  };
   const parentLinks = rels.filter(r => r.rel_type === "parent");
   const spouseLinks = rels.filter(r => r.rel_type === "spouse");
   const parentsOf = id => parentLinks.filter(r => r.target_id === id).map(r => byId[r.source_id]).filter(Boolean);
@@ -147,7 +161,7 @@ function indexData(raw) {
   const portrayedIn = f => (f.portrayedIds || []).map(id => byId[id]).filter(Boolean);
   return { people, rels, events, ep, places, pp, byId, eventById, placeById, parentLinks, spouseLinks,
     parentsOf, childrenOf, spousesOf, doubtOf, marriedIn, marriageYear, startOf, endOf, eventsOf, peopleInEvent, placesOfPerson, neighbours,
-    eventsAt, momentsAt, titles, filmsSetAt, filmsAbout, filmsPortraying, portrayedIn,
+    eventsAt, momentsAt, partsOf, allPartsOf, wholesOf, titles, filmsSetAt, filmsAbout, filmsPortraying, portrayedIn,
     regionOf: Object.fromEntries((raw.realms || []).map(r => [r.name, r.region])),
     countryOf: Object.fromEntries((raw.realms || []).map(r => [r.name, r.modern_country])),
     // When each realm existed, and the countries it covers today (sql/017), each with its own years when they differ.
@@ -1049,8 +1063,10 @@ function selectEvent(id) {
   const dl = h("dl");
   [["Date", fmtDate(e.start_date) || fmtYear(e.start_year) || "Unknown"],
    ...(e.end_year != null && e.end_year !== e.start_year ? [["Ended", fmtYear(e.end_year)]] : []),
+   ...(db.wholesOf(id).length ? [["Part of", joinNodes(db.wholesOf(id).map(w => eventLink(w, ` (${eventYears(w)})`)))]] : []),
    ["Where", place ? placeLink(place, place.historical_name ? ` (then ${place.historical_name})` : "") : (e.location || "Unknown")],
    ...(e.venues?.length ? [[`Venues (${e.venues.length})`, joinNodes(e.venues.map(v => db.placeById[v.place_id]).map((pl, i) => pl && placeLink(pl, ` (${e.venues[i].note || e.venues[i].role})`)).filter(Boolean))]] : []),
+   ...(db.partsOf(id).length ? [[`Events in it (${db.partsOf(id).length})`, joinNodes(db.partsOf(id).map(o => eventLink(o, ` (${eventYears(o)})`)))]] : []),
    ["People", joinNodes(db.peopleInEvent(id).map(x => personLink(x.person, x.role ? ` (${x.role})` : "")), "None linked")],
    ...(db.filmsAbout(id).length ? [["Films about it", joinNodes(db.filmsAbout(id).map(f => eventLink(f, ` (${fmtYear(f.start_year)})`)))]] : []),
    ["Visit today", e.visitable_today ? (e.visit_site || "Yes") : "No"],
@@ -1251,7 +1267,16 @@ function stopsForPerson(id) {
   });
   return stops.sort(byStop);
 }
+// An event's own places, then those of the events in it (a war's battlefields), in date order. Where the war lists a
+// place that one of its battles has too, only the battle's stop is kept.
 function stopsForEvent(id) {
+  const own = ownStops(id), parts = S.db.allPartsOf(id);
+  if (!parts.length) return own;
+  const inside = parts.flatMap(e => ownStops(e.id).map(s => ({ ...s, node: eventLink(e), month: monthOf(e), order: e.id }))).sort(byStop);
+  const taken = new Set(inside.map(s => s.place.id));
+  return [...own.filter(s => !taken.has(s.place.id)), ...inside];
+}
+function ownStops(id) {
   const e = S.db.eventById[id];
   const at = (e?.placeIds || [e?.place_id]).map(pid => S.db.placeById[pid]).filter(Boolean);
   const what = place => { const v = (e.venues || []).filter(x => x.place_id === place.id).map(x => x.note || x.role); return v.length ? `${e.name}: ${v.join("; ")}` : e.name; };
@@ -1336,7 +1361,8 @@ function drawMap() {
     if (!routes.length) emptyMsg = "No places recorded for anyone in this view yet.";
   } else if (S.selected?.kind === "event") {
     const s = stopsForEvent(S.selected.id);
-    if (s.length) routes = [{ event: db.eventById[S.selected.id], stops: s, color: "var(--madder)" }]; else emptyMsg = "No place recorded for this event yet.";
+    // A war's battles are separate places, not a journey, so no line joins them.
+    if (s.length) routes = [{ event: db.eventById[S.selected.id], stops: s, color: "var(--madder)", scattered: db.partsOf(S.selected.id).length > 0 }]; else emptyMsg = "No place recorded for this event yet.";
   } else if (S.selected?.kind === "person") {
     const p = db.byId[S.selected.id], s = stopsForPerson(p.id);
     if (s.length) routes = [{ person: p, stops: s, color: colorFor(p) }]; else emptyMsg = `No places recorded for ${p.name} yet.`;
@@ -1383,7 +1409,7 @@ function drawMap() {
     routes.forEach(r => {
       const xy = r.stops.map(s => proj([Number(s.place.lng), Number(s.place.lat)]));
       const dd = xy.filter((p, i) => i === 0 || p[0] !== xy[i - 1][0] || p[1] !== xy[i - 1][1]);
-      if (dd.length > 1) el("path", { d: "M" + dd.map(p => p.join(",")).join("L"), class: "route", stroke: r.color }, g);
+      if (dd.length > 1 && !r.scattered) el("path", { d: "M" + dd.map(p => p.join(",")).join("L"), class: "route", stroke: r.color }, g);
     });
     const numbered = S.mapMode !== "everyone";
     let n = 0; const labelled = new Set();
@@ -2931,11 +2957,12 @@ function eventCard() {
   const stars = e.prominence ? "★".repeat(e.prominence) + "☆".repeat(5 - e.prominence) : null;
   // Around it: other events with the same people or at the same place, within ten years, in date order.
   const ids = new Set(ppl.map(x => x.person.id));
-  const around = e.start_year == null ? [] : db.events.filter(o => o.id !== e.id && !o.film && o.start_year != null && Math.abs(o.start_year - e.start_year) <= 10
+  const linked = new Set([...db.wholesOf(e.id), ...db.partsOf(e.id)].map(o => o.id));   // already listed above
+  const around = e.start_year == null ? [] : db.events.filter(o => o.id !== e.id && !linked.has(o.id) && !o.film && o.start_year != null && Math.abs(o.start_year - e.start_year) <= 10
     && ((o.place_id != null && o.place_id === e.place_id) || db.peopleInEvent(o.id).some(x => ids.has(x.person.id))))
     .sort((a, b) => byYear(a.start_year, b.start_year) || (a.start_date || "").localeCompare(b.start_date || ""));
   const venues = (e.venues || []).map(v => ({ v, pl: db.placeById[v.place_id] })).filter(x => x.pl);
-  const films = db.filmsAbout(e.id);
+  const films = db.filmsAbout(e.id), wholes = db.wholesOf(e.id), parts = db.partsOf(e.id);
   return [
     h("h2", { text: e.name }),
     h("div", { class: "xsub" }, [e.type, null].filter(Boolean).join(""), e.type ? " · " : "",
@@ -2943,7 +2970,9 @@ function eventCard() {
       e.end_year != null && e.end_year !== e.start_year ? ["–", xYear(e.end_year)] : null,
       pl ? [" · ", xPlace(pl, pl.historical_name ? ` (then ${pl.historical_name})` : "")] : e.location ? ` · ${e.location}` : null,
       stars ? h("span", { class: "yrs", title: `Prominence ${e.prominence} of 5`, text: ` ${stars}` }) : null),
+    wholes.length ? h("div", { class: "xsub" }, "Part of ", ...wholes.flatMap((w, i) => [i ? ", in " : null, xEvent(w)]).filter(Boolean)) : null,
     e.note ? h("p", { class: "xnote-text", text: e.note }) : null,
+    parts.length ? xSec(`Events in it (${parts.length})`, xList("event", parts, 6, o => row2([xEvent(o), db.placeById[o.place_id] ? [" · ", xPlace(db.placeById[o.place_id])] : null].flat().filter(Boolean), xYear(o.start_year)))) : null,
     xSec("Who took part", ppl.length ? xChips("event", ppl.sort((a, b) => (b.person === main) - (a.person === main) || fame(b.person) - fame(a.person)), 8,
       x => h("span", { class: "xchip" }, xPerson(x.person), x.role ? h("span", { class: "yrs", text: ` ${x.role}` }) : null)) : h("p", { class: "hint", text: "Nobody linked yet." })),
     venues.length ? xSec(`Places (${venues.length})`, xList("event", venues, 4, x => row2(xPlace(x.pl), x.v.note || x.v.role))) : null,

@@ -197,7 +197,11 @@ class World:
         self.db = db
         self.people = {r["key"]: r for r in db.select("entities", "id,key,name,birth_year,death_year") if r.get("key")}
         self.places = {r["key"]: r for r in db.select("places", "id,key,name,lat,lng") if r.get("key")}
-        self.events = {r["key"]: r for r in db.select("events", "id,key,name") if r.get("key")}
+        try:
+            events, self.has_part_of = db.select("events", "id,key,name,start_year,end_year,part_of_id"), True
+        except RuntimeError:  # sql/023 not run yet
+            events, self.has_part_of = db.select("events", "id,key,name,start_year,end_year"), False
+        self.events = {r["key"]: r for r in events if r.get("key")}
         self.sources = {r["key"]: r for r in db.select("sources", "id,key,title")}
         self.logs = {r["key"]: r for r in db.select("learning_log", "id,key,title")}
         self.rels = db.select("relationships", "id,source_id,target_id,rel_type,start_year,end_year")
@@ -289,6 +293,40 @@ def plan_files(world: World, docs: list[tuple[str, dict]]) -> Plan:
         except ValueError as e:
             p.errors.append(f"{where} `{field_name}`: {e}")
             return None, None
+
+    # Each event's parent once these files are applied: what the database holds, overridden by the files.
+    event_key = {r["id"]: k for k, r in world.events.items()}
+    parent_of = {k: event_key.get(r.get("part_of_id")) for k, r in world.events.items()}
+    for _, d in docs:
+        parent_of.update({x.get("key"): x["part_of"] for x in as_list(d.get("events")) if x.get("part_of")})
+
+    def event_span(key):
+        """(start, end) years of an event, from the files first, then the database."""
+        start = end = None
+        for _, d in docs:
+            for x in as_list(d.get("events")):
+                if x.get("key") != key:
+                    continue
+                try:
+                    start = parse_when(x.get("date", x.get("year")))[0] if start is None else start
+                    end = parse_when(x.get("end_year"))[0] if end is None else end
+                except ValueError:
+                    pass  # reported where the event itself is checked
+        old = world.events.get(key) or {}
+        start = old.get("start_year") if start is None else start
+        end = old.get("end_year") if end is None else end
+        return start, start if end is None else end
+
+    def check_part_of(key, parent):
+        seen, at = {key}, parent
+        while at:
+            if at in seen:
+                p.errors.append(f"event `{key}`: part_of `{parent}` makes a loop")
+                return
+            seen.add(at); at = parent_of.get(at)
+        (s, _), (ps, pe) = event_span(key), event_span(parent)
+        if None not in (s, ps, pe) and not ps <= s <= pe:
+            p.warnings.append(f"event `{key}` ({s}) is outside the years of `{parent}` ({ps} to {pe}), which it is part of")
 
     for fname, d in docs:
         if not isinstance(d.get("batch"), dict) or not d["batch"].get("title"):
@@ -386,6 +424,12 @@ def plan_files(world: World, docs: list[tuple[str, dict]]) -> Plan:
                 ref("place", ep_.get("place"), f"event `{k}` places")
             for pe in as_list(x.get("people")):
                 ref("person", pe.get("person"), f"event `{k}` people")
+            # `part_of`: the larger event this one belongs to (a battle's war), sql/023.
+            if x.get("part_of"):
+                if not world.has_part_of:
+                    p.errors.append(f"event `{k}`: `part_of` needs the events.part_of_id column (sql/023)")
+                if ref("event", x["part_of"], f"event `{k}` part_of"):
+                    check_part_of(k, x["part_of"])
             check_sources(x, f"event `{k}`", require=k not in world.events)
 
         if d.get("museums") and world.museums is None:
@@ -749,6 +793,11 @@ def apply_files(world: World, docs: list[tuple[str, dict]], log=print):
                 else:
                     world.event_places.append(db.insert("event_places", {"event_id": ev["id"], "place_id": plid, "role": ep_["role"], "note": ep_.get("note")}))
                     log(f"linked {ep_['place']} to {x['key']} as {ep_['role']}")
+    for _, d in docs:  # after every event is in, since a battle may come before its war
+        for x in as_list(d.get("events")):
+            if x.get("part_of"):
+                db.update("events", {"key": x["key"]}, {"part_of_id": world.events[x["part_of"]]["id"]})
+                log(f"linked {x['key']} to {x['part_of']}, which it is part of")
     for _, d in docs:
         for x in as_list(d.get("museums")):
             row = map_fields(x, MUSEUM_FIELDS)
