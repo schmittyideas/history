@@ -23,12 +23,13 @@ Links go both ways between the views.
 
 ## Lifespan bars
 
-Crowns mark people who held a title; the gold strip beside a lifespan bar marks the years held. Government and Notable titles (mayor, president, First Lady) show a column instead of a crown; military titles are drawn in iron and left out of the Year view's rulers.
+Crowns mark people who held a title; the gold strip beside a lifespan bar marks the years held. Government and Notable titles (mayor, president, First Lady) show a column instead of a crown; military titles are drawn in iron and left out of the Year view's rulers. Where the site names who led a realm, sovereigns and heads of state come first; for the Roman Republic that means a dictator, then the consuls (`leadRank` in `app.js`).
 
 ## Panels
 
 - **Person**: their portrait (the Wikipedia lead image, with a Wikimedia Commons credit link), a gallery of their works held in open museum collections (`Works in open museum collections`, up to 12, best first), and works that show them (`Shown in`). Every picture is a hotlinked thumbnail with its credit as a tooltip and a link to the museum's own page; a picture that fails to load is dropped.
 - **Place**: **Nearby** (spots within 5 km, nearest 8; areas such as cities left out), **Big events nearby** (4–5 star events at those spots), **Eat and drink nearby** (live from the dining API, `docs/dining-api.md`, also drawn as small square pins on the street map) and **Elsewhere** (a record's `external` links). The distance is `NEARBY_KM` in `app.js`; the API's cap must be at least as large.
+- **Event**: an event that belongs to a larger one (`part_of`, sql/023) shows **Part of** with the chain up to the war, and a war shows **Events in it** in date order. The map of a war pins every place its battles have, with no line between them; a war with no place of its own says how many places its events have, and **Visit today** lists those that can be visited. A year search picks what began that year before a war already under way.
 - **Sources**: person, event and place panels show a row linking each cited source ("Wikipedia: …", new tab); a record without one shows "None recorded".
 - **Films** (artworks of kind `film`) link to places as `filmed` (where it was shot) or `depicts` (where it is set), to events as `depicts`, and to real people as `subject` (who it portrays). Panels show them both ways: a person's "Portrayed in", a film's "Portrays", "Shows" and "Set in", an event's "Films about it", and a place's "Films set here" (with who each film portrays) and "Films shot here". In Explore a film is a work: it opens in the Work card, and searching a film named after someone it portrays ("Oppenheimer") puts the person in the Person card and the film in the Work card.
 

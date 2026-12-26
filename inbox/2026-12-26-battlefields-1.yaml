@@ -1,0 +1,157 @@
+batch:
+  title: "Battlefields 1: where the battles were fought, and what you can visit"
+  requested: "Fill in the battlefields, and merge the duplicate fall of the Jin dynasty"
+  date: 2026-12-26
+
+# Places for battles and sieges that belong to a war and had none, and what there is to visit at battlefields already on
+# the map. Locations are from each battle's Wikipedia article; visitor details from the article or a page about the site.
+# - Better points: several battlefields were marked "approximate"; they now use the source's own coordinates (Marston Moor
+#   moves about 5.5 km).
+# - "End of the Jin dynasty" (mongol-conquest-of-jin-1234) repeats "Fall of Caizhou and end of the Jin"
+#   (mongol-conquest-of-the-jin-1234). What only the first had (Ögedei as commander, two sources, the Song joining late)
+#   is copied to the second here, and sql/024 then removes the first.
+# - No place given, because the sources don't know where it was: Sacriportus (82 BC), Myriokephalon (1176), Bapheus (1302).
+# - Left for the next batch: Çamurlu, Chi Lăng and Xương Giang, Ridaniya, Chilcheollyang, and the visitor details of the rest.
+
+sources:
+  - {key: he-william-the-lion-stone, title: 'William the Lion Commemorative Stone and Wall to Each Side (Historic England, list entry 1371360)', url: 'https://historicengland.org.uk/listing/the-list/list-entry/1371360'}
+  - {key: wp-alnwick, title: Alnwick (Wikipedia), url: 'https://en.wikipedia.org/wiki/Alnwick'}
+  - {key: turismo-ciudad-real-alarcos, title: Alarcos Archaeological Site (Turismo Ciudad Real), url: 'https://turismo.ciudadreal.es/en/what-to-visit/alarcos-archaeological-site/'}
+  - {key: wp-acre-israel, title: 'Acre, Israel (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Acre,_Israel'}
+  - {key: wp-cilmeri, title: Cilmeri (Wikipedia), url: 'https://en.wikipedia.org/wiki/Cilmeri'}
+  - {key: wp-maltepe-istanbul, title: 'Maltepe, Istanbul (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Maltepe,_Istanbul'}
+  - {key: durham-nevilles-cross-walk, title: Battle of Neville's Cross walk route (This is Durham), url: 'https://www.thisisdurham.com/things-to-do/battle-of-nevilles-cross-walk-route-p671681'}
+  - {key: wp-calais, title: Calais (Wikipedia), url: 'https://en.wikipedia.org/wiki/Calais'}
+  - {key: nouaille-maupertuis-visitor-guide, title: Nouaillé-Maupertuis visitor brochure (Sites & Cités remarquables), url: 'https://www.sites-cites.fr/app/uploads/2021/06/Nouaille-Maupertuis_brochure-visiteurs-individuels.pdf'}
+  - {key: wp-battlefield-heritage-park, title: Battlefield Heritage Park (Wikipedia), url: 'https://en.wikipedia.org/wiki/Battlefield_Heritage_Park'}
+  - {key: hmdb-battle-of-formigny, title: Battle of Formigny Memorial (Historical Marker Database), url: 'https://www.hmdb.org/m.asp?m=249358'}
+  - {key: wp-peleagonzalo, title: Peleagonzalo (Wikipedia), url: 'https://en.wikipedia.org/wiki/Peleagonzalo'}
+  - {key: wp-nancy-france, title: 'Nancy, France (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Nancy,_France'}
+  - {key: nottinghamshire-stoke-field, title: 'The Battle of Stoke Field, 1487 (Nottinghamshire County Council)', url: 'https://www.nottinghamshire.gov.uk/culture-leisure/heritage/battle-of-stoke-field'}
+  - {key: ktriptips-okpo-park, title: Okpo Great Victory Commemorative Park (KTripTips), url: 'https://www.ktriptips.com/eng/tourspot/264497'}
+  - {key: wp-lions-mound, title: Lion's Mound (Wikipedia), url: 'https://en.wikipedia.org/wiki/Butte_du_Lion'}
+  - {key: wp-battle-of-britain-bunker, title: Battle of Britain Bunker (Wikipedia), url: 'https://en.wikipedia.org/wiki/Battle_of_Britain_Bunker'}
+  - {key: wp-battle-of-caishi, title: Battle of Caishi (Wikipedia), url: 'https://en.wikipedia.org/wiki/Battle_of_Caishi'}
+  - {key: wp-kusong, title: Kusong (Wikipedia), url: 'https://en.wikipedia.org/wiki/Kusong'}
+  - {key: wp-chuong-my-district, title: Chương Mỹ district (Wikipedia), url: 'https://en.wikipedia.org/wiki/Ch%C6%B0%C6%A1ng_M%E1%BB%B9_district'}
+  - {key: visit-towton-trail, title: Towton Battlefield Trail (Visit North Yorkshire), url: 'https://visitnorthyorkshire.com/index/towton-battlefield-trail'}
+  - {key: her-naseby, title: 'Battle of Naseby Field, monument record 685/1 (Northamptonshire Historic Environment Record)', url: 'https://her.northamptonshire.gov.uk/Monument/MNN18953'}
+  - {key: military-history-naseby, title: Naseby Battlefield (Military History Matters), url: 'https://www.military-history.org/feature/naseby-battlefield.htm'}
+  - {key: atlas-obscura-marston-moor, title: Battle of Marston Moor Monument (Atlas Obscura), url: 'https://atlasobscura.com/places/battle-of-marston-moor-monument'}
+  - {key: battlefields-trust-edgehill, title: 'Edgehill: visiting the battlefield (Battlefields Trust)', url: 'https://battlefieldstrust.com/resource-centre/battlepageview.asp?PageId=546'}
+  - {key: battlefields-trust-sedgemoor, title: 'Sedgemoor: visiting the battlefield (Battlefields Trust)', url: 'https://www.battlefieldstrust.com/resource-centre/battlepageview.asp?PageId=139'}
+  - {key: tewkesbury-battle-trail, title: Tewkesbury Battle Trail (GPS Cycle and Walking Routes), url: 'https://gps-routes.co.uk/routes/home.nsf/RoutesLinksWalks/tewkesbury-battle-trail-walking-route'}
+  - {key: yorkshire-standard-memorial, title: Battle of the Standard memorial (Yorkshire.com), url: 'https://www.yorkshire.com/northallerton/things-to-do/historic-sites/battle-of-the-standard-memorial'}
+  - {key: wp-azincourt, title: Azincourt (Wikipedia), url: 'https://en.wikipedia.org/wiki/Azincourt'}
+  - {key: baie-de-somme-crecy, title: Site of the Battle of Crécy (Baie de Somme tourist office), url: 'https://www.tourisme-baiedesomme.fr/en/baie-de-somme-visitor-attractions/site-de-la-bataille-de-crecy/'}
+  - {key: lille-bouvines-church, title: 'Église Saint-Pierre, Bouvines (Lille tourist office)', url: 'https://en.lilletourism.com/explore/hello-culture/museums-and-cultural-venues/all-cultural-sites/eglise-saint-pierre-bouvines-en-4431896/'}
+  - {key: wp-groeninge-monument, title: Groeninge Monument (Wikipedia), url: 'https://en.wikipedia.org/wiki/Groeninge_Monument'}
+  - {key: visit-kortrijk-1302, title: 1302 (Visit Kortrijk), url: 'https://www.visitkortrijk.be/en/1302'}
+  - {key: aljubarrota-centre, title: Interpretation Centre (Fundação Batalha de Aljubarrota), url: 'https://fundacao-aljubarrota.pt/interpretation-center/'}
+  - {key: andalucia-navas-museum, title: Museo de la batalla de las Navas de Tolosa (Andalucia.org), url: 'https://andalucia.org/en/santa-elena-visitas-museo-de-la-batalla-de-las-navas-de-tolosa'}
+
+places:
+  - {key: william-the-lion-stone, visitable: true, visit_site: 'William the Lion stone, Ratten Row, Alnwick', name: 'William the Lion stone, Alnwick', kind: memorial, city: Alnwick, region: Northumberland, country: England, lat: 55.4168, lng: -1.7169, note: Marks the spot where William the Lion of Scotland was captured on 13 July 1174. The stone is a modern replacement., sources: [he-william-the-lion-stone, wp-alnwick]}
+  - {key: alarcos, visitable: true, visit_site: 'Alarcos Archaeological Park: castle, walls and hermitage', name: Alarcos, kind: battlefield, city: Ciudad Real, region: Ciudad Real, country: Spain, lat: 38.9528, lng: -4.0, note: Alfonso VIII was building a fortress here when the Almohads defeated him in 1195; building stopped and the Almohads took the settlement. About 8 km from Ciudad Real., sources: [wp-battle-of-alarcos, turismo-ciudad-real-alarcos]}
+  - {key: acre, visit_site: 'Hospitaller complex: the Crusader halls and refectory under the citadel', sources: [wp-acre-israel]}
+  - {key: largs-battlefield, visitable: true, visit_site: 'The Pencil, the battle monument about a mile south of Largs', name: Largs battlefield, kind: battlefield, city: Largs, region: North Ayrshire, country: Scotland, lat: 55.7926, lng: -4.8679, note: 'The probable site of the fighting is under a housing development. The Pencil, a 70-foot tower unveiled in 1912, marks the traditional site, which the article says is nowhere near the probable one.', sources: [wp-battle-of-largs]}
+  - {key: cilmeri, visitable: true, visit_site: 'Llywelyn memorial, Cilmeri', name: Cilmeri, kind: village, region: Powys, country: Wales, lat: 52.1519, lng: -3.4617, note: Near Builth Wells. A granite block set up in 1956 marks where Llywelyn ap Gruffudd is said to have been killed in 1282. The exact spot is contested., sources: [wp-cilmeri, wp-battle-of-orewin-bridge]}
+  - {key: falkirk-battlefield, visitable: false, name: Falkirk battlefield, kind: battlefield, city: Falkirk, region: Falkirk, country: Scotland, lat: 55.9875, lng: -3.76, note: 'The article says the site is uncertain; the point is the article''s own, south of Callendar Wood.', sources: [wp-battle-of-falkirk]}
+  - {key: pelekanon, visitable: false, name: Pelekanon, kind: battlefield, city: Istanbul, region: Istanbul Province, country: Turkey, lat: 40.9247, lng: 29.1311, note: 'The article places the battle at present-day Maltepe. The point is the district of Maltepe, so approximate.', sources: [wp-battle-of-pelekanon, wp-maltepe-istanbul]}
+  - {key: sluys-roadstead, visitable: false, name: Roadstead of Sluys (the Zwin), historical_name: Sluys, kind: battlefield, region: Zeeland, country: Netherlands, lat: 51.35, lng: 3.375, note: 'Where the English destroyed the French fleet on an inlet of the sea. The Zwin has silted up since, and modern Sluis is 8 km from the sea; the site lies on the border of Zeeland and West Flanders (Belgium).', sources: [wp-battle-of-sluys]}
+  - {key: rio-salado-battlefield, visitable: false, name: Río Salado battlefield, kind: battlefield, city: Tarifa, region: Cádiz, country: Spain, lat: 36.045, lng: -5.615, note: 'On the Salado river near Tarifa, close to the beach.', sources: [wp-battle-of-rio-salado]}
+  - {key: nevilles-cross-battlefield, visitable: true, visit_site: 'Neville''s Cross battlefield walk and the remains of the cross, Durham', name: Neville's Cross battlefield, kind: battlefield, city: Durham, region: County Durham, country: England, lat: 54.7725, lng: -1.5933, note: Half a mile west of Durham. A registered battlefield; the remains of the cross are on Crossgate., sources: [wp-battle-of-neville-s-cross, durham-nevilles-cross-walk]}
+  - {key: calais, visitable: true, visit_site: 'Tour du Guet, Notre-Dame church and Rodin''s Burghers of Calais', sources: [wp-calais]}
+  - {key: poitiers-battlefield, visitable: true, visit_site: Battlefield walk from the abbey at Nouaillé-Maupertuis, name: Poitiers battlefield, kind: battlefield, city: Nouaillé-Maupertuis, region: Vienne, country: France, lat: 46.5222, lng: 0.4033, note: 'About 8 km south of Poitiers, by the forest of Nouaillé. A path from the abbey leads to the battlefield meadow.', sources: [wp-battle-of-poitiers, nouaille-maupertuis-visitor-guide]}
+  - {key: shrewsbury-battlefield, visitable: true, visit_site: 'Battlefield Heritage Park, Battlefield 1403 exhibition and Battlefield Church', name: Shrewsbury battlefield, kind: battlefield, city: Shrewsbury, region: Shropshire, country: England, lat: 52.7467, lng: -2.7315, note: 'At Battlefield, about 5 km north of the centre of Shrewsbury. The church is said to stand over the mass burial pit.', sources: [wp-battle-of-shrewsbury, wp-battlefield-heritage-park]}
+  - {key: formigny-battlefield, visitable: true, visit_site: 'Battle memorial (1903) and the 1486 chapel, Formigny', name: Formigny battlefield, kind: battlefield, city: Formigny La Bataille, region: Calvados, country: France, lat: 49.3331, lng: -0.9004, note: The point is the memorial. The Count of Clermont had the chapel built in 1486 to commemorate his victory., sources: [wp-battle-of-formigny, hmdb-battle-of-formigny]}
+  - {key: castillon-battlefield, visitable: false, name: Castillon battlefield, kind: battlefield, city: Castillon-la-Bataille, region: Gironde, country: France, lat: 44.8517, lng: -0.0189, note: The last battle of the Hundred Years' War. Historians disagree on where the French camp stood., sources: [wp-battle-of-castillon]}
+  - {key: northampton-battlefield, visitable: true, visit_site: 'Delapré Park and Abbey, Northampton', name: Northampton battlefield, kind: battlefield, city: Northampton, region: Northamptonshire, country: England, lat: 52.2232, lng: -0.8841, note: In the grounds of Delapré Abbey; the Lancastrian fortification stood in what is now a mix of public park and golf course., sources: [wp-battle-of-northampton-1460]}
+  - {key: toro-battlefield, visitable: false, name: Toro battlefield (Peleagonzalo), kind: battlefield, city: Peleagonzalo, region: Zamora, country: Spain, lat: 41.483, lng: -5.483, note: 'The article places the battle at Peleagonzalo, near Toro. The point is the village, so approximate.', sources: [wp-battle-of-toro, wp-peleagonzalo]}
+  - {key: nancy, visitable: true, visit_site: 'Notre-Dame-de-Bonsecours church, on the site of the battle, and the monument on Place de la Croix-de-Bourgogne', name: Nancy, kind: city, region: Meurthe-et-Moselle, country: France, lat: 48.6936, lng: 6.1846, note: Charles the Bold was killed outside the walls in 1477. The 1928 monument stands where his body was found; the original cross is in the Lorraine museum., sources: [wp-nancy-france, wp-battle-of-nancy]}
+  - {key: stoke-field-battlefield, visitable: true, visit_site: 'Stoke Field battlefield trail, East Stoke', name: Stoke Field battlefield, kind: battlefield, city: East Stoke, region: Nottinghamshire, country: England, lat: 53.035, lng: -0.888, note: 'The trail follows public footpaths, with panels. A stone marks where Henry VII is said to have placed his standard; the ravine where the Yorkists fled is still called the Red Gutter.', sources: [wp-battle-of-stoke-field, nottinghamshire-stoke-field]}
+  - {key: marj-dabiq-battlefield, visitable: false, name: Marj Dabiq battlefield, kind: battlefield, city: Dabiq, region: Aleppo Governorate, country: Syria, lat: 36.545, lng: 37.275, note: 'Near the town of Dabiq, 44 km north of Aleppo.', sources: [wp-battle-of-marj-dabiq]}
+  - {key: okpo-bay, visitable: true, visit_site: 'Okpo Great Victory Commemorative Park, Geoje', name: Okpo Bay, kind: battlefield, city: Geoje, region: South Gyeongsang, country: South Korea, lat: 34.8942, lng: 128.6885, note: 'Yi Sun-sin''s first victory. The park above the bay has a memorial tower, a shrine to the admiral and a memorial hall.', sources: [wp-battle-of-okpo, ktriptips-okpo-park]}
+  - {key: waterloo-battlefield, visitable: true, visit_site: 'Lion''s Mound and Waterloo 1815 Memorial, Braine-l''Alleud', name: Waterloo battlefield, kind: battlefield, city: Braine-l'Alleud, region: Walloon Brabant, country: Belgium, lat: 50.6781, lng: 4.4122, note: 'About 15 km south of Brussels, in Braine-l''Alleud and Lasne. The Lion''s Mound marks where the Prince of Orange was reportedly wounded; its 226 steps are reached through the museum.', sources: [wp-battle-of-waterloo, wp-lions-mound]}
+  - {key: kuju, visitable: false, name: Kuju (Kusong), historical_name: Kuju, kind: battlefield, region: North Pyongan, country: North Korea, lat: 39.967, lng: 125.167, note: 'The article places the battle at present-day Kusong. The point is the city, so approximate.', sources: [wp-battle-of-kuju, wp-kusong]}
+  - {key: caishi, visitable: false, name: Caishi, kind: battlefield, city: Ma'anshan, region: Anhui, country: China, lat: 31.7, lng: 118.44, note: 'On the Yangtze at modern Ma''anshan, south of Nanjing. The other battle of 1161, Tangdao, was fought at sea off modern Qingdao.', sources: [wp-battle-of-caishi]}
+  - {key: tot-dong-chuc-dong, visitable: false, name: Tốt Động and Chúc Động, kind: battlefield, city: Hanoi, region: Hanoi, country: Vietnam, lat: 20.9241, lng: 105.7041, note: 'Two villages 6 km apart in Chương Mỹ district. The point is the district''s, so approximate.', sources: [wp-battle-of-tot-ong-chuc-ong, wp-chuong-my-district]}
+  - {key: battle-of-britain-bunker, name: Battle of Britain Bunker, kind: bunker, city: London, region: Greater London, country: England, lat: 51.5413, lng: -0.4653, visitable: true, visit_site: 'Battle of Britain Bunker and visitor centre, Uxbridge', note: 'No. 11 Group''s operations room at RAF Uxbridge, which decided which squadrons to send up in 1940. A museum since 1985; the visitor centre opened in March 2018.', sources: [wp-battle-of-britain-bunker]}
+  - {key: towton-battlefield, visitable: true, visit_site: 'Towton Battlefield Trail, Lord Dacre''s Cross and the visitor centre at the Crooked Billet', lat: 53.8397, lng: -1.2683, note: 'Site of the Battle of Towton (29 March 1461), on the plateau between Saxton and Towton.', sources: [wp-battle-of-towton, visit-towton-trail]}
+  - {key: naseby-battlefield, visitable: true, visit_site: 'Naseby Battlefield viewpoints (Fairfax Viewpoint, Cromwell Monument)', lat: 52.4082, lng: -0.9962, sources: [her-naseby, military-history-naseby]}
+  - {key: marston-moor-battlefield, visitable: true, visit_site: Battle monument on the road between Long Marston and Tockwith, lat: 53.9623, lng: -1.2542, sources: [wp-battle-of-marston-moor, atlas-obscura-marston-moor]}
+  - {key: edgehill-battlefield, visitable: true, visit_site: Edge Hill footpaths and the exhibition in Radway church, lat: 52.1511, lng: -1.4819, note: 'Site of the first major battle of the English Civil War, 23 October 1642. Much of the field has been a closed military depot since the 1940s; you see it from public roads and the footpaths from Edgehill to Radway.', sources: [wp-battle-of-edgehill, battlefields-trust-edgehill]}
+  - {key: sedgemoor-battlefield, visitable: true, visit_site: 'Battlefield monument, and the display in Westonzoyland church', sources: [battlefields-trust-sedgemoor]}
+  - {key: tewkesbury-battlefield, visitable: true, visit_site: Tewkesbury Battle Trail and Bloody Meadow, lat: 51.9864, lng: -2.1614, sources: [wp-battle-of-tewkesbury, tewkesbury-battle-trail]}
+  - {key: barnet-battlefield, visitable: true, visit_site: Hadley Highstone obelisk and Barnet Museum, lat: 51.6658, lng: -0.1989, note: 'Site of the Battle of Barnet (14 April 1471), north of Barnet. The exact site can''t be determined.', sources: [wp-battle-of-barnet]}
+  - {key: boyne-battlefield, visitable: true, visit_site: 'Battle of the Boyne Visitor Centre, Oldbridge House', lat: 53.7231, lng: -6.4236, sources: [wp-battle-of-the-boyne]}
+  - {key: agincourt-battlefield, visitable: true, visit_site: 'Centre historique médiéval, Azincourt', sources: [wp-azincourt]}
+  - {key: crecy-battlefield, visitable: true, visit_site: Crécy battlefield viewing tower and sculpture garden, lat: 50.2564, lng: 1.8874, sources: [baie-de-somme-crecy]}
+  - {key: bouvines-battlefield, visitable: true, visit_site: 'Church of Saint-Pierre, Bouvines: 21 windows telling the story of the battle', sources: [lille-bouvines-church]}
+  - {key: kortrijk-battlefield, visitable: true, visit_site: 'Groeninge Monument in Groeningepark, and the 1302 experience in Kortrijk', sources: [wp-groeninge-monument, visit-kortrijk-1302]}
+  - {key: aljubarrota-battlefield, visitable: true, visit_site: Aljubarrota Battle Interpretation Centre (CIBA) and the Chapel of São Jorge, sources: [aljubarrota-centre]}
+  - {key: las-navas-de-tolosa-battlefield, visitable: true, visit_site: 'Museum of the Battle of Las Navas de Tolosa, Santa Elena', sources: [andalucia-navas-museum]}
+  - {key: cowdon-moor, visitable: true, visit_site: 'Battle of the Standard memorial, in a lay-by on the A167 near Northallerton', sources: [yorkshire-standard-memorial]}
+  - {key: orchomenus-boeotia, visitable: true, visit_site: Treasury of Minyas and the ancient theatre, sources: [wp-orchomenus-boeotia]}
+  - {key: stirling-bridge, lat: 56.1292, lng: -3.9367, sources: [wp-battle-of-stirling-bridge], note: 'Site of the Battle of Stirling Bridge, 11 September 1297. The point is the four stone piers found under water just upstream of the 15th-century bridge; the Wallace Monument stands on Abbey Craig, where the causeway fighting began.', visitable: true, visit_site: The 15th-century Stirling Old Bridge and the National Wallace Monument}
+
+events:
+  - {key: battle-of-alnwick-1174, place: william-the-lion-stone, visitable: true, visit_site: 'William the Lion stone, Ratten Row, Alnwick'}
+  - {key: battle-of-alarcos-1195, place: alarcos, visitable: true, visit_site: 'Alarcos Archaeological Park: castle, walls and hermitage'}
+  - {key: capture-of-acre-1191, place: acre, visitable: true, visit_site: 'Hospitaller complex: the Crusader halls and refectory under the citadel'}
+  - {key: battle-of-largs-1263, place: largs-battlefield, visitable: true, visit_site: 'The Pencil, the battle monument about a mile south of Largs'}
+  - {key: death-of-llywelyn-ap-gruffudd-1282, place: cilmeri, visitable: true, visit_site: 'Llywelyn memorial, Cilmeri'}
+  - {key: battle-of-falkirk-1298, place: falkirk-battlefield, visitable: false}
+  - {key: battle-of-pelekanon-1329, place: pelekanon, visitable: false}
+  - {key: battle-of-sluys-1340, place: sluys-roadstead, visitable: false}
+  - {key: battle-of-rio-salado-1340, place: rio-salado-battlefield, visitable: false}
+  - {key: battle-of-nevilles-cross-1346, place: nevilles-cross-battlefield, visitable: true, visit_site: 'Neville''s Cross battlefield walk and the remains of the cross, Durham'}
+  - {key: siege-of-calais-1346, place: calais, visitable: true, visit_site: 'Tour du Guet, Notre-Dame church and Rodin''s Burghers of Calais'}
+  - {key: loss-of-calais, place: calais, visitable: true, visit_site: 'Tour du Guet, Notre-Dame church and Rodin''s Burghers of Calais'}
+  - {key: battle-of-poitiers-1356, place: poitiers-battlefield, visitable: true, visit_site: Battlefield walk from the abbey at Nouaillé-Maupertuis}
+  - {key: battle-of-shrewsbury-1403, place: shrewsbury-battlefield, visitable: true, visit_site: 'Battlefield Heritage Park, Battlefield 1403 exhibition and Battlefield Church'}
+  - {key: battle-of-formigny-1450, place: formigny-battlefield, visitable: true, visit_site: 'Battle memorial (1903) and the 1486 chapel, Formigny'}
+  - {key: battle-of-castillon-1453, place: castillon-battlefield, visitable: false}
+  - {key: battle-of-northampton-1460, place: northampton-battlefield, visitable: true, visit_site: 'Delapré Park and Abbey, Northampton'}
+  - {key: battle-of-toro-1476, place: toro-battlefield, visitable: false}
+  - {key: battle-of-nancy-1477, place: nancy, visitable: true, visit_site: 'Notre-Dame-de-Bonsecours church, on the site of the battle, and the monument on Place de la Croix-de-Bourgogne'}
+  - {key: battle-of-stoke-field, place: stoke-field-battlefield, visitable: true, visit_site: 'Stoke Field battlefield trail, East Stoke'}
+  - {key: battle-of-marj-dabiq-1516, place: marj-dabiq-battlefield, visitable: false}
+  - {key: battle-of-okpo-1592, place: okpo-bay, visitable: true, visit_site: 'Okpo Great Victory Commemorative Park, Geoje'}
+  - {key: battle-of-waterloo, place: waterloo-battlefield, visitable: true, visit_site: 'Lion''s Mound and Waterloo 1815 Memorial, Braine-l''Alleud'}
+  - {key: battle-of-kwiju-1019, place: kuju, visitable: false}
+  - {key: battles-of-tangdao-and-caishi-1161, place: caishi, visitable: false}
+  - {key: battle-of-tot-dong-chuc-dong-1426, place: tot-dong-chuc-dong, visitable: false}
+  - {key: battle-of-britain, visitable: true, visit_site: 'Battle of Britain Bunker and visitor centre, Uxbridge', places: [{place: battle-of-britain-bunker, role: command, note: No. 11 Group's operations room}]}
+  - {key: battle-of-towton, visitable: true, visit_site: 'Towton Battlefield Trail, Lord Dacre''s Cross and the visitor centre at the Crooked Billet'}
+  - {key: battle-of-naseby, visitable: true, visit_site: 'Naseby Battlefield viewpoints (Fairfax Viewpoint, Cromwell Monument)'}
+  - {key: battle-of-marston-moor, visitable: true, visit_site: Battle monument on the road between Long Marston and Tockwith}
+  - {key: battle-of-edgehill, visitable: true, visit_site: Edge Hill footpaths and the exhibition in Radway church}
+  - {key: battle-of-sedgemoor, visitable: true, visit_site: 'Battlefield monument, and the display in Westonzoyland church'}
+  - {key: battle-of-tewkesbury, visitable: true, visit_site: Tewkesbury Battle Trail and Bloody Meadow}
+  - {key: battle-of-barnet, visitable: true, visit_site: Hadley Highstone obelisk and Barnet Museum}
+  - {key: battle-of-the-boyne, visitable: true, visit_site: 'Battle of the Boyne Visitor Centre, Oldbridge House'}
+  - {key: battle-of-agincourt-1415, visitable: true, visit_site: 'Centre historique médiéval, Azincourt'}
+  - {key: battle-of-crecy-1346, visitable: true, visit_site: Crécy battlefield viewing tower and sculpture garden}
+  - {key: battle-of-bouvines-1214, visitable: true, visit_site: 'Church of Saint-Pierre, Bouvines: 21 windows telling the story of the battle'}
+  - {key: battle-of-the-golden-spurs-1302, visitable: true, visit_site: 'Groeninge Monument in Groeningepark, and the 1302 experience in Kortrijk'}
+  - {key: battle-of-aljubarrota-1385, visitable: true, visit_site: Aljubarrota Battle Interpretation Centre (CIBA) and the Chapel of São Jorge}
+  - {key: battle-of-las-navas-de-tolosa-1212, visitable: true, visit_site: 'Museum of the Battle of Las Navas de Tolosa, Santa Elena'}
+  - {key: battle-of-the-standard-1138, visitable: true, visit_site: 'Battle of the Standard memorial, in a lay-by on the A167 near Northallerton'}
+  - {key: battle-of-orchomenus-86-bc, visitable: true, visit_site: Treasury of Minyas and the ancient theatre}
+  - {key: battle-of-stirling-bridge-1297, visitable: true, visit_site: The 15th-century Stirling Old Bridge and the National Wallace Monument}
+  - {key: battle-of-berlin, visitable: true, visit_site: Reichstag building}
+  - {key: battle-of-imphal, visitable: true, visit_site: Imphal War Cemetery}
+  - {key: battle-of-kohima, visitable: true, visit_site: Kohima War Cemetery}
+  - {key: battle-of-shanghai, visitable: true, visit_site: Sihang Warehouse}
+  - {key: battle-of-stalingrad, visitable: true, visit_site: Mamayev Kurgan}
+  - {key: fall-of-singapore, visitable: true, visit_site: Former Ford Factory}
+  - {key: second-battle-of-el-alamein, visitable: true, visit_site: El Alamein War Cemetery and Alamein Memorial}
+  - {key: siege-of-exeter-1068, visitable: true, visit_site: Rougemont Castle}
+  - {key: mongol-conquest-of-the-jin-1234, people: [{person: ogedei-khan, role: commander}], sources: [wp-ogedei-khan, wp-mongol-conquest-of-the-jin-dynasty], note: 'Allied Mongol and Song forces took Caizhou; Aizong hanged himself after naming Wanyan Chenglin heir, and Chenglin died in the fighting, ending the Jin dynasty. The Mongol Empire had crushed the Jin army at Sanfengshan in 1232 and taken several cities; the help of the Song came late.'}
+
+discrepancies:
+  - {key: llywelyn-death-place-1282, question: 'Where was Llywelyn ap Gruffudd killed in 1282?', about: [{event: death-of-llywelyn-ap-gruffudd-1282}, {place: cilmeri}], field: place, claims: [{value: 'At a bridge, with a ford upstream (Walter of Guisborough)', sources: [wp-battle-of-orewin-bridge]}, {value: 'In a fight with no river, bridge or ford (Hagnaby Chronicle)', sources: [wp-battle-of-orewin-bridge]}], note: 'The record uses Cilmeri, the article''s location and the site of the memorial. The article quotes J. Beverley Smith: ''We cannot decide between them''.'}
+  - {key: falkirk-1298-site, question: 'Where was the Battle of Falkirk fought in 1298?', about: [{event: battle-of-falkirk-1298}, {place: falkirk-battlefield}], field: place, claims: [{value: 'South of Callendar Wood, with the Glen Burn in front of the Scots', sources: [wp-battle-of-falkirk], note: 'The consensus among historians, the article says'}, {value: 'Campfield, around the modern Central Retail Park', sources: [wp-battle-of-falkirk]}, {value: 'Mumrills, the site of the Antonine Wall fort', sources: [wp-battle-of-falkirk]}], note: The record uses the site south of Callendar Wood.}
+  - {key: castillon-1453-camp-site, question: 'Where was the French camp at the Battle of Castillon in 1453?', about: [{event: battle-of-castillon-1453}, {place: castillon-battlefield}], field: place, claims: [{value: 'On the Colle plain in present-day Lamothe-Montravel, behind an old bend of the Lidoire (Drouyn)', sources: [wp-battle-of-castillon]}, {value: 'In front of the town of Castillon, about 200 metres away (Adam, 2024)', sources: [wp-battle-of-castillon]}], note: The record uses the article's own coordinates.}
+

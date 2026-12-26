@@ -83,6 +83,7 @@ An entry whose `key` already exists is an **update**: only the fields given chan
 | `place` | Place key: the main place |
 | `places` | Every other place it happened at: list of `{place: key, role: …, note: …}`. Roles: `venue`, `ceremony`, `village`, `start`, `finish`, … The note says what happened there ("Swimming; Paralympic swimming"). The map shows them all when the event is selected |
 | `people` | List of `{person: key, role: …}` (victor, defeated, crowned, died, …) |
+| `part_of` | Key of the larger event this one belongs to: a battle's war, or a campaign that is itself part of the war. One only, the closest; name any other in the note. The war then lists it and maps its place. The preview refuses a loop and warns when the years don't fit. Needs `sql/023` |
 | `prominence`, `obsidian_link`, `note`, `sources` | As above |
 
 ### `museums`

@@ -34,6 +34,7 @@ const fmtDate = iso => { if (!iso) return null; const [y, m, d] = iso.split("-")
 const fmtYear = y => y == null ? null : y < 0 ? `${-y} BC` : y === 0 ? "BC/AD" : `${y}`;
 const fmtSpan = (a, b) => a == null || b == null || b >= 0 && a >= 0 ? `${fmtYear(a) ?? "?"}–${fmtYear(b) ?? "?"}`
   : b < 0 ? `${-a}–${-b} BC` : `${-a} BC–AD ${Math.max(1, b)}`;
+const eventYears = e => e.end_year != null && e.end_year !== e.start_year ? fmtSpan(e.start_year, e.end_year) : fmtYear(e.start_year) ?? "date unknown";
 const yearsBetween = (a, b) => b - a - (a < 0 && b > 0 ? 1 : 0);
 const byYear = (a, b) => (a ?? Infinity) - (b ?? Infinity) || 0;  // unknown years last
 // Years written so parseQuery reads them back: "384 BC", "AD 14", "1066".
@@ -115,6 +116,19 @@ function indexData(raw) {
   const byId = byIdEarly;
   const eventById = Object.fromEntries(events.map(e => [e.id, e]));
   const placeById = Object.fromEntries(places.map(p => [p.id, p]));
+  // An event can be part of a larger one (sql/023: a battle of its war). partsOf lists what belongs directly to an
+  // event, in date order; allPartsOf adds the parts of its parts (a campaign's battles); wholesOf goes the other way,
+  // the nearest first. `seen` guards against a loop, which the intake tool refuses.
+  const partsBy = {};
+  (raw.events || []).forEach(e => { if (e.part_of_id != null) (partsBy[e.part_of_id] ||= []).push(e); });
+  Object.values(partsBy).forEach(l => l.sort((a, b) => byYear(a.start_year, b.start_year) || monthOf(a) - monthOf(b) || (a.start_date || "").localeCompare(b.start_date || "")));
+  const partsOf = id => partsBy[id] || [];
+  const allPartsOf = (id, seen = new Set([id])) => partsOf(id).filter(e => !seen.has(e.id) && seen.add(e.id)).flatMap(e => [e, ...allPartsOf(e.id, seen)]);
+  const wholesOf = id => {
+    const out = [], seen = new Set([id]);
+    for (let e = eventById[eventById[id]?.part_of_id]; e && !seen.has(e.id); e = eventById[e.part_of_id]) { seen.add(e.id); out.push(e); }
+    return out;
+  };
   const parentLinks = rels.filter(r => r.rel_type === "parent");
   const spouseLinks = rels.filter(r => r.rel_type === "spouse");
   const parentsOf = id => parentLinks.filter(r => r.target_id === id).map(r => byId[r.source_id]).filter(Boolean);
@@ -147,7 +161,7 @@ function indexData(raw) {
   const portrayedIn = f => (f.portrayedIds || []).map(id => byId[id]).filter(Boolean);
   return { people, rels, events, ep, places, pp, byId, eventById, placeById, parentLinks, spouseLinks,
     parentsOf, childrenOf, spousesOf, doubtOf, marriedIn, marriageYear, startOf, endOf, eventsOf, peopleInEvent, placesOfPerson, neighbours,
-    eventsAt, momentsAt, titles, filmsSetAt, filmsAbout, filmsPortraying, portrayedIn,
+    eventsAt, momentsAt, partsOf, allPartsOf, wholesOf, titles, filmsSetAt, filmsAbout, filmsPortraying, portrayedIn,
     regionOf: Object.fromEntries((raw.realms || []).map(r => [r.name, r.region])),
     countryOf: Object.fromEntries((raw.realms || []).map(r => [r.name, r.modern_country])),
     // When each realm existed, and the countries it covers today (sql/017), each with its own years when they differ.
@@ -552,10 +566,15 @@ const MODERN_HEAD = t => !NOT_HEAD.test(t) && /^(president of|führer of|chief o
 // Heads of government, and leaders of a movement or a government in exile (de Gaulle's Free France), who rank below a
 // sitting head of state (Pétain, 1940-1944).
 const HEAD_OF_GOVERNMENT = t => /^(prime minister|premier|chancellor|leader) of\b/i.test(t);
-const HEAD_OF_STATE = t => SOVEREIGN.test(t) || MODERN_HEAD(t);
-// 0 = sovereign, 1 = co-ruler of one (Byzantine co-emperor, co-king), 2 = a modern head of state, 3 = a head of
-// government (prime minister, premier, chancellor), 4 = everything else (dukes, regents, offices, commands).
-const titleRank = t => /\bco-/i.test(t) ? 1 : SOVEREIGN.test(t) ? 0 : MODERN_HEAD(t) ? 2 : HEAD_OF_GOVERNMENT(t) ? 3 : 4;
+// The Roman Republic had no king: two consuls led it each year, and a dictator, while there was one, stood above them.
+const ROMAN_DICTATOR = /^dictator of rome\b/i, ROMAN_CONSUL = /^consul of rome\b/i;
+const HEAD_OF_STATE = t => SOVEREIGN.test(t) || MODERN_HEAD(t) || ROMAN_DICTATOR.test(t) || ROMAN_CONSUL.test(t);
+// Order for naming who led a realm: heads of state first, with consuls after a dictator, then everyone else.
+const leadRank = t => ROMAN_CONSUL.test(t) ? 1 : HEAD_OF_STATE(t) ? 0 : 2;
+// 0 = sovereign, 1 = co-ruler of one (Byzantine co-emperor, co-king), 2 = a modern head of state or a Roman dictator,
+// 3 = a head of government (prime minister, premier, chancellor) or a Roman consul, 4 = everything else (dukes, regents,
+// offices, commands).
+const titleRank = t => /\bco-/i.test(t) ? 1 : SOVEREIGN.test(t) ? 0 : MODERN_HEAD(t) || ROMAN_DICTATOR.test(t) ? 2 : HEAD_OF_GOVERNMENT(t) || ROMAN_CONSUL.test(t) ? 3 : 4;
 // The title to show under a name: one held in the view's years if it asks for some, else the highest held in life.
 function headlineTitle(id, from, to) {
   let ts = S.db.titlesOf(id);
@@ -1041,14 +1060,19 @@ function selectEvent(id) {
     drawMap();
     return;
   }
+  // A war's places are those of the events in it: how many there are, and which can be visited.
+  const across = db.partsOf(id).length ? [...new Map(stopsForEvent(id).map(s => [s.place.id, s.place])).values()] : [];
+  const open = across.filter(pl => pl.visitable_today);
   const dl = h("dl");
   [["Date", fmtDate(e.start_date) || fmtYear(e.start_year) || "Unknown"],
    ...(e.end_year != null && e.end_year !== e.start_year ? [["Ended", fmtYear(e.end_year)]] : []),
-   ["Where", place ? placeLink(place, place.historical_name ? ` (then ${place.historical_name})` : "") : (e.location || "Unknown")],
+   ...(db.wholesOf(id).length ? [["Part of", joinNodes(db.wholesOf(id).map(w => eventLink(w, ` (${eventYears(w)})`)))]] : []),
+   ["Where", place ? placeLink(place, place.historical_name ? ` (then ${place.historical_name})` : "") : (e.location || (across.length ? `${across.length} place${across.length === 1 ? "" : "s"}, on the map below` : "Unknown"))],
    ...(e.venues?.length ? [[`Venues (${e.venues.length})`, joinNodes(e.venues.map(v => db.placeById[v.place_id]).map((pl, i) => pl && placeLink(pl, ` (${e.venues[i].note || e.venues[i].role})`)).filter(Boolean))]] : []),
+   ...(db.partsOf(id).length ? [[`Events in it (${db.partsOf(id).length})`, db.partsOf(id).map(o => h("div", {}, eventLink(o, ` (${eventYears(o)})`)))]] : []),
    ["People", joinNodes(db.peopleInEvent(id).map(x => personLink(x.person, x.role ? ` (${x.role})` : "")), "None linked")],
    ...(db.filmsAbout(id).length ? [["Films about it", joinNodes(db.filmsAbout(id).map(f => eventLink(f, ` (${fmtYear(f.start_year)})`)))]] : []),
-   ["Visit today", e.visitable_today ? (e.visit_site || "Yes") : "No"],
+   ["Visit today", e.visitable_today ? (e.visit_site || "Yes") : open.length ? open.map(pl => h("div", {}, placeLink(pl))) : "No"],
    ...externalRow("event", e.key),
    ["Sources", sourceLinks(db.sourcesFor("event", e.key))],
    ["Obsidian note", obsidianLink(e.obsidian_link)]]
@@ -1246,7 +1270,16 @@ function stopsForPerson(id) {
   });
   return stops.sort(byStop);
 }
+// An event's own places, then those of the events in it (a war's battlefields), in date order. Where the war lists a
+// place that one of its battles has too, only the battle's stop is kept.
 function stopsForEvent(id) {
+  const own = ownStops(id), parts = S.db.allPartsOf(id);
+  if (!parts.length) return own;
+  const inside = parts.flatMap(e => ownStops(e.id).map(s => ({ ...s, node: eventLink(e), month: monthOf(e), order: e.id }))).sort(byStop);
+  const taken = new Set(inside.map(s => s.place.id));
+  return [...own.filter(s => !taken.has(s.place.id)), ...inside];
+}
+function ownStops(id) {
   const e = S.db.eventById[id];
   const at = (e?.placeIds || [e?.place_id]).map(pid => S.db.placeById[pid]).filter(Boolean);
   const what = place => { const v = (e.venues || []).filter(x => x.place_id === place.id).map(x => x.note || x.role); return v.length ? `${e.name}: ${v.join("; ")}` : e.name; };
@@ -1331,7 +1364,8 @@ function drawMap() {
     if (!routes.length) emptyMsg = "No places recorded for anyone in this view yet.";
   } else if (S.selected?.kind === "event") {
     const s = stopsForEvent(S.selected.id);
-    if (s.length) routes = [{ event: db.eventById[S.selected.id], stops: s, color: "var(--madder)" }]; else emptyMsg = "No place recorded for this event yet.";
+    // A war's battles are separate places, not a journey, so no line joins them.
+    if (s.length) routes = [{ event: db.eventById[S.selected.id], stops: s, color: "var(--madder)", scattered: db.partsOf(S.selected.id).length > 0 }]; else emptyMsg = "No place recorded for this event yet.";
   } else if (S.selected?.kind === "person") {
     const p = db.byId[S.selected.id], s = stopsForPerson(p.id);
     if (s.length) routes = [{ person: p, stops: s, color: colorFor(p) }]; else emptyMsg = `No places recorded for ${p.name} yet.`;
@@ -1378,7 +1412,7 @@ function drawMap() {
     routes.forEach(r => {
       const xy = r.stops.map(s => proj([Number(s.place.lng), Number(s.place.lat)]));
       const dd = xy.filter((p, i) => i === 0 || p[0] !== xy[i - 1][0] || p[1] !== xy[i - 1][1]);
-      if (dd.length > 1) el("path", { d: "M" + dd.map(p => p.join(",")).join("L"), class: "route", stroke: r.color }, g);
+      if (dd.length > 1 && !r.scattered) el("path", { d: "M" + dd.map(p => p.join(",")).join("L"), class: "route", stroke: r.color }, g);
     });
     const numbered = S.mapMode !== "everyone";
     let n = 0; const labelled = new Set();
@@ -2431,7 +2465,9 @@ function pickEvent(set, kind) {
   const best = es => es.filter(e => !e.film).sort((a, b) => near(a) - near(b) || evOrder(a, b))[0];
   const ofPerson = set.person != null ? best(db.eventsOf(set.person).map(x => x.event).filter(e => near(e) <= 10)) : null;
   const atPlace = set.place != null ? best(db.eventsAt(set.place).filter(e => near(e) <= 10)) : null;
-  const thatYear = y != null ? db.events.filter(e => !e.film && overlaps(e.start_year, e.end_year ?? e.start_year, y, y)).sort(evOrder) : [];
+  // A war already under way (1943) comes after what began that year, or every year of it would open on the war itself.
+  const carried = e => e.start_year < y && db.partsOf(e.id).length > 0;
+  const thatYear = y != null ? db.events.filter(e => !e.film && overlaps(e.start_year, e.end_year ?? e.start_year, y, y)).sort((a, b) => carried(a) - carried(b) || evOrder(a, b)) : [];
   const inYear = thatYear.find(e => !X.country || inCountryEvent(e, X.country)), anywhere = thatYear[0];
   const nearInCountry = y != null && X.country ? best(db.events.filter(e => e.start_year != null && near(e) <= 10 && inCountryEvent(e, X.country))) : null;
   const sameYear = e => e && near(e) === 0 ? e : null;
@@ -2893,7 +2929,7 @@ function worldCard() {
   away.sort((a, b) => REGIONS.indexOf(regionOf(a)) - REGIONS.indexOf(regionOf(b)) || a.localeCompare(b));
   // A realm's leaders that year: its sovereign or president first.
   const leaderRow = (r, withRegion) => {
-    const ts = titles.filter(t => t.realm === r).sort((a, b) => !HEAD_OF_STATE(a.title) - !HEAD_OF_STATE(b.title) || byYear(a.start_year, b.start_year));
+    const ts = titles.filter(t => t.realm === r).sort((a, b) => leadRank(a.title) - leadRank(b.title) || byYear(a.start_year, b.start_year));
     const realmBtn = xBtn(r, `Put ${realmCountry(r) || r} first`, () => realmCountry(r) && setCountry(realmCountry(r)));
     realmBtn.classList.add("xrealm");
     return h("li", {}, h("span", {}, realmBtn, " ",
@@ -2926,11 +2962,12 @@ function eventCard() {
   const stars = e.prominence ? "★".repeat(e.prominence) + "☆".repeat(5 - e.prominence) : null;
   // Around it: other events with the same people or at the same place, within ten years, in date order.
   const ids = new Set(ppl.map(x => x.person.id));
-  const around = e.start_year == null ? [] : db.events.filter(o => o.id !== e.id && !o.film && o.start_year != null && Math.abs(o.start_year - e.start_year) <= 10
+  const linked = new Set([...db.wholesOf(e.id), ...db.partsOf(e.id)].map(o => o.id));   // already listed above
+  const around = e.start_year == null ? [] : db.events.filter(o => o.id !== e.id && !linked.has(o.id) && !o.film && o.start_year != null && Math.abs(o.start_year - e.start_year) <= 10
     && ((o.place_id != null && o.place_id === e.place_id) || db.peopleInEvent(o.id).some(x => ids.has(x.person.id))))
     .sort((a, b) => byYear(a.start_year, b.start_year) || (a.start_date || "").localeCompare(b.start_date || ""));
   const venues = (e.venues || []).map(v => ({ v, pl: db.placeById[v.place_id] })).filter(x => x.pl);
-  const films = db.filmsAbout(e.id);
+  const films = db.filmsAbout(e.id), wholes = db.wholesOf(e.id), parts = db.partsOf(e.id);
   return [
     h("h2", { text: e.name }),
     h("div", { class: "xsub" }, [e.type, null].filter(Boolean).join(""), e.type ? " · " : "",
@@ -2938,7 +2975,9 @@ function eventCard() {
       e.end_year != null && e.end_year !== e.start_year ? ["–", xYear(e.end_year)] : null,
       pl ? [" · ", xPlace(pl, pl.historical_name ? ` (then ${pl.historical_name})` : "")] : e.location ? ` · ${e.location}` : null,
       stars ? h("span", { class: "yrs", title: `Prominence ${e.prominence} of 5`, text: ` ${stars}` }) : null),
+    wholes.length ? h("div", { class: "xsub" }, "Part of ", ...wholes.flatMap((w, i) => [i ? ", in " : null, xEvent(w)]).filter(Boolean)) : null,
     e.note ? h("p", { class: "xnote-text", text: e.note }) : null,
+    parts.length ? xSec(`Events in it (${parts.length})`, xList("event", parts, 6, o => row2([xEvent(o), db.placeById[o.place_id] ? [" · ", xPlace(db.placeById[o.place_id])] : null].flat().filter(Boolean), xYear(o.start_year)))) : null,
     xSec("Who took part", ppl.length ? xChips("event", ppl.sort((a, b) => (b.person === main) - (a.person === main) || fame(b.person) - fame(a.person)), 8,
       x => h("span", { class: "xchip" }, xPerson(x.person), x.role ? h("span", { class: "yrs", text: ` ${x.role}` }) : null)) : h("p", { class: "hint", text: "Nobody linked yet." })),
     venues.length ? xSec(`Places (${venues.length})`, xList("event", venues, 4, x => row2(xPlace(x.pl), x.v.note || x.v.role))) : null,
@@ -3067,9 +3106,8 @@ async function placeBorderMap() {
 function partOf(pl) {
   const db = S.db, y = X.year;
   if (y == null) return null;
-  const sovereign = t => HEAD_OF_STATE(t.title) ? 0 : 1;
   const realmNode = r => {
-    const ts = db.titles.filter(t => t.realm === r && overlaps(t.start_year, t.end_year, y, y) && db.byId[t.entity_id]).sort((a, b) => sovereign(a) - sovereign(b));
+    const ts = db.titles.filter(t => t.realm === r && overlaps(t.start_year, t.end_year, y, y) && db.byId[t.entity_id]).sort((a, b) => leadRank(a.title) - leadRank(b.title));
     const note = (db.realmInfo[r]?.countries || []).find(c => normCountry(c.country) === placeCountry(pl))?.note;
     return h("span", {}, h("b", { text: r }), note ? h("span", { class: "yrs", text: ` (${note})` }) : null, ts.length ? [" · ", xPerson(db.byId[ts[0].entity_id])] : null);
   };

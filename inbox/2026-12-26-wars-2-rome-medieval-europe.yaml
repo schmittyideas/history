@@ -1,0 +1,374 @@
+batch:
+  title: "Wars 2: Rome and medieval Europe, with their battles"
+  requested: "Let events belong to a larger event, then add the missing wars"
+  date: 2026-12-26
+
+# Needs sql/023 (events.part_of_id). Each link follows the "part of" line of the event's own English Wikipedia article,
+# read on 2026-12-26, or its opening text where there is no such line (mostly treaties). An event whose article names two
+# wars goes under the closer one, and the war's note names the other.
+# - The Hundred Years' War was already here as "Start of the Hundred Years' War", dated 1337 to 1453. It only gets its
+#   plain name. The Third Crusade gets its end year, 1192.
+# - Left out: events whose article names no war with an entry (Hattin, Kosovo, Legnano), the Council of Clermont (before
+#   the First Crusade began), the Treaty of Picquigny (22 years after the Hundred Years' War), and Buckingham's
+#   rebellion, whose article does not place it in the Wars of the Roses.
+
+sources:
+  - {key: wp-social-war-91-bc, title: "Social War (91–87 BC) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Social_War_(91%E2%80%9387_BC)"}
+  - {key: wp-first-mithridatic-war, title: "First Mithridatic War (Wikipedia)", url: "https://en.wikipedia.org/wiki/First_Mithridatic_War"}
+  - {key: wp-norman-conquest, title: "Norman Conquest (Wikipedia)", url: "https://en.wikipedia.org/wiki/Norman_Conquest"}
+  - {key: wp-first-crusade, title: "First Crusade (Wikipedia)", url: "https://en.wikipedia.org/wiki/First_Crusade"}
+  - {key: wp-reconquista, title: "Reconquista (Wikipedia)", url: "https://en.wikipedia.org/wiki/Reconquista"}
+  - {key: wp-granada-war, title: "Granada War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Granada_War"}
+  - {key: wp-anglo-french-war-1213, title: "Anglo-French War (1213–1214) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Anglo-French_War_(1213%E2%80%931214)"}
+  - {key: wp-scottish-norwegian-war, title: "Scottish–Norwegian War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Scottish%E2%80%93Norwegian_War"}
+  - {key: wp-edwardian-conquest-of-wales, title: "Conquest of Wales by Edward I (Wikipedia)", url: "https://en.wikipedia.org/wiki/Conquest_of_Wales_by_Edward_I"}
+  - {key: wp-war-of-the-sicilian-vespers, title: "War of the Sicilian Vespers (Wikipedia)", url: "https://en.wikipedia.org/wiki/War_of_the_Sicilian_Vespers"}
+  - {key: wp-first-war-of-scottish-independence, title: "First War of Scottish Independence (Wikipedia)", url: "https://en.wikipedia.org/wiki/First_War_of_Scottish_Independence"}
+  - {key: wp-second-war-of-scottish-independence, title: "Second War of Scottish Independence (Wikipedia)", url: "https://en.wikipedia.org/wiki/Second_War_of_Scottish_Independence"}
+  - {key: wp-franco-flemish-war-1297, title: "Franco-Flemish War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Franco-Flemish_War"}
+  - {key: wp-castilian-civil-war-1351, title: "Castilian Civil War of 1351–1369 (Wikipedia)", url: "https://en.wikipedia.org/wiki/Castilian_Civil_War_of_1351%E2%80%931369"}
+  - {key: wp-portuguese-interregnum-1383, title: "1383–1385 Portuguese interregnum (Wikipedia)", url: "https://en.wikipedia.org/wiki/1383%E2%80%931385_Portuguese_interregnum"}
+  - {key: wp-glyndwr-rebellion, title: "Glyndŵr rebellion (Wikipedia)", url: "https://en.wikipedia.org/wiki/Glynd%C5%B5r_rebellion"}
+  - {key: wp-wars-of-the-roses, title: "Wars of the Roses (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wars_of_the_Roses"}
+  - {key: wp-burgundian-wars, title: "Burgundian Wars (Wikipedia)", url: "https://en.wikipedia.org/wiki/Burgundian_Wars"}
+  - {key: wp-war-of-the-castilian-succession, title: "War of the Castilian Succession (Wikipedia)", url: "https://en.wikipedia.org/wiki/War_of_the_Castilian_Succession"}
+
+events:
+  # The wars
+  - key: social-war-91-bc
+    name: "Social War"
+    type: War
+    year: -91
+    end_year: -87
+    prominence: 3
+    note: "Rome against its Italian allies, who rose late in 91 BC. Fought mostly to 88 BC, with some holdouts until 87 BC; Rome won."
+    sources: [wp-social-war-91-bc]
+  - key: first-mithridatic-war
+    name: "First Mithridatic War"
+    type: War
+    year: -89
+    end_year: -85
+    prominence: 4
+    people:
+      - {person: sulla, role: "Roman commander"}
+    note: "Rome against Mithridates VI of Pontus in Anatolia and Greece. Sulla won in the field, but the struggle for power in Rome made him end the war with the Treaty of Dardanos."
+    sources: [wp-first-mithridatic-war]
+  - key: norman-conquest
+    name: "Norman Conquest of England"
+    type: War
+    year: 1066
+    end_year: 1072
+    estimated: true
+    prominence: 5
+    people:
+      - {person: william-i-of-england, role: "conqueror"}
+      - {person: harold-ii-of-england, role: "defeated and killed"}
+    note: "William of Normandy landed at Pevensey on 28 September 1066 and won the crown at Hastings on 14 October. He faced rebellions for years and was not secure on the throne until after 1072, the end year used here."
+    sources: [wp-norman-conquest]
+  - key: first-crusade
+    name: "First Crusade"
+    type: War
+    date: 1096-08-15
+    end_year: 1099
+    prominence: 5
+    note: "The first of the Crusades, 15 August 1096 to 12 August 1099. It took Nicaea and Jerusalem and ended in a Crusader victory."
+    sources: [wp-first-crusade]
+  - key: reconquista
+    name: "Reconquista"
+    type: War
+    year: 718
+    end_year: 1492
+    estimated: true
+    prominence: 5
+    note: "The campaigns of the northern Christian kingdoms of Iberia against Muslim-ruled al-Andalus. The start is traditionally the Battle of Covadonga (c. 718 or 722); it ended with the capture of Granada in 1492."
+    sources: [wp-reconquista]
+  - key: granada-war
+    name: "Granada War"
+    type: War
+    year: 1482
+    month: 2
+    end_year: 1492
+    part_of: reconquista
+    prominence: 4
+    people:
+      - {person: isabella-i-of-castile, role: "victor"}
+      - {person: ferdinand-ii-of-aragon, role: "victor"}
+    note: "Ten years of seasonal campaigns by Isabella I of Castile and Ferdinand II of Aragon against the Emirate of Granada, February 1482 to 2 January 1492. It ended Muslim rule in Iberia."
+    sources: [wp-granada-war]
+  - key: anglo-french-war-1213
+    name: "Anglo-French War of 1213-1214"
+    type: War
+    year: 1213
+    end_year: 1214
+    prominence: 3
+    people:
+      - {person: philip-ii-of-france, role: "victor"}
+      - {person: john-of-england, role: "defeated"}
+    note: "King John and his allies tried to curb Philip II and win back the lands John had lost a decade earlier. It ended with Philip's victory at Bouvines."
+    sources: [wp-anglo-french-war-1213]
+  - key: scottish-norwegian-war
+    name: "Scottish-Norwegian War"
+    type: War
+    year: 1262
+    end_year: 1266
+    prominence: 2
+    people:
+      - {person: alexander-iii-of-scotland, role: "king of Scotland"}
+    note: "Fought over who owned the Hebrides. Largs was its only major battle; the Treaty of Perth ended it."
+    sources: [wp-scottish-norwegian-war]
+  - key: edwardian-conquest-of-wales
+    name: "Conquest of Wales by Edward I"
+    type: War
+    year: 1277
+    end_year: 1283
+    prominence: 4
+    people:
+      - {person: edward-i-of-england, role: "conqueror"}
+    note: "Two campaigns, in 1277 and 1282-1283. The first cut back the lands of Llywelyn ap Gruffudd; the second overran all the remaining Welsh principalities."
+    sources: [wp-edwardian-conquest-of-wales]
+  - key: war-of-the-sicilian-vespers
+    name: "War of the Sicilian Vespers"
+    type: War
+    date: 1282-03-30
+    end_year: 1302
+    prominence: 4
+    people:
+      - {person: james-ii-of-aragon, role: "king of Aragon"}
+      - {person: charles-ii-of-naples, role: "king of Naples"}
+      - {person: philip-iii-of-france, role: "king of France"}
+    note: "The Crown of Aragon against Angevin Naples, France and the papacy for the throne of Sicily, 30 March 1282 to 31 August 1302. The House of Barcelona kept the island."
+    sources: [wp-war-of-the-sicilian-vespers]
+  - key: first-war-of-scottish-independence
+    name: "First War of Scottish Independence"
+    type: War
+    date: 1296-03-26
+    end_year: 1328
+    prominence: 4
+    people:
+      - {person: robert-i-of-scotland, role: "Scottish commander"}
+      - {person: edward-i-of-england, role: "king of England to 1307"}
+      - {person: edward-ii-of-england, role: "king of England 1307-1327"}
+      - {person: edward-iii-of-england, role: "king of England from 1327"}
+    note: "From the English invasion of 26 March 1296 to the Treaty of Edinburgh-Northampton in 1328, which recognised Scotland's independence."
+    sources: [wp-first-war-of-scottish-independence]
+  - key: second-war-of-scottish-independence
+    name: "Second War of Scottish Independence"
+    type: War
+    date: 1332-08-06
+    end_year: 1357
+    prominence: 3
+    people:
+      - {person: david-ii-of-scotland, role: "king of Scotland"}
+      - {person: edward-iii-of-england, role: "king of England"}
+    note: "Edward Balliol's English-backed invasion of 6 August 1332 and the war against the supporters of David II that followed, to 3 October 1357. Its article also counts it within the Hundred Years' War."
+    sources: [wp-second-war-of-scottish-independence]
+  - key: franco-flemish-war-1297
+    name: "Franco-Flemish War"
+    type: War
+    year: 1297
+    end_year: 1305
+    prominence: 3
+    people:
+      - {person: philip-iv-of-france, role: "king of France"}
+    note: "The Kingdom of France against the County of Flanders. The Flemish won at the Golden Spurs in 1302."
+    sources: [wp-franco-flemish-war-1297]
+  - key: castilian-civil-war-1351
+    name: "Castilian Civil War"
+    type: Civil war
+    year: 1351
+    end_year: 1369
+    part_of: start-of-the-hundred-years-war-1337
+    prominence: 3
+    people:
+      - {person: peter-of-castile, role: "king, defeated"}
+      - {person: henry-ii-of-castile, role: "victor"}
+    note: "King Peter against his illegitimate half-brother Henry of Trastámara for the crown of Castile. It became part of the Hundred Years' War."
+    sources: [wp-castilian-civil-war-1351]
+  - key: portuguese-interregnum-1383
+    name: "Portuguese succession war of 1383-1385"
+    type: War
+    date: 1383-04-02
+    end_year: 1385
+    part_of: start-of-the-hundred-years-war-1337
+    prominence: 3
+    people:
+      - {person: john-i-of-portugal, role: "victor"}
+      - {person: john-i-of-castile, role: "defeated"}
+    note: "King Ferdinand I died in 1383 leaving no sons, and John of Castile claimed Portugal through his wife. John of Avis was crowned in 1385 and won at Aljubarrota. The article counts it as part of the Hundred Years' War."
+    sources: [wp-portuguese-interregnum-1383]
+  - key: glyndwr-rebellion
+    name: "Glyndŵr rebellion"
+    type: Rebellion
+    year: 1400
+    end_year: 1416
+    estimated: true
+    prominence: 3
+    people:
+      - {person: henry-iv-of-england, role: "king of England"}
+    note: "Owain Glyndŵr's Welsh rising against English rule, 1400 to about 1416. At its height he held most of Wales and a parliament at Machynlleth."
+    sources: [wp-glyndwr-rebellion]
+  - key: wars-of-the-roses
+    name: "Wars of the Roses"
+    type: Civil war
+    date: 1455-05-22
+    end_year: 1487
+    prominence: 5
+    people:
+      - {person: henry-vi-of-england, role: "Lancastrian king"}
+      - {person: edward-iv-of-england, role: "Yorkist king"}
+      - {person: richard-iii-of-england, role: "Yorkist king, killed"}
+      - {person: henry-vii-of-england, role: "victor"}
+    note: "The houses of York and Lancaster fought for the English throne, 22 May 1455 to 16 June 1487. Henry VII's victory at Bosworth brought in the Tudors."
+    sources: [wp-wars-of-the-roses]
+  - key: burgundian-wars
+    name: "Burgundian Wars"
+    type: War
+    year: 1474
+    end_year: 1477
+    prominence: 3
+    note: "Charles the Bold of Burgundy against the Swiss Confederacy and its allies. He was beaten three times and killed at Nancy in 1477."
+    sources: [wp-burgundian-wars]
+  - key: war-of-the-castilian-succession
+    name: "War of the Castilian Succession"
+    type: War
+    year: 1475
+    end_year: 1479
+    prominence: 3
+    people:
+      - {person: isabella-i-of-castile, role: "victor"}
+      - {person: ferdinand-ii-of-aragon, role: "victor"}
+    note: "Isabella I against Joanna la Beltraneja, backed by Portugal, for the crown of Castile. The Treaty of Alcáçovas of 4 September 1479 recognised Isabella."
+    sources: [wp-war-of-the-castilian-succession]
+
+  # Already here: a plain name and an end year
+  - {key: start-of-the-hundred-years-war-1337, name: "Hundred Years' War"}
+  - {key: third-crusade-1189, end_year: 1192}
+
+  # social-war-91-bc
+  - {key: battle-of-nola-89-bc, part_of: social-war-91-bc}
+
+  # first-mithridatic-war
+  - {key: siege-of-athens-and-piraeus-87-bc, part_of: first-mithridatic-war}
+  - {key: battle-of-chaeronea-86-bc, part_of: first-mithridatic-war}
+  - {key: battle-of-orchomenus-86-bc, part_of: first-mithridatic-war}
+  - {key: treaty-of-dardanos-85-bc, part_of: first-mithridatic-war}
+
+  # sullas-civil-war-83-bc
+  - {key: sulla-lands-at-brundisium-83-bc, part_of: sullas-civil-war-83-bc}
+  - {key: battle-of-sacriportus-82-bc, part_of: sullas-civil-war-83-bc}
+  - {key: battle-of-the-colline-gate-82-bc, part_of: sullas-civil-war-83-bc}
+
+  # norman-conquest
+  - {key: norman-invasion-fleet-assembles-1066, part_of: norman-conquest}
+  - {key: norman-fleet-sails-1066, part_of: norman-conquest}
+  - {key: norman-landing-at-pevensey-1066, part_of: norman-conquest}
+  - {key: battle-of-hastings, part_of: norman-conquest}
+  - {key: siege-of-exeter-1068, part_of: norman-conquest}
+  - {key: harrying-of-the-north-1069, part_of: norman-conquest}
+  - {key: siege-of-ely-1071, part_of: norman-conquest}
+
+  # first-crusade
+  - {key: first-crusade-at-constantinople-1096, part_of: first-crusade}
+  - {key: first-crusade-at-nicaea-1097, part_of: first-crusade}
+  - {key: capture-of-jerusalem-1099, part_of: first-crusade}
+
+  # third-crusade-1189
+  - {key: capture-of-acre-1191, part_of: third-crusade-1189}
+  - {key: richard-i-saladin-settlement-1192, part_of: third-crusade-1189}
+
+  # fourth-crusade-1202
+  - {key: siege-of-zadar-1202, part_of: fourth-crusade-1202}
+  - {key: fourth-crusade-restores-isaac-ii-1203, part_of: fourth-crusade-1202}
+  - {key: sack-of-constantinople-1204, part_of: fourth-crusade-1202}
+
+  # albigensian-crusade-1208
+  - {key: battle-of-muret-1213, part_of: albigensian-crusade-1208}
+  - {key: treaty-of-paris-1229, part_of: albigensian-crusade-1208}
+
+  # reconquista
+  - {key: battle-of-cervera, part_of: reconquista}
+  - {key: conquest-of-toledo-1085, part_of: reconquista}
+  - {key: battle-of-sagrajas-1086, part_of: reconquista}
+  - {key: battle-of-alarcos-1195, part_of: reconquista}
+  - {key: battle-of-las-navas-de-tolosa-1212, part_of: reconquista}
+  - {key: capture-of-cordoba-1236, part_of: reconquista}
+  - {key: capture-of-seville-1248, part_of: reconquista}
+  - {key: capture-of-gibraltar-1309, part_of: reconquista}
+  - {key: battle-of-rio-salado-1340, part_of: reconquista}
+  - {key: conquest-of-ceuta-1415, part_of: reconquista}
+
+  # granada-war
+  - {key: fall-of-granada-1492, part_of: granada-war}
+
+  # the-anarchy
+  - {key: battle-of-the-standard-1138, part_of: the-anarchy}
+
+  # great-revolt-1173
+  - {key: battle-of-alnwick-1174, part_of: great-revolt-1173}
+
+  # anglo-french-war-1213
+  - {key: battle-of-bouvines-1214, part_of: anglo-french-war-1213}
+
+  # scottish-norwegian-war
+  - {key: battle-of-largs-1263, part_of: scottish-norwegian-war}
+  - {key: treaty-of-perth-1266, part_of: scottish-norwegian-war}
+
+  # edwardian-conquest-of-wales
+  - {key: death-of-llywelyn-ap-gruffudd-1282, part_of: edwardian-conquest-of-wales}
+
+  # war-of-the-sicilian-vespers
+  - {key: sicilian-vespers-1282, part_of: war-of-the-sicilian-vespers}
+  - {key: aragonese-crusade-1285, part_of: war-of-the-sicilian-vespers}
+  - {key: treaty-of-anagni-1295, part_of: war-of-the-sicilian-vespers}
+  - {key: treaty-of-caltabellotta-1302, part_of: war-of-the-sicilian-vespers}
+
+  # first-war-of-scottish-independence
+  - {key: battle-of-dunbar-1296, part_of: first-war-of-scottish-independence}
+  - {key: battle-of-stirling-bridge-1297, part_of: first-war-of-scottish-independence}
+  - {key: battle-of-falkirk-1298, part_of: first-war-of-scottish-independence}
+  - {key: battle-of-bannockburn-1314, part_of: first-war-of-scottish-independence}
+  - {key: treaty-of-edinburgh-northampton-1328, part_of: first-war-of-scottish-independence}
+
+  # second-war-of-scottish-independence
+  - {key: battle-of-nevilles-cross-1346, part_of: second-war-of-scottish-independence}
+
+  # franco-flemish-war-1297
+  - {key: battle-of-the-golden-spurs-1302, part_of: franco-flemish-war-1297}
+
+  # start-of-the-hundred-years-war-1337
+  - {key: battle-of-sluys-1340, part_of: start-of-the-hundred-years-war-1337}
+  - {key: battle-of-crecy-1346, part_of: start-of-the-hundred-years-war-1337}
+  - {key: siege-of-calais-1346, part_of: start-of-the-hundred-years-war-1337}
+  - {key: battle-of-poitiers-1356, part_of: start-of-the-hundred-years-war-1337}
+  - {key: treaty-of-bretigny-1360, part_of: start-of-the-hundred-years-war-1337}
+  - {key: battle-of-agincourt-1415, part_of: start-of-the-hundred-years-war-1337}
+  - {key: treaty-of-troyes-1420, part_of: start-of-the-hundred-years-war-1337}
+  - {key: siege-of-orleans-1429, part_of: start-of-the-hundred-years-war-1337}
+  - {key: treaty-of-arras-1435, part_of: start-of-the-hundred-years-war-1337}
+  - {key: battle-of-formigny-1450, part_of: start-of-the-hundred-years-war-1337}
+  - {key: battle-of-castillon-1453, part_of: start-of-the-hundred-years-war-1337}
+
+  # castilian-civil-war-1351
+  - {key: battle-of-najera-1367, part_of: castilian-civil-war-1351}
+  - {key: battle-of-montiel-1369, part_of: castilian-civil-war-1351}
+
+  # portuguese-interregnum-1383
+  - {key: battle-of-aljubarrota-1385, part_of: portuguese-interregnum-1383}
+
+  # glyndwr-rebellion
+  - {key: battle-of-shrewsbury-1403, part_of: glyndwr-rebellion}
+
+  # wars-of-the-roses
+  - {key: battle-of-northampton-1460, part_of: wars-of-the-roses}
+  - {key: battle-of-towton, part_of: wars-of-the-roses}
+  - {key: battle-of-barnet, part_of: wars-of-the-roses}
+  - {key: battle-of-tewkesbury, part_of: wars-of-the-roses}
+  - {key: battle-of-bosworth-field, part_of: wars-of-the-roses}
+  - {key: battle-of-stoke-field, part_of: wars-of-the-roses}
+
+  # burgundian-wars
+  - {key: battle-of-nancy-1477, part_of: burgundian-wars}
+
+  # war-of-the-castilian-succession
+  - {key: battle-of-toro-1476, part_of: war-of-the-castilian-succession}
+  - {key: treaty-of-alcacovas-1479, part_of: war-of-the-castilian-succession}

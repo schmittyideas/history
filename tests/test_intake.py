@@ -394,6 +394,36 @@ def test_event_places():
     errs = intake.plan_files(intake.World(db), [("b.yaml", bad)]).errors
     assert any("unknown place `nowhere`" in e for e in errs) and any("needs `place` and `role`" in e for e in errs)
 
+def test_event_part_of():
+    db = FakeDB(snapshot())
+    ev = lambda k, y, **kw: {"key": k, "name": k, "type": "x", "year": y, "sources": ["s"], **kw}
+    doc = {"batch": {"title": "t"}, "sources": [{"key": "s", "title": "S"}],
+           "events": [ev("battle", 1644, part_of="campaign"), ev("campaign", 1643, end_year=1645, part_of="war"), ev("war", 1642, end_year=1651)]}
+    plan = intake.plan_files(intake.World(db), [("a.yaml", doc)])
+    assert not plan.errors and not plan.warnings, (plan.errors, plan.warnings)
+    intake.apply_files(intake.World(db), [("a.yaml", doc)], log=lambda m: None)
+    by = {r["key"]: r for r in db.t["events"] if r.get("key")}
+    assert by["battle"]["part_of_id"] == by["campaign"]["id"] and by["campaign"]["part_of_id"] == by["war"]["id"]
+    assert by["war"].get("part_of_id") is None
+    # A loop through what the database already holds, an unknown parent, an event of itself, and years that don't fit.
+    bad = {"batch": {"title": "t"}, "events": [{"key": "war", "part_of": "battle"}, {"key": "battle-of-hastings", "part_of": "nowhere"},
+                                               {"key": "campaign", "part_of": "campaign"}]}
+    errs = intake.plan_files(intake.World(db), [("b.yaml", bad)]).errors
+    assert any("event `war`: part_of `battle` makes a loop" in e for e in errs) and any("unknown event `nowhere`" in e for e in errs)
+    assert any("event `campaign`: part_of `campaign` makes a loop" in e for e in errs), errs
+    late = {"batch": {"title": "t"}, "events": [{"key": "battle-of-hastings", "part_of": "war"}]}
+    plan = intake.plan_files(intake.World(db), [("c.yaml", late)])
+    assert not plan.errors and any("outside the years of `war` (1642 to 1651)" in w for w in plan.warnings), plan.warnings
+
+    class OldDB(FakeDB):  # before sql/023: files without part_of still work, one with it is refused
+        def select(self, table, columns="*", **eq):
+            if "part_of_id" in columns:
+                raise RuntimeError("events: HTTP 400: column does not exist")
+            return super().select(table, columns, **eq)
+    old = intake.World(OldDB(snapshot()))
+    assert any("sql/023" in e for e in intake.plan_files(old, [("a.yaml", doc)]).errors)
+    assert not intake.plan_files(old, [("d.yaml", {"batch": {"title": "t"}, "events": [{"key": "battle-of-hastings", "note": "n"}]})]).errors
+
 def test_event_month():
     db = FakeDB(snapshot()); world = intake.World(db)
     doc = {"batch": {"title": "t"}, "sources": [{"key": "s", "title": "S"}],
@@ -428,4 +458,4 @@ def test_uncertain_links():
     assert any("no note saying why" in w for w in intake.plan_files(intake.World(db), [("c.yaml", quiet)]).warnings)
 
 if __name__ == "__main__":
-    test_example_plans_and_applies(); test_errors_are_caught(); test_bad_dates_are_errors_not_crashes(); test_restdb_reads_every_page(); test_person_image_fields(); test_artworks(); test_person_coverage(); test_museums(); test_place_dates_and_builders(); test_titles(); test_realms(); test_realm_countries(); test_discrepancies_are_stored_and_surfaced(); test_external_links(); test_event_places(); test_event_month(); test_uncertain_links(); print("\nALL TESTS PASSED")
+    test_example_plans_and_applies(); test_errors_are_caught(); test_bad_dates_are_errors_not_crashes(); test_restdb_reads_every_page(); test_person_image_fields(); test_artworks(); test_person_coverage(); test_museums(); test_place_dates_and_builders(); test_titles(); test_realms(); test_realm_countries(); test_discrepancies_are_stored_and_surfaced(); test_external_links(); test_event_places(); test_event_month(); test_event_part_of(); test_uncertain_links(); print("\nALL TESTS PASSED")
