@@ -150,11 +150,18 @@ Source: Ty, 2026-10-10.
 
 ## Done
 
+#### [P2] Battlefields: where each battle was fought, and what you can visit
+`type: enhancement` · `area: data` · `status: done`
+
+Battles and sieges that belong to a war now have a place wherever a source gives one, and say what there is to visit wherever a source supports it. Many approximate points were replaced by the source's own coordinates. Two batches: PR #323 and battlefields 2. Done 2026-12-26.
+No place, because nobody knows where they were fought: Sacriportus, Myriokephalon, Bapheus. The header of `inbox/2026-12-26-battlefields-2.yaml` lists the sites with nothing to visit in the sources read.
+Source: Ty, 2026-12-26.
+
 #### [P2] Wars: link battles to their war, and add the missing wars
 `type: enhancement` · `area: data` · `status: done`
 
-An event can be part of a larger one (`part_of`, sql/023), so a war lists its battles and maps their places, and a battle links back to its war. Three batches added 49 wars and linked 192 events, each following the "part of" line of the event's Wikipedia article. PRs #319, #320, #321 and the batch 3 one. Done 2026-12-26.
-Left out: the Holocaust events, the WWII conferences and trials, and wars that cover centuries of loosely linked fighting (Mughal-Rajput wars, Ghurid campaigns in India, Muscovite-Lithuanian Wars, Mongol invasions of Syria, Ottoman wars in Europe). "End of the Jin dynasty" and "Fall of Caizhou and end of the Jin" are the same event entered twice.
+An event can be part of a larger one (`part_of`, sql/023), so a war lists its battles and maps their places, and a battle links back to its war. Three batches added 49 wars and linked 192 events, each following the "part of" line of the event's Wikipedia article. PRs #319 to #322. Done 2026-12-26.
+Left out: the Holocaust events, the WWII conferences and trials, and wars that cover centuries of loosely linked fighting (Mughal-Rajput wars, Ghurid campaigns in India, Muscovite-Lithuanian Wars, Mongol invasions of Syria, Ottoman wars in Europe). "End of the Jin dynasty" and "Fall of Caizhou and end of the Jin" are the same event entered twice; sql/024 removes the first (approved 2026-12-26).
 Source: Ty, 2026-12-26.
 
 #### [P3] Recent searches: remember the last 5 per search box
