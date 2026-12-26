@@ -1,0 +1,100 @@
+batch:
+  title: "Battlefields 2: the remaining sites, and what you can visit"
+  requested: "Fill in the battlefields"
+  date: 2026-12-26
+
+# Follows battlefields 1. Coordinates come from Wikipedia unless the place's note says otherwise.
+# - The two battles of Dunbar (1296, 1650) shared the town as their place; each now has its own field.
+# - Still not marked visitable, because no source read says there is anything to see: Pelekanon, Sluys, Río Salado, Toro,
+#   Marj Dabiq, Kuju, Caishi, Tốt Động, Çamurlu, Ridaniya, Dunbar (1296), Cervera, Sagrajas, Nájera, Colline Gate, Ely (1071).
+# - Not visitable: Midway (visitor programme suspended), Iwo Jima, and the sea battles (Coral Sea, Leyte Gulf, Philippine Sea).
+
+sources:
+  - {key: wp-samokov, title: Samokov (Wikipedia), url: 'https://en.wikipedia.org/wiki/Samokov'}
+  - {key: wp-chi-lang-district, title: Chi Lăng district (Wikipedia), url: 'https://en.wikipedia.org/wiki/Chi_L%C4%83ng_district'}
+  - {key: wp-bac-giang, title: Bắc Giang (Wikipedia), url: 'https://en.wikipedia.org/wiki/B%E1%BA%AFc_Giang'}
+  - {key: wp-malazgirt, title: Malazgirt (Wikipedia), url: 'https://en.wikipedia.org/wiki/Malazgirt'}
+  - {key: wp-kerameikos, title: Kerameikos (Wikipedia), url: 'https://en.wikipedia.org/wiki/Kerameikos'}
+  - {key: wp-chaeronea, title: Chaeronea (Wikipedia), url: 'https://en.wikipedia.org/wiki/Chaeronea'}
+  - {key: wp-belgrade-fortress, title: Belgrade Fortress (Wikipedia), url: 'https://en.wikipedia.org/wiki/Belgrade_Fortress'}
+  - {key: wp-millmount-fort, title: Millmount Fort (Wikipedia), url: 'https://en.wikipedia.org/wiki/Millmount_Fort'}
+  - {key: wp-fort-royal-hill, title: Fort Royal Hill (Wikipedia), url: 'https://en.wikipedia.org/wiki/Fort_Royal_Hill'}
+  - {key: wp-orleans, title: Orléans (Wikipedia), url: 'https://en.wikipedia.org/wiki/Orl%C3%A9ans'}
+  - {key: wp-zutphen, title: Zutphen (Wikipedia), url: 'https://en.wikipedia.org/wiki/Zutphen'}
+  - {key: wp-battle-of-the-bulge-monument, title: Battle of the Bulge Monument (Wikipedia), url: 'https://en.wikipedia.org/wiki/Battle_of_the_Bulge_Monument'}
+  - {key: wp-bastogne-war-museum, title: Bastogne War Museum (Wikipedia), url: 'https://en.wikipedia.org/wiki/Bastogne_War_Museum'}
+  - {key: wp-museum-great-patriotic-war-moscow, title: 'Museum of the Great Patriotic War, Moscow (Wikipedia)', url: 'https://en.wikipedia.org/wiki/Museum_of_the_Great_Patriotic_War%2C_Moscow'}
+  - {key: wp-piskaryovskoye-memorial-cemetery, title: Piskaryovskoye Memorial Cemetery (Wikipedia), url: 'https://en.wikipedia.org/wiki/Piskaryovskoye_Memorial_Cemetery'}
+  - {key: wp-cornerstone-of-peace, title: Cornerstone of Peace (Wikipedia), url: 'https://en.wikipedia.org/wiki/Cornerstone_of_Peace'}
+  - {key: vgp-chi-lang, title: 'Chi Lang historical relic site, vestiges of feats (Viet Nam Government News)', url: 'https://en.baochinhphu.vn/chi-lang-historical-relic-site-vestiges-of-feats-11137166.htm'}
+  - {key: vietnamplus-xuong-giang, title: Relic site in Bac Giang evokes visitors' patriotism (VietnamPlus), url: 'https://en.vietnamplus.vn/relic-site-in-bac-giang-evokes-visitors-patriotism-post172693.vnp'}
+  - {key: ktriptips-chilcheollyang, title: Chilcheollyang Naval Battle Memorial Park Exhibition Hall (KTripTips), url: 'https://www.ktriptips.com/kor/culture/2406404'}
+  - {key: falkirk-monument-smr-602, title: 'First Battle of Falkirk Monument, SMR 602 (Falkirk Council collections)', url: 'https://collections.falkirk.gov.uk/objects/144976/sites-and-monument-record-first-battle-of-falkirk-monument-smr-602'}
+  - {key: britishbattles-castillon, title: Battle of Castillon (BritishBattles.com), url: 'https://britishbattles.com/one-hundred-years-war/battle-of-castillon'}
+  - {key: memorialmuseums-kursk, title: Memorial to the Battle of Kursk (Memorial Museums), url: 'https://memorialmuseums.org/eng/denkmaeler/view/1505/Memorial-to-the-Battle-of-Kursk'}
+  - {key: canmore-dunbar-1296, title: 'Spott, Battle of Dunbar (Canmore, site 57629)', url: 'https://canmore.org.uk/site/57629/spott-battle-of-dunbar'}
+  - {key: hes-dunbar-ii, title: 'Battle of Dunbar II, BTL7 (Historic Environment Scotland)', url: 'https://portal.historicenvironment.scot/designation/BTL7'}
+  - {key: tclm-montiel-castle, title: Castle of La Estrella or of Montiel (Turismo Castilla-La Mancha), url: 'https://en.www.turismocastillalamancha.es/patrimonio/castillo-de-la-estrella-o-de-montiel-76364'}
+  - {key: mycityhunt-sidney-statue, title: 'Statue of Sir Philip Sidney, Zutphen (myCityHunt)', url: 'https://www.mycityhunt.co.uk/cities/zutphen-nl-10840/poi/statue-of-sir-philip-sidney-58417'}
+
+places:
+  - {key: camurlu-battlefield, name: Çamurlu battlefield, kind: battlefield, city: Samokov, region: Sofia Province, country: Bulgaria, lat: 42.3333, lng: 23.55, visitable: false, note: 'The article places the battle near modern Samokov, south-east of Sofia. The point is the town, so approximate.', sources: [wp-battle-of-camurlu, wp-samokov]}
+  - {key: chi-lang-pass, name: Chi Lăng Pass, kind: battlefield, region: Lạng Sơn, country: Vietnam, lat: 21.667, lng: 106.667, visitable: true, visit_site: Chi Lăng historical relic site, note: 'Where Lê Lợi''s army ambushed and killed the Ming general Liu Sheng in 1427. The relic site runs about 20 km along the Thương river and counts 52 relics of several wars. The point is Chi Lăng district''s, so approximate.', sources: [wp-lam-son-uprising, wp-chi-lang-district, vgp-chi-lang]}
+  - {key: xuong-giang-citadel, name: Xương Giang citadel, kind: fortress, city: Bắc Giang, region: Bắc Giang, country: Vietnam, lat: 21.2833, lng: 106.2333, visitable: true, visit_site: 'Xương Giang Temple and exhibition house, Bắc Giang', note: 'The Ming citadel that the Lam Sơn army stormed on 28 September 1427. A temple and exhibition house, built from 2012, stand beside what is left of it. The point is the city, so approximate.', sources: [wp-lam-son-uprising, wp-bac-giang, vietnamplus-xuong-giang]}
+  - {key: chilcheollyang-battle-park, name: Chilcheollyang battle site, kind: battlefield, city: Geoje, region: South Gyeongsang, country: South Korea, lat: 34.9777, lng: 128.6282, visitable: true, visit_site: 'Chilcheollyang Naval Battle Memorial Park and exhibition hall, Geoje', note: 'Off Geoje, where Won Gyun''s fleet was destroyed in 1597. The point is the memorial park; the article''s own coordinates fall further south-west.', sources: [wp-battle-of-chilcheollyang, ktriptips-chilcheollyang]}
+  - {key: falkirk-battlefield, visitable: true, visit_site: 'First Battle of Falkirk monument, Victoria Park', note: 'The site is uncertain. The point is the article''s own, south of Callendar Wood; the monument in Victoria Park stands on the traditional site.', sources: [falkirk-monument-smr-602]}
+  - {key: castillon-battlefield, visitable: true, visit_site: Talbot's memorial ('la Tombe de Talbot') on the battlefield, sources: [britishbattles-castillon]}
+  - {key: manzikert-battlefield, visitable: true, visit_site: Malazgirt Castle, sources: [wp-malazgirt]}
+  - {key: montiel-castle, visitable: true, visit_site: 'Castle of La Estrella, Montiel (ruins, free to enter)', lat: 38.698, lng: -2.8649, sources: [tclm-montiel-castle]}
+  - {key: chaeronea-battlefield, visitable: true, visit_site: 'The Lion of Chaeronea, from the earlier battle of 338 BC', sources: [wp-chaeronea]}
+  - {key: orleans, visitable: true, visit_site: House of Joan of Arc (rebuilt) and her statue on Place du Martroi, sources: [wp-orleans]}
+  - {key: drogheda, visitable: true, visit_site: Millmount Fort and Museum, sources: [wp-millmount-fort]}
+  - {key: zutphen-battlefield, visitable: true, visit_site: 'Statue of Sir Philip Sidney in the Slingerbos park, and Zutphen''s old town walls', sources: [wp-zutphen, mycityhunt-sidney-statue]}
+  - {key: kerameikos, name: Kerameikos, kind: archaeological site, city: Athens, region: Attica, country: Greece, lat: 37.9783, lng: 23.7189, note: Ancient quarter and cemetery by the Dipylon and Sacred Gates. Sulla's army razed the Pompeion and the buildings around it in 86 BC. The excavated area and its museum are open to visitors., visitable: true, visit_site: Kerameikos archaeological site and museum, sources: [wp-kerameikos]}
+  - {key: belgrade-fortress, name: Belgrade Fortress, kind: fortress, city: Belgrade, region: Belgrade, country: Serbia, lat: 44.8233, lng: 20.4503, note: 'Fell to the Ottomans in 1521 and stayed Ottoman, with short breaks, until 1867. Belgrade''s most visited sight.', visitable: true, visit_site: Belgrade Fortress, sources: [wp-belgrade-fortress]}
+  - {key: fort-royal-hill, name: Fort Royal Hill, kind: fortress, city: Worcester, region: Worcestershire, country: England, lat: 52.1867, lng: -2.2223, note: 'Remains of a Civil War fort, now a park. Its capture made the Royalist position hopeless on 3 September 1651. John Adams and Thomas Jefferson came here in 1786.', visitable: true, visit_site: Fort Royal Hill park, sources: [wp-fort-royal-hill, wp-battle-of-worcester]}
+  - {key: battle-of-the-bulge-monument, name: Battle of the Bulge Monument (Mardasson), kind: memorial, city: Bastogne, region: Luxembourg Province, country: Belgium, lat: 50.0097, lng: 5.7389, architect: Georges Dedoyard, note: Honours the American soldiers killed or wounded in the battle; its inner panels tell the story. The Bastogne War Museum (2014) is next to it., visitable: true, visit_site: Battle of the Bulge Monument and Bastogne War Museum, sources: [wp-battle-of-the-bulge-monument, wp-bastogne-war-museum]}
+  - {key: victory-museum-moscow, name: Museum of the Great Patriotic War (Victory Museum), kind: museum, city: Moscow, country: Russia, lat: 55.7306, lng: 37.5039, founded: 1995, note: 'On Poklonnaya Gora, in Victory Park. Covers the whole war on the Eastern Front; opened on 9 May 1995.', visitable: true, visit_site: 'Victory Museum, Poklonnaya Gora', sources: [wp-museum-great-patriotic-war-moscow]}
+  - {key: piskaryovskoye-memorial-cemetery, name: Piskaryovskoye Memorial Cemetery, kind: cemetery, city: Saint Petersburg, country: Russia, lat: 59.9969, lng: 30.4214, note: Holds about half a million civilian victims of the siege. The memorial complex opened on 9 May 1960., visitable: true, visit_site: Piskaryovskoye Memorial Cemetery, sources: [wp-piskaryovskoye-memorial-cemetery, wp-siege-of-leningrad]}
+  - {key: cornerstone-of-peace, name: Cornerstone of Peace, kind: memorial, city: Itoman, region: Okinawa, country: Japan, lat: 26.0952, lng: 127.725, note: 'On Mabuni Hill, the site of the Japanese headquarters, where the last heavy fighting took place in late June 1945. The Peace Memorial Museum is beside it.', visitable: true, visit_site: 'Cornerstone of Peace and Okinawa Prefectural Peace Memorial Museum, Itoman', sources: [wp-cornerstone-of-peace]}
+  - {key: prokhorovka, visitable: true, visit_site: Prokhorovka memorial complex and tank battle museum, sources: [memorialmuseums-kursk]}
+  - {key: dunbar-1296-battlefield, name: Dunbar battlefield (1296), kind: battlefield, city: Spott, region: East Lothian, country: Scotland, lat: 55.9762, lng: -2.5223, visitable: false, note: 'At Spott, near Dunbar. On the Inventory of Historic Battlefields.', sources: [canmore-dunbar-1296, wp-battle-of-dunbar-1296]}
+  - {key: dunbar-1650-battlefield, name: Dunbar battlefield (1650), kind: battlefield, city: Dunbar, region: East Lothian, country: Scotland, lat: 55.9838, lng: -2.4844, visitable: true, visit_site: 'Battle monument beside the old main road, south-east of Dunbar', note: 'Around the Brox Burn, below Doon Hill. Quarrying, the railway and the A1 have damaged part of it.', sources: [wp-battle-of-dunbar-1650, hes-dunbar-ii]}
+  - {key: sedgemoor-battlefield, lat: 51.1156, lng: -2.9283, sources: [wp-battle-of-sedgemoor]}
+  - {key: aljubarrota-battlefield, lat: 39.6394, lng: -8.8444, sources: [wp-battle-of-aljubarrota]}
+  - {key: bouvines-battlefield, lat: 50.58, lng: 3.225, sources: [wp-battle-of-bouvines]}
+  - {key: kortrijk-battlefield, lat: 50.8289, lng: 3.2758, sources: [wp-battle-of-the-golden-spurs]}
+  - {key: cowdon-moor, lat: 54.3735, lng: -1.4473, sources: [wp-battle-of-the-standard]}
+  - {key: agincourt-battlefield, lat: 50.4636, lng: 2.1417, sources: [wp-battle-of-agincourt]}
+
+events:
+  - {key: battle-of-camurlu-1413, place: camurlu-battlefield, note: 'On the plain of Chamurli (modern Samokov, Bulgaria) Mehmed Celebi, with the Serbian despot Stefan Lazarevic, beat his brother Musa. Musa killed Hassan, the aga of Mehmed''s Janissaries, who tried to turn his troops, and was wounded; he fled, was caught and strangled. Mehmed became sole sultan, ending the Interregnum.'}
+  - {key: battle-of-chi-lang-xuong-giang-1427, place: chi-lang-pass, visitable: true, visit_site: 'Chi Lăng historical relic site; Xương Giang Temple and exhibition house, Bắc Giang', places: [{place: xuong-giang-citadel, role: siege, note: 'The citadel, stormed on 28 September 1427'}]}
+  - {key: battle-of-ridaniya-1517, place: cairo, note: 'Selim I routed the Mamluk sultan Tuman bay II at the entrenchment outside Cairo (Tuman killed Sinan Pasha, thinking him Selim) and entered Cairo; Tuman was caught on 26 March and executed on 13 April 1517. The end of the Mamluk Sultanate. The article gives only "near Cairo", so it is placed at the city.'}
+  - {key: battle-of-chilcheollyang-1597, place: chilcheollyang-battle-park, visitable: true, visit_site: 'Chilcheollyang Naval Battle Memorial Park and exhibition hall, Geoje'}
+  - {key: battle-of-falkirk-1298, visitable: true, visit_site: 'First Battle of Falkirk monument, Victoria Park'}
+  - {key: battle-of-castillon-1453, visitable: true, visit_site: Talbot's memorial ('la Tombe de Talbot') on the battlefield}
+  - {key: battle-of-manzikert-1071, visitable: true, visit_site: Malazgirt Castle}
+  - {key: battle-of-montiel-1369, visitable: true, visit_site: 'Castle of La Estrella, Montiel (ruins, free to enter)'}
+  - {key: battle-of-chaeronea-86-bc, visitable: true, visit_site: 'The Lion of Chaeronea, from the earlier battle of 338 BC'}
+  - {key: siege-of-orleans-1429, visitable: true, visit_site: House of Joan of Arc (rebuilt) and her statue on Place du Martroi}
+  - {key: siege-of-drogheda, visitable: true, visit_site: Millmount Fort and Museum}
+  - {key: battle-of-zutphen-1586, visitable: true, visit_site: 'Statue of Sir Philip Sidney in the Slingerbos park, and Zutphen''s old town walls'}
+  - {key: siege-of-athens-and-piraeus-87-bc, visitable: true, visit_site: Kerameikos archaeological site and museum, places: [{place: kerameikos, role: destruction, note: Sulla's army razed the buildings by the Sacred Gate}]}
+  - {key: siege-of-belgrade-1521, visitable: true, visit_site: Belgrade Fortress, places: [{place: belgrade-fortress, role: siege, note: Taken by Suleiman in 1521}]}
+  - {key: battle-of-worcester, visitable: true, visit_site: Fort Royal Hill park, places: [{place: fort-royal-hill, role: fighting, note: 'The Royalist fort above the Sidbury Gate, stormed by the Essex militia'}]}
+  - {key: battle-of-the-bulge, visitable: true, visit_site: Battle of the Bulge Monument and Bastogne War Museum, places: [{place: battle-of-the-bulge-monument, role: memorial, note: Star-shaped American memorial beside the Bastogne War Museum}]}
+  - {key: battle-of-moscow, visitable: true, visit_site: 'Victory Museum, Poklonnaya Gora', places: [{place: victory-museum-moscow, role: memorial, note: 'Museum of the war on the Eastern Front, in Victory Park'}]}
+  - {key: siege-of-leningrad, visitable: true, visit_site: Piskaryovskoye Memorial Cemetery, places: [{place: piskaryovskoye-memorial-cemetery, role: memorial, note: Burial place of about half a million civilians who died in the siege}]}
+  - {key: battle-of-okinawa-1945, visitable: true, visit_site: 'Cornerstone of Peace and Okinawa Prefectural Peace Memorial Museum, Itoman', places: [{place: cornerstone-of-peace, role: memorial, note: 'Names of over 240,000 dead, on Mabuni Hill where the battle ended'}]}
+  - {key: battle-of-kursk, visitable: true, visit_site: Prokhorovka memorial complex and tank battle museum}
+  - {key: battle-of-dunbar-1296, place: dunbar-1296-battlefield}
+  - {key: battle-of-dunbar-1650, place: dunbar-1650-battlefield, visitable: true, visit_site: 'Battle monument beside the old main road, south-east of Dunbar'}
+  - {key: battle-of-largs-1263, note: 'Indecisive, but King Haakon IV of Norway, whose fleet was damaged by storms, withdrew and died in Orkney on 15 December 1263.'}
+  - {key: battle-of-pelekanon-1329, note: Andronikos III's mercenary relief force for Nicaea was routed by Orhan's disciplined troops near Nicomedia (modern Maltepe). Orhan's first major battle; Andronikos never fought a field battle against the Ottomans again. The day (10 or 15 June) is already a discrepancy (pelekanon-june-1329).}
+  - {key: battle-of-nevilles-cross-1346, note: 'David II invaded England to relieve the French after Crecy, was defeated, took two arrow wounds to the face and was captured by Sir John de Coupland. He was held for 11 years.'}
+  - {key: battle-of-marj-dabiq-1516, note: Selim I beat the Mamluk sultan al-Ghawri north of Aleppo after the right wing's commanders were killed and Khair Bey's left wing withdrew; al-Ghawri died on the field. Selim entered Aleppo and Damascus (mid-October).}
+
+discrepancies:
+  - {key: falkirk-1298-site, question: 'Where was the Battle of Falkirk fought in 1298?', about: [{event: battle-of-falkirk-1298}, {place: falkirk-battlefield}], field: place, claims: [{value: 'South of Callendar Wood, with the Glen Burn in front of the Scots', sources: [wp-battle-of-falkirk], note: 'The consensus among historians, the article says'}, {value: 'Campfield, around the modern Central Retail Park', sources: [wp-battle-of-falkirk]}, {value: 'Mumrills, the site of the Antonine Wall fort', sources: [wp-battle-of-falkirk]}, {value: 'Victoria Park, where the monument stands', sources: [falkirk-monument-smr-602], note: The traditional site}], note: The record uses the site south of Callendar Wood.}
+
