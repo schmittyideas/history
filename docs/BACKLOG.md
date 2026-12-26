@@ -62,12 +62,6 @@ Source: `docs/intake-format.md` ("used for lanes later").
 
 ### In progress
 
-#### [P2] Wars: link battles to their war, and add the missing wars
-`type: enhancement` · `area: data` · `status: in-progress` · `issue: —`
-
-An event can be part of a larger one (`part_of`, sql/023), so a war lists its battles and maps their places, and a battle links back to its war. The site, the intake tool and the format are ready. Left: apply `sql/023` to the History database (it needs the History Supabase connector or Ty), then the batches: about 30 missing wars and 150 to 200 links, WWII and the English Civil War first.
-Source: Ty, 2026-12-26.
-
 #### [P1] Places: today's location (city, county, country) and current coordinates
 `type: task` · `area: data` · `status: ready` · `issue: #39`
 
@@ -155,6 +149,13 @@ Batch 14 (55 pre-1500 masters, sculptors, major architects and graphic artists, 
 Source: Ty, 2026-10-10.
 
 ## Done
+
+#### [P2] Wars: link battles to their war, and add the missing wars
+`type: enhancement` · `area: data` · `status: done`
+
+An event can be part of a larger one (`part_of`, sql/023), so a war lists its battles and maps their places, and a battle links back to its war. Three batches added 49 wars and linked 192 events, each following the "part of" line of the event's Wikipedia article. PRs #319, #320, #321 and the batch 3 one. Done 2026-12-26.
+Left out: the Holocaust events, the WWII conferences and trials, and wars that cover centuries of loosely linked fighting (Mughal-Rajput wars, Ghurid campaigns in India, Muscovite-Lithuanian Wars, Mongol invasions of Syria, Ottoman wars in Europe). "End of the Jin dynasty" and "Fall of Caizhou and end of the Jin" are the same event entered twice.
+Source: Ty, 2026-12-26.
 
 #### [P3] Recent searches: remember the last 5 per search box
 `type: enhancement` · `area: site` · `status: done` · `issue: #310`
