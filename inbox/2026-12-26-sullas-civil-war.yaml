@@ -1,0 +1,27 @@
+batch:
+  title: "Sulla's civil war, 83-82 BC"
+  requested: "Add Sulla's civil war as its own entry, with a start and end"
+  date: 2026-12-26
+
+# Source: the English Wikipedia article "Sulla's civil war" (revision 1390983680), which dates the war 83-82 BC and ends
+# it with the Battle of the Colline Gate. Sertorius's resistance in Spain, to 72 BC, is counted there as a separate war.
+# The landing at Brundisium was typed "Civil war" in the first batch. It becomes "Invasion", so that type marks only wars.
+
+sources:
+  - {key: wp-sullas-civil-war, title: "Sulla's civil war (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sulla%27s_civil_war"}
+
+events:
+  - key: sullas-civil-war-83-bc
+    name: Sulla's civil war
+    type: Civil war
+    year: -83
+    end_year: -82
+    place: rome
+    places:
+      - {place: brindisi, role: start, note: "Sulla landed here in the spring of 83 BC"}
+      - {place: colline-gate-rome, role: finish, note: "The deciding battle, 1 November 82 BC"}
+    people: [{person: sulla, role: victor}]
+    prominence: 4
+    note: "Sulla, back from the war with Mithridates, fought the party of Marius and Cinna, both already dead, for control of Rome. It was led by Carbo, Norbanus and the younger Marius. Sulla won at the Colline Gate and became dictator. Followers of Marius held out in Spain under Sertorius until 72 BC."
+    sources: [wp-sullas-civil-war]
+  - {key: sulla-lands-at-brundisium-83-bc, type: Invasion}
