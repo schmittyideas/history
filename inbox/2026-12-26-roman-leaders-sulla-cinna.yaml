@@ -45,7 +45,7 @@ sources:
   - {key: wp-pozzuoli, title: "Pozzuoli (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pozzuoli"}
 
 people:
-  - key: lucius-cornelius-sulla
+  - key: sulla
     name: Sulla
     type: Government
     roles: [general]
@@ -66,7 +66,7 @@ people:
     note: "Lucius Cornelius Sulla, Roman general, twice consul, and dictator. He marched on Rome in 88 BC, beat Mithridates in Greece, won the civil war of 83-82 BC, killed his enemies by published lists, rewrote the constitution and then gave up power. The picture is a coin his grandson struck in 54 BC."
     sources: [wp-sulla]
 
-  - key: lucius-cornelius-cinna
+  - key: cinna
     name: Cinna
     type: Government
     sex: male
@@ -93,11 +93,11 @@ realms:
     sources: [wp-roman-republic]
 
 titles:
-  - {person: lucius-cornelius-sulla, title: Consul of Rome, realm: Roman Republic, from: -88, to: -88, note: "With Quintus Pompeius Rufus", sources: [wp-sulla]}
-  - {person: lucius-cornelius-sulla, title: "Proconsul, war against Mithridates", realm: Roman Republic, kind: military, from: -87, to: -84, note: "Declared a public enemy by Cinna's government in 87 BC, but kept his army", sources: [wp-sulla]}
-  - {person: lucius-cornelius-sulla, title: Dictator of Rome, realm: Roman Republic, from: -82, to: -80, to_estimated: true, note: "Appointed under the lex Valeria, without a time limit, to make laws and settle the republic. Resigned at the end of 81 or the start of 80 BC", sources: [wp-sulla, wp-constitutional-reforms-of-sulla]}
-  - {person: lucius-cornelius-sulla, title: Consul of Rome, realm: Roman Republic, from: -80, to: -80, note: "Second consulship, with Metellus Pius", sources: [wp-sulla]}
-  - {person: lucius-cornelius-cinna, title: Consul of Rome, realm: Roman Republic, from: -87, to: -84, note: "Four consulships in a row: with Gnaeus Octavius (87 BC), Marius and then Lucius Valerius Flaccus (86), and Gnaeus Papirius Carbo (85 and 84). The Senate removed him for part of 87 BC, then recognised him again", sources: [wp-lucius-cornelius-cinna]}
+  - {person: sulla, title: Consul of Rome, realm: Roman Republic, from: -88, to: -88, note: "With Quintus Pompeius Rufus", sources: [wp-sulla]}
+  - {person: sulla, title: "Proconsul, war against Mithridates", realm: Roman Republic, kind: military, from: -87, to: -84, note: "Declared a public enemy by Cinna's government in 87 BC, but kept his army", sources: [wp-sulla]}
+  - {person: sulla, title: Dictator of Rome, realm: Roman Republic, from: -82, to: -80, to_estimated: true, note: "Appointed under the lex Valeria, without a time limit, to make laws and settle the republic. Resigned at the end of 81 or the start of 80 BC", sources: [wp-sulla, wp-constitutional-reforms-of-sulla]}
+  - {person: sulla, title: Consul of Rome, realm: Roman Republic, from: -80, to: -80, note: "Second consulship, with Metellus Pius", sources: [wp-sulla]}
+  - {person: cinna, title: Consul of Rome, realm: Roman Republic, from: -87, to: -84, note: "Four consulships in a row: with Gnaeus Octavius (87 BC), Marius and then Lucius Valerius Flaccus (86), and Gnaeus Papirius Carbo (85 and 84). The Senate removed him for part of 87 BC, then recognised him again", sources: [wp-lucius-cornelius-cinna]}
 
 places:
   - {key: nola, name: Nola, kind: town, region: Campania, country: Italy, lat: 40.9261, lng: 14.5275, sources: [wp-nola]}
@@ -115,7 +115,7 @@ events:
     type: Battle
     year: -89
     place: nola
-    people: [{person: lucius-cornelius-sulla, role: victor}]
+    people: [{person: sulla, role: victor}]
     prominence: 2
     note: "In the Social War, Sulla chased the Italian rebels of Lucius Cluentius from Pompeii to Nola and killed Cluentius before its walls. He was awarded the grass crown, Rome's highest military honour."
     sources: [wp-battle-of-nola-89-bc, wp-sulla]
@@ -125,7 +125,7 @@ events:
     year: -88
     month: 8
     place: rome
-    people: [{person: lucius-cornelius-sulla, role: led the march}]
+    people: [{person: sulla, role: led the march}]
     prominence: 4
     note: "When Marius and the tribune Sulpicius took the command against Mithridates from him, the consul Sulla led his legions from Campania and seized Rome. Marius fled and Sulpicius was killed."
     sources: [wp-march-on-rome-88-bc, wp-sulla]
@@ -134,7 +134,7 @@ events:
     type: Civil war
     year: -87
     place: rome
-    people: [{person: lucius-cornelius-cinna, role: victor}]
+    people: [{person: cinna, role: victor}]
     prominence: 3
     note: "The Bellum Octavianum. Driven out by his fellow consul Octavius, Cinna won over the army at Nola, joined Marius and besieged Rome until the Senate took him back as consul. Octavius was killed, other opponents were purged, and Sulla was declared a public enemy."
     sources: [wp-lucius-cornelius-cinna]
@@ -145,7 +145,7 @@ events:
     end_year: -86
     place: athens
     places: [{place: piraeus, role: siege, note: "Archelaus held the port for Mithridates; Sulla burned it"}]
-    people: [{person: lucius-cornelius-sulla, role: victor}]
+    people: [{person: sulla, role: victor}]
     prominence: 3
     note: "Sulla besieged Athens, which had sided with Mithridates of Pontus, and its port. The city was stormed and sacked on 1 March 86 BC."
     sources: [wp-siege-of-athens-and-piraeus, wp-sulla]
@@ -154,7 +154,7 @@ events:
     type: Battle
     year: -86
     place: chaeronea-battlefield
-    people: [{person: lucius-cornelius-sulla, role: victor}]
+    people: [{person: sulla, role: victor}]
     prominence: 3
     note: "Sulla routed the army of Mithridates under Archelaus, in the early summer."
     sources: [wp-battle-of-chaeronea-86-bc, wp-sulla]
@@ -163,7 +163,7 @@ events:
     type: Battle
     year: -86
     place: orchomenus-boeotia
-    people: [{person: lucius-cornelius-sulla, role: victor}]
+    people: [{person: sulla, role: victor}]
     prominence: 2
     note: "Later in the same year as Chaeronea, Sulla beat Archelaus again and ended Mithridates's invasion of Europe."
     sources: [wp-battle-of-orchomenus, wp-sulla]
@@ -172,7 +172,7 @@ events:
     type: Treaty
     year: -85
     place: dardanus
-    people: [{person: lucius-cornelius-sulla, role: negotiated for Rome}]
+    people: [{person: sulla, role: negotiated for Rome}]
     prominence: 2
     note: "Sulla met Mithridates VI in the autumn. The king gave up his conquests and paid 2,000 talents, which freed Sulla to turn on his enemies in Italy."
     sources: [wp-treaty-of-dardanos, wp-sulla]
@@ -181,7 +181,7 @@ events:
     type: Mutiny
     year: -84
     place: ancona
-    people: [{person: lucius-cornelius-cinna, role: killed}]
+    people: [{person: cinna, role: killed}]
     prominence: 3
     note: "Early in the year Cinna began shipping an army across the Adriatic. The men still waiting at Ancona refused to board, mutinied and killed him."
     sources: [wp-lucius-cornelius-cinna]
@@ -190,7 +190,7 @@ events:
     type: Civil war
     year: -83
     place: brindisi
-    people: [{person: lucius-cornelius-sulla, role: led the landing}]
+    people: [{person: sulla, role: led the landing}]
     prominence: 2
     note: "Sulla came back to Italy in the spring with five legions of veterans and took the port without a fight, opening the civil war."
     sources: [wp-sulla, wp-sullas-civil-war]
@@ -199,7 +199,7 @@ events:
     type: Battle
     year: -82
     month: 4
-    people: [{person: lucius-cornelius-sulla, role: victor}]
+    people: [{person: sulla, role: victor}]
     prominence: 2
     note: "Sulla beat the younger Marius near Signia, when five of Marius's cohorts changed sides. Marius was then besieged in Praeneste."
     sources: [wp-battle-of-sacriportus, wp-sulla, wp-sullas-civil-war]
@@ -209,7 +209,7 @@ events:
     year: -82
     month: 11
     place: colline-gate-rome
-    people: [{person: lucius-cornelius-sulla, role: victor}]
+    people: [{person: sulla, role: victor}]
     prominence: 4
     note: "On 1 November, outside the walls of Rome, Sulla and Crassus beat the Samnites and Lucanians. The victory decided the civil war."
     sources: [wp-battle-of-the-colline-gate, wp-sulla]
@@ -219,21 +219,21 @@ events:
     year: -82
     month: 11
     place: rome
-    people: [{person: lucius-cornelius-sulla, role: ordered them}]
+    people: [{person: sulla, role: ordered them}]
     prominence: 3
     note: "From 3 November Sulla published lists of enemies whom anyone could kill for a reward, and whose property was seized. About 1,500 nobles were condemned; some estimates put the dead as high as 9,000."
     sources: [wp-sulla, wp-sullas-civil-war]
 
 moments:
-  - {person: lucius-cornelius-sulla, role: born, place: rome, year: -138, sources: [wp-sulla]}
-  - {person: lucius-cornelius-sulla, role: died, place: pozzuoli, year: -78, sources: [wp-sulla]}
-  - {person: lucius-cornelius-sulla, role: buried, place: rome, year: -78, sources: [wp-sulla]}
-  - {person: lucius-cornelius-cinna, role: died, place: ancona, year: -84, sources: [wp-lucius-cornelius-cinna]}
+  - {person: sulla, role: born, place: rome, year: -138, sources: [wp-sulla]}
+  - {person: sulla, role: died, place: pozzuoli, year: -78, sources: [wp-sulla]}
+  - {person: sulla, role: buried, place: rome, year: -78, sources: [wp-sulla]}
+  - {person: cinna, role: died, place: ancona, year: -84, sources: [wp-lucius-cornelius-cinna]}
 
 discrepancies:
   - key: sulla-dictatorship-end
     question: When did Sulla resign the dictatorship?
-    about: [{person: lucius-cornelius-sulla}]
+    about: [{person: sulla}]
     field: date
     claims:
       - {value: "Start of 80 BC", sources: [wp-sulla]}
