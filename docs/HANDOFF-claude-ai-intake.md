@@ -1,6 +1,6 @@
 # Handoff for claude.ai: turning your data into History intake files
 
-Written 2026-10-28 from the live database (Supabase project `alhvzdvabugmkeqmvmiz`, schema `public`) and the repo `schmittyideas/history`. Paste this whole document into the claude.ai chat that holds the data, then ask it to produce intake files.
+Written 2026-10-28 (fields checked against `sql/001` to `sql/024` on 2026-12-26; row counts are still from 2026-10-28) from the live database (Supabase project `alhvzdvabugmkeqmvmiz`, schema `public`) and the repo `schmittyideas/history`. Paste this whole document into the claude.ai chat that holds the data, then ask it to produce intake files.
 
 ## 1. What you are being asked to do
 
@@ -39,10 +39,10 @@ Row counts are from 2026-10-28. Every table has `id bigint identity` as primary 
 | `coverage`, `coverage_note` | text check `not-read` / `partly` / `complete` | How far the record is built out: partly 1,422, not-read 458, complete 9, null 357 |
 | `image_url`, `image_thumb`, `image_page`, `image_license` | text | Links only (Wikimedia Commons). 797 people have one |
 | `portrait_artwork_id` | bigint → artworks | The person's picture as an artwork record (1 row uses it) |
-| `sex` | text check `male` / `female` | **Undocumented**: exists in the database (138 female, 109 male, 1,999 null) but is in no `sql/` file and the intake tool does not write it. Do not use it in intake files |
+| `sex` | text check `male` / `female` | As the source states (sql/020). Person panels use it to list children as Sons and Daughters. 138 female, 109 male, 1,999 null |
 | `obsidian_link`, `note` | text | Ty's Obsidian note name (only if seen); one-line summary |
 
-**`relationships`** (1,103): person to person. `source_id`, `target_id` → entities; `rel_type` text: parent 544, teacher 214, spouse 178, patron 167; `start_year`, `end_year` int; `uncertain` bool; `note`. Direction: parent → child, spouse (family member) → the one who married in, patron → artist, teacher → student.
+**`relationships`** (1,103): person to person. `source_id`, `target_id` → entities; `rel_type` text: parent 544, teacher 214, spouse 178, patron 167; `start_year`, `end_year` int; `uncertain` bool (a link tradition claims but no record proves, sql/021); `note` (why it is doubted). Direction: parent → child, spouse (family member) → the one who married in, patron → artist, teacher → student.
 
 **`person_places`** (3,980): life moments. `entity_id` → entities, `place_id` → places, `role` text (born 1,179, worked 1,168, died 759, buried 730, crowned 78, lived 40, built 6, proclaimed 5, imprisoned, held, lay in state, founded, exiled, heart buried, trained), `year` int (an integer year, never a full date).
 
@@ -65,7 +65,7 @@ Indexes: `titles(entity_id)`, `titles(realm, start_year, end_year)`.
 
 **`places`** (2,227). `key`, `name`, `historical_name`, `kind` (city 566, town 296, village 144, church 126, museum 119, cemetery 84, palace 83, castle 79, battlefield 48, house 48, cathedral 44, abbey 43, district 25, monastery 20, island 17, chapel 14, theatre 11, and about 190 rarer kinds), `city` (the town it is in today; empty when the place is the city), `region` (county or state), `modern_country` (United States 388, France 308, England 302, Italy 275, Germany 170 …; note England, Scotland and Wales are used as countries, not United Kingdom), `lat`, `lng` numeric, `visitable_today` bool, `visit_site` text, `start_year` + `start_estimated` (founded or built), `end_year` (destroyed; empty if standing), `built_by`, `architect` (plain text; names matching a person become links), `obsidian_link`, `note`.
 
-**`events`** (862; years 313 to 2028). `key`, `name`, `type` (Battle 142, Inauguration 69, Coronation 61, Siege 49, Treaty 41, Founding 32, War 30, Council 25, Publication 23, Rebellion 18, Campaign 17, Political 14, Conquest 13, Building 12, Invasion 11, Execution 10, Performance 10, Assassination 10, Invention 9, Crusade 9, Law 8, Succession 8, Coup 8, Death 7, Marriage 7, and about 110 rarer), `start_year`, `start_date` (when the day is known), `start_month` smallint 1–12 (when the source gives month but not day), `end_year`, `location` text, `place_id` → places (the main place), `estimated` bool, `prominence` 1–5, `visitable_today`, `visit_site`, `obsidian_link`, `note`.
+**`events`** (862; years 313 to 2028). `key`, `name`, `type` (Battle 142, Inauguration 69, Coronation 61, Siege 49, Treaty 41, Founding 32, War 30, Council 25, Publication 23, Rebellion 18, Campaign 17, Political 14, Conquest 13, Building 12, Invasion 11, Execution 10, Performance 10, Assassination 10, Invention 9, Crusade 9, Law 8, Succession 8, Coup 8, Death 7, Marriage 7, and about 110 rarer), `start_year`, `start_date` (when the day is known), `start_month` smallint 1–12 (when the source gives month but not day), `end_year`, `location` text, `place_id` → places (the main place), `part_of_id` → events (the larger event it belongs to: a battle of its war, sql/023), `estimated` bool, `prominence` 1–5, `visitable_today`, `visit_site`, `obsidian_link`, `note`.
 
 **`event_people`** (1,294): `event_id`, `entity_id`, `role` text, free: victor 133, commander 104, inaugurated 69, defeated 67, crowned 65, author 31, founder 30, king 30, signatory 27, killed 21, ordered 17, conqueror 15, died 13, architect 12, and about 400 others. Pick a short noun that reads well after the name.
 
@@ -109,7 +109,7 @@ The realm names already in use are listed in section 6.5. Reuse them exactly.
 
 - Every public table: RLS on, policy `"Public read"` `for select to anon using (true)`. No client write policy anywhere; writes happen only with the secret key in the GitHub Actions workflow.
 - Supabase REST returns at most 1,000 rows per request; readers page by `id`.
-- Schema changes are numbered files `sql/001` … `sql/019` in the repo, applied by hand or through the connector. If your data needs a column that does not exist, do not invent a field: say so in the reviewer notes and the Claude Code session will decide whether to add `sql/020`.
+- Schema changes are numbered files `sql/001` … `sql/024` in the repo, applied by hand or through the connector. If your data needs a column that does not exist, do not invent a field: say so in the reviewer notes and the Claude Code session will decide whether to add the next one.
 
 ## 4. The intake file format
 
@@ -139,6 +139,7 @@ Fields: `key`, `title`, `url`, `author`, `note`.
 | `born`, `died` | Year or `YYYY-MM-DD` |
 | `born_estimated`, `died_estimated` | `true` for "c." |
 | `house`, `realm` | Optional |
+| `sex` | Optional: `male` or `female`, as the source states |
 | `prominence` | 1–5, 5 = most important; rulers, clergy and officials only (see 5.6) |
 | `sitelinks`, `sitelinks_on` | Required for every new cultural figure (Artist, Writer, Composer, Scholar, Notable) |
 | `coverage`, `coverage_note` | `not-read` / `partly` / `complete`; note says what is captured and missing |
@@ -151,7 +152,7 @@ Fields: `key`, `title`, `url`, `author`, `note`.
 `key`, `name` (required for new), `historical_name`, `kind`, `city`, `region`, `country` (modern), `lat`, `lng` (required: a place without coordinates cannot be mapped), `visitable`, `visit_site`, `founded`, `founded_estimated`, `ended`, `built_by`, `architect`, `external`, `obsidian_link`, `note`, `sources`.
 
 ### `events`
-`key`, `name`, `type` (required for new), `date` (full) or `year` (+ `month` 1–12 when the source gives month but no day), `end_year`, `estimated`, `place` (main place key), `places` (list of `{place, role, note}`), `people` (list of `{person, role}`), `prominence`, `external`, `obsidian_link`, `note`, `sources`.
+`key`, `name`, `type` (required for new), `date` (full) or `year` (+ `month` 1–12 when the source gives month but no day), `end_year`, `estimated`, `place` (main place key), `places` (list of `{place, role, note}`), `people` (list of `{person, role}`), `part_of` (key of the larger event this one belongs to: a battle's war; the closest one only), `prominence`, `external`, `obsidian_link`, `note`, `sources`.
 
 ### `moments`
 ```yaml
@@ -167,7 +168,9 @@ links:
   - {spouse: william-adelin, to: matilda-of-anjou, year: 1119}
   - {patron: lorenzo-de-medici, artist: michelangelo, from: 1489, to: 1492}
   - {teacher: verrocchio, student: leonardo-da-vinci}
+  - {parent: robert-russel-of-berwick, child: odo-russel, uncertain: true, note: "Only in family-tree sites; Stirnet makes Hugh the father", sources: [stirnet-russell]}
 ```
+`uncertain: true` marks a link that tradition or family-tree sites claim but no record proves; the site shows it as "traditional, unproven". Give it a `note`, and add a `discrepancies` entry when sources name someone else.
 Both people must exist in the database or in the same file.
 
 ### `titles`
@@ -226,7 +229,7 @@ A discrepancy needs two different claims. `status: resolved` plus `resolution` w
 5. **Types.** Royalty: monarchs and consorts. Nobility: dukes, counts, jarls, doges, emirs under a caliph, non-royal regents. Clergy: popes (`roles: [pope]`) and bishops. Government: mayors, governors, presidents, ministers (titles drawn as a column, not a crown; First Lady belongs here too). Patron: benefactors and founders. Notable: known for one story rather than an office or a body of work (Oskar Schindler, Al Capone). Military: known mainly for service (Patton, Zhukov); commands are titles with `kind: military` and the realm is the country served. A soldier who later led a country (Eisenhower) keeps Government and gets military titles. Cultural figures get Artist, Writer, Composer or Scholar (film people are Artists with roles like `film director`, `actor`).
 6. **Prominence.** 1–5, 5 = most important, blank = 3. Hand-set for rulers, clergy and officials; 5 sparingly (Hastings). For Artist, Writer, Composer, Scholar and Notable, derive it from `sitelinks`: 150+ = 5, 100–149 = 4, 60–99 = 3, 40–59 = 2, under 40 = 1, and always record `sitelinks` and `sitelinks_on`.
 7. **Titles and realms.** One spelling per realm everywhere ("Normandy", not "Duchy of Normandy"; "Kievan Rus'"), one title wording per realm ("King of England" for every English king, "Pope" with realm "Papacy"). Every realm a title names needs a `realms` entry with a region. A regent or chief minister with real power is a title too. `disputed` only for contested claims. Do not derive a title start from an age or general knowledge: if the article does not state it, leave it out and list it as a gap.
-8. **Events** need a clear date in the source; leave out vague or legendary ones or mark them `estimated` with a note. Keep events rated 3 and up unless the batch is specifically about minor ones.
+8. **Events** need a clear date in the source; leave out vague or legendary ones or mark them `estimated` with a note. Keep events rated 3 and up unless the batch is specifically about minor ones. Types `War` and `Civil war` are only for wars with a start and end year; give a battle, siege, campaign or treaty its `part_of` when its source names the war.
 9. **Places.** Today's naming: `city`, `region` (county/state), `country` (England / Scotland / Wales as countries; United States; France). Coordinates required. A moment needs a place; a cemetery is a place of its own with `kind: cemetery`.
 10. **Images** are links only. Use a Wikipedia lead image only when its Commons page marks it public domain, CC0 or a free licence (CC BY, CC BY-SA), and record `image_page` and `image_license`. Files local to en.wikipedia (no Commons record) are skipped. Strip `?utm_…` from URLs. A portrait is best an `artworks` record linked as `portrait`.
 11. **Coverage.** Every person added gets `coverage` and, for `partly`, a `coverage_note` saying what was captured and what is missing.
@@ -245,8 +248,8 @@ Reuse these spellings. New values are allowed where the column is free text, but
 
 **6.4 Event types in use (most common first):** Battle, Inauguration, Coronation, Siege, Treaty, Founding, War, Council, Publication, Rebellion, Campaign, Political, Conquest, Building, Invasion, Execution, Performance, Assassination, Invention, Crusade, Law, Succession, Coup, Death, Marriage, Bombing, Ceremony, Trial, Massacre, Conference. Event people roles most used: victor, commander, inaugurated, defeated, crowned, author, founder, signatory, killed, ordered, conqueror, died, architect, succeeded, attended, captured, deposed, executed, leader, bride, groom.
 
-**6.5 Realm names in use (159):**
-Western Europe: Anjou, Aquitaine, Aragon, Austria, Barcelona, Bavaria, Blois, Caliphate of Córdoba, Castile, Commonwealth of England, Emirate of Granada, England, Ferrara, Florence, France, French Empire, Germany, Great Britain, Habsburg Netherlands, Hanover, Holy Roman Empire, Ireland, Italian Social Republic, Italy, León, Mantua, Milan, Montferrat, Naples, Navarre, Normandy, Pamplona, Papacy, Parma, Portugal, Prussia, Savoy, Saxony, Scotland, Sicily, Spain, Spanish Netherlands, Tuscany, United Kingdom, Urbino, Venice.
+**6.5 Realm names in use (159 on 2026-10-28, plus Roman Republic):**
+Western Europe: Anjou, Aquitaine, Aragon, Austria, Barcelona, Bavaria, Blois, Caliphate of Córdoba, Castile, Commonwealth of England, Emirate of Granada, England, Ferrara, Florence, France, French Empire, Germany, Great Britain, Habsburg Netherlands, Hanover, Holy Roman Empire, Ireland, Italian Social Republic, Italy, León, Mantua, Milan, Montferrat, Naples, Navarre, Normandy, Pamplona, Papacy, Parma, Portugal, Prussia, Roman Republic, Savoy, Saxony, Scotland, Sicily, Spain, Spanish Netherlands, Tuscany, United Kingdom, Urbino, Venice.
 Northern Europe: Denmark, Norway, Sweden.
 Eastern Europe: Albania, Bohemia, Bosnia, Bulgaria, Byzantine Empire, Crimean Khanate, Croatia, Galicia-Volhynia, Golden Horde, Grand Duchy of Lithuania, Grand Duchy of Moscow, Grand Duchy of Vladimir, Hungary, Kievan Rus', Poland, Principality of Moldavia, Principality of Wallachia, Protectorate of Bohemia and Moravia, Russian Empire, Serbia, Soviet Union, Tsardom of Russia.
 Middle East and North Africa: Abbasid Caliphate, Abkhazia, Almohad Caliphate, Almoravid dynasty, Armenia, Armenian Kingdom of Cilicia, Ayyubid Sultanate, Buyid Emirate, Empire of Trebizond, Fatimid Caliphate, Georgia, Great Seljuk Empire, Hafsid Sultanate, Iberia, Ilkhanate, Kingdom of Cyprus, Kingdom of Jerusalem, Mamluk Sultanate, Marinid Sultanate, Ottoman Empire, Safavid Iran, Sultanate of Rum, Tao, Zirid Ifriqiya.

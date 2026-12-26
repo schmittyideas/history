@@ -31,7 +31,7 @@ Read this whole file before changing anything. It is written so a session with n
 | `docs/dining-api.md` | The dining API in RouteWeaver that the site calls for "Eat and drink nearby" |
 | `docs/BACKLOG.md` | The backlog, mirrored as issues on GitHub Project 1 (see Backlog). |
 | `docs/site.md` | What each view and panel shows. Read it before changing `app.js`. |
-| `docs/BUILDOUT.md` | The build-out's stop rule and the lessons from each batch run (see Build-outs). |
+| `docs/BUILDOUT.md` | The finished build-out: what to capture for each ruler, and the lessons and costs from each batch run (see Build-outs). |
 | `docs/HANDOFF-claude-ai-intake.md` | A self-contained brief for a claude.ai chat that holds data but has no repo: paste it there to get intake files back. Refresh its row counts and vocabularies before reusing it. |
 | `.github/workflows/` | `intake-preview.yml` posts a preview on PRs that touch `inbox/`; `intake-apply.yml` applies them on merge to `main`. |
 
@@ -118,7 +118,7 @@ What each view and panel shows is in `docs/site.md`; read it before changing `ap
 
 ## Build-outs
 
-The October 2026 build-out queue (English monarchs through the world century by century) is finished. **Read `docs/BUILDOUT.md` before any large run on Ty's cloud session credits**: its lessons hold the pipelines, and its hard rule is to stop before the credits run out, so the work never eats Ty's weekly plan allowance.
+The October 2026 build-out queue (English monarchs through the world century by century) is finished. The cloud session credits it ran on expired on 4 November 2026, so a large run now draws on Ty's weekly plan allowance: **don't start one unless Ty asks for it**, and give a rough size first. Read `docs/BUILDOUT.md` before one: its lessons hold the pipelines, and its calibration figures help with the estimate.
 
 ## Unattended runs (Ty asleep or away)
 
