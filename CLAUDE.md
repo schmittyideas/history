@@ -72,9 +72,11 @@ Commit messages: plain imperative title ("Add …", "Intake: …"), a short body
 - **Ancient Rome** (agreed with Ty on 2026-12-26):
   - Realms: "Roman Republic" (509 to 27 BC) and "Roman Empire" (from 27 BC), region Western Europe, country Italy. Eastern emperors after 395 go under "Byzantine Empire", which already exists.
   - Leaders of the Republic are `Government`, with the titles "Consul of Rome" and "Dictator of Rome". Emperors are `Royalty`, with the title "Roman Emperor". Army commands are `kind: military`.
+  - Every dictator is a leader of Rome, whether appointed or self-imposed, and belongs on the list of people to add. Say in the title's note how they came to power, as the source gives it: who appointed them and for what task, or that they took it by force. One appointed only for a narrow task (holding elections, say) gets a low `prominence`.
   - One title row per separate term; back-to-back years share one row.
   - BC dates are the year alone (`-82`), with the day in the note: the intake tool rejects full BC dates.
   - Name and key use the common English name ("Sulla", `sulla`); the full Roman name goes in the note.
+- **Who to add:** important people: those who led, or who changed what happened. Someone who only appears in another person's story goes in a note instead.
 - **Prominence** is a 1–5 star rating, **5 = most important**. On the timeline, 5-star events are always labelled; the rest get labels while there's room. Give 5 sparingly (a Hastings, a coronation that changed a country), 1 to minor events. Blank counts as 3.
   - **Cultural figures** (types Artist, Writer, Composer, Scholar, Notable) get prominence from their Wikipedia `sitelinks` (language editions, from Wikidata; record `sitelinks` and `sitelinks_on` for every new person): 150+ = 5, 100-149 = 4, 60-99 = 3, 40-59 = 2, under 40 = 1. Don't hand-set it. The site's Fame filter uses the same counts, so a figure without `sitelinks` shows at every level. Rulers, clergy and officials keep hand-set prominence.
 - **Events** need a clear date in the source. Leave out vague or legendary ones, or mark them `estimated` with a note. Give an event its `month` when the source names one: it orders events within a year (Journey, sql/019).

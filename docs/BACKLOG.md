@@ -155,6 +155,12 @@ Source: Ty, 2026-10-10.
 
 The Explore search, the Timeline search and the Year form each remember their last five searches in this browser (newest first, a repeat moves to the top) and offer them in a small list under the box when it is focused and empty. Picking one (click, or arrow keys and Enter) runs it again; Clear forgets them. Source: Ty, 2026-10-30. Done 2026-10-30.
 
+#### [P3] Roman dictators and consuls count as leaders of Rome
+`type: enhancement` · `area: site` · `status: done`
+
+The Roman Republic's dictators and consuls are now treated as its heads of state, a dictator first, so the Explore page names them as who led Rome. Done 2026-12-26.
+Source: Ty, 2026-12-26.
+
 #### [P2] Royal families: English monarchs
 `type: task` · `area: data` · `status: done` · `issue: #292`
 

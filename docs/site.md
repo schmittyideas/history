@@ -23,7 +23,7 @@ Links go both ways between the views.
 
 ## Lifespan bars
 
-Crowns mark people who held a title; the gold strip beside a lifespan bar marks the years held. Government and Notable titles (mayor, president, First Lady) show a column instead of a crown; military titles are drawn in iron and left out of the Year view's rulers.
+Crowns mark people who held a title; the gold strip beside a lifespan bar marks the years held. Government and Notable titles (mayor, president, First Lady) show a column instead of a crown; military titles are drawn in iron and left out of the Year view's rulers. Where the site names who led a realm, sovereigns and heads of state come first; for the Roman Republic that means a dictator, then the consuls (`leadRank` in `app.js`).
 
 ## Panels
 
