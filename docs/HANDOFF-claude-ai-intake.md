@@ -1,6 +1,6 @@
 # Handoff for claude.ai: turning your data into History intake files
 
-Written 2026-10-28 from the live database (Supabase project `alhvzdvabugmkeqmvmiz`, schema `public`) and the repo `schmittyideas/history`. Paste this whole document into the claude.ai chat that holds the data, then ask it to produce intake files.
+Written 2026-10-28 (fields checked against `sql/001` to `sql/022` on 2026-12-26; row counts are still from 2026-10-28) from the live database (Supabase project `alhvzdvabugmkeqmvmiz`, schema `public`) and the repo `schmittyideas/history`. Paste this whole document into the claude.ai chat that holds the data, then ask it to produce intake files.
 
 ## 1. What you are being asked to do
 
@@ -39,10 +39,10 @@ Row counts are from 2026-10-28. Every table has `id bigint identity` as primary 
 | `coverage`, `coverage_note` | text check `not-read` / `partly` / `complete` | How far the record is built out: partly 1,422, not-read 458, complete 9, null 357 |
 | `image_url`, `image_thumb`, `image_page`, `image_license` | text | Links only (Wikimedia Commons). 797 people have one |
 | `portrait_artwork_id` | bigint → artworks | The person's picture as an artwork record (1 row uses it) |
-| `sex` | text check `male` / `female` | **Undocumented**: exists in the database (138 female, 109 male, 1,999 null) but is in no `sql/` file and the intake tool does not write it. Do not use it in intake files |
+| `sex` | text check `male` / `female` | As the source states (sql/020). Person panels use it to list children as Sons and Daughters. 138 female, 109 male, 1,999 null |
 | `obsidian_link`, `note` | text | Ty's Obsidian note name (only if seen); one-line summary |
 
-**`relationships`** (1,103): person to person. `source_id`, `target_id` → entities; `rel_type` text: parent 544, teacher 214, spouse 178, patron 167; `start_year`, `end_year` int; `uncertain` bool; `note`. Direction: parent → child, spouse (family member) → the one who married in, patron → artist, teacher → student.
+**`relationships`** (1,103): person to person. `source_id`, `target_id` → entities; `rel_type` text: parent 544, teacher 214, spouse 178, patron 167; `start_year`, `end_year` int; `uncertain` bool (a link tradition claims but no record proves, sql/021); `note` (why it is doubted). Direction: parent → child, spouse (family member) → the one who married in, patron → artist, teacher → student.
 
 **`person_places`** (3,980): life moments. `entity_id` → entities, `place_id` → places, `role` text (born 1,179, worked 1,168, died 759, buried 730, crowned 78, lived 40, built 6, proclaimed 5, imprisoned, held, lay in state, founded, exiled, heart buried, trained), `year` int (an integer year, never a full date).
 
@@ -109,7 +109,7 @@ The realm names already in use are listed in section 6.5. Reuse them exactly.
 
 - Every public table: RLS on, policy `"Public read"` `for select to anon using (true)`. No client write policy anywhere; writes happen only with the secret key in the GitHub Actions workflow.
 - Supabase REST returns at most 1,000 rows per request; readers page by `id`.
-- Schema changes are numbered files `sql/001` … `sql/019` in the repo, applied by hand or through the connector. If your data needs a column that does not exist, do not invent a field: say so in the reviewer notes and the Claude Code session will decide whether to add `sql/020`.
+- Schema changes are numbered files `sql/001` … `sql/022` in the repo, applied by hand or through the connector. If your data needs a column that does not exist, do not invent a field: say so in the reviewer notes and the Claude Code session will decide whether to add the next one.
 
 ## 4. The intake file format
 
@@ -139,6 +139,7 @@ Fields: `key`, `title`, `url`, `author`, `note`.
 | `born`, `died` | Year or `YYYY-MM-DD` |
 | `born_estimated`, `died_estimated` | `true` for "c." |
 | `house`, `realm` | Optional |
+| `sex` | Optional: `male` or `female`, as the source states |
 | `prominence` | 1–5, 5 = most important; rulers, clergy and officials only (see 5.6) |
 | `sitelinks`, `sitelinks_on` | Required for every new cultural figure (Artist, Writer, Composer, Scholar, Notable) |
 | `coverage`, `coverage_note` | `not-read` / `partly` / `complete`; note says what is captured and missing |
@@ -167,7 +168,9 @@ links:
   - {spouse: william-adelin, to: matilda-of-anjou, year: 1119}
   - {patron: lorenzo-de-medici, artist: michelangelo, from: 1489, to: 1492}
   - {teacher: verrocchio, student: leonardo-da-vinci}
+  - {parent: robert-russel-of-berwick, child: odo-russel, uncertain: true, note: "Only in family-tree sites; Stirnet makes Hugh the father", sources: [stirnet-russell]}
 ```
+`uncertain: true` marks a link that tradition or family-tree sites claim but no record proves; the site shows it as "traditional, unproven". Give it a `note`, and add a `discrepancies` entry when sources name someone else.
 Both people must exist in the database or in the same file.
 
 ### `titles`

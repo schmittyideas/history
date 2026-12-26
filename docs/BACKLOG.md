@@ -1,6 +1,6 @@
 # History Timeline backlog
 
-Last updated 2026-10-12 · Board: [GitHub Project](https://github.com/users/schmittyideas/projects/1)
+Last updated 2026-12-26 · Board: [GitHub Project](https://github.com/users/schmittyideas/projects/1)
 
 One list of bugs, tasks and ideas for the site, the data and the tooling.
 
@@ -65,13 +65,9 @@ Source: `docs/intake-format.md` ("used for lanes later").
 #### [P1] Places: today's location (city, county, country) and current coordinates
 `type: task` · `area: data` · `status: ready` · `issue: #39`
 
-For every place that past events happened at, record where it is today by present-day standards: city, county or region, and country, plus current latitude and longitude. Example: the Tower of London becomes London, Greater London, England, with today's coordinates. Today a place has `region`, `modern_country`, `lat` and `lng` but no city field. Proposed: add a `city` column (a small schema change, applied before the intake), make `region` the county or state, and back-fill the existing places. Teach `tools/intake.py`, its tests and `docs/intake-format.md` the new field, and show the full location in the place panel.
-Source: Ty, 2026-10-08.
-
-#### [P2] English artists, writers, composers and scholars, 1600–1700
-`type: task` · `area: data` · `status: ready` · `issue: #52`
-
-About 40 to 60 well-documented people active in England 1600–1700; only Shakespeare is in so far. Painters (van Dyck, Lely, Kneller), architects (Inigo Jones, Wren, Hawksmoor), writers (Milton, Donne, Dryden, Behn), composers (Purcell), scholars (Newton, Boyle). Each with a patron link where the article says so, the places and buildings they made or worked in (county, country, coordinates, city, built_by, architect), life moments and dated events. Reuse existing place keys. One batch of about 60 records, about $5–8. Follow the lessons in `docs/BUILDOUT.md`.
+For every place that past events happened at, record where it is today by present-day standards: city, county or region, and country, plus current latitude and longitude. Example: the Tower of London becomes London, Greater London, England, with today's coordinates.
+Already in: the `city` column (sql/009), its intake field, the full location in the place panel, and a back-fill of the places added up to 2026-10-08 (PR #47).
+Left: check the places that still have no city. The intake files hold 176 that aren't a city, town or village themselves; many are right to be blank (32 battlefields, 14 islands, mountains, lakes, straits), but castles, country houses and churches among them may need one. Also check the approximate coordinates.
 Source: Ty, 2026-10-08.
 
 #### [P3] Period emblems for realms, with today's flag as context
@@ -83,7 +79,7 @@ Source: Ty, 2026-10-07 (option 3 of the flags discussion).
 #### [P3] Fill the gaps left in the Europe's big thrones batches
 `type: task` · `area: data` · `status: ready` · `issue: #72`
 
-Rulers and popes left out of item 2 because they were not in the list or had no downloaded article: Romanos III Argyros, John IV Laskaris, Lulach, Ferdinand II of León, Henry I of Castile, Berengaria, the popes of 1003-1032 and a few others, antipopes, HRE antikings, Aragon and Navarre. Full list in the issue.
+Rulers left out of item 2 because they were not in the list or had no downloaded article: Romanos III Argyros, John IV Laskaris and the regents Eudokia and Maria of Antioch; Lulach; Ferdinand II of León, Henry I of Castile and Berengaria of Castile; the HRE antikings; and most kings of Aragon and Navarre (only a few are in, from the 1100–1500 snapshot batches). The missing popes and the antipopes were added on 2026-10-18. Fuller list in the issue, which was written before that and still names them.
 Source: Ty, 2026-10-08 (item 2 session).
 
 #### [P3] Fill the gaps left in the Indian rulers batches
@@ -109,12 +105,6 @@ Source: Ty, 2026-10-11 (item 5 session).
 
 Realms with rulers near a snapshot year but none at it (Poland in 1100, 1200 and 1500, the Hoysalas and Vijayanagara in 1300, Bahmani, the Inca and others), title rows left out for missing dates, and states the maps draw that have no ruler at all. Full list in the issue.
 Source: Ty, 2026-10-11 (item 6 session).
-
-#### [P2] Add Emperor Henry V
-`type: task` · `area: data` · `status: ready` · `issue: #6`
-
-Empress Matilda's first husband (married 1114). Intake: the person, a `spouse` link to `empress-matilda`, and a source.
-Source: Empress Matilda's note in `inbox/2026-10-05-white-ship.yaml` ("not yet added").
 
 #### [P3] White Ship follow-ups
 `type: task` · `area: data` · `status: ready` · `issue: #7`
@@ -149,6 +139,24 @@ Batch 14 (55 pre-1500 masters, sculptors, major architects and graphic artists, 
 Source: Ty, 2026-10-10.
 
 ## Done
+
+#### [P3] Correct the docs that had fallen behind
+`type: task` · `area: tooling` · `status: done`
+
+Backlog: #6 and #52 closed as already done, #39 and #72 cut down to what is left. The build-out plan says its queue is finished and its credits have expired, and the claude.ai handoff knows `sex`, `uncertain` and sql/020 to 022. Done 2026-12-26.
+Source: review of the repo, 2026-12-26.
+
+#### [P2] Add Emperor Henry V
+`type: task` · `area: data` · `status: done` · `issue: #6`
+
+Empress Matilda's first husband, `henry-v-holy-roman-emperor`, came in with the Holy Roman Empire batch (PR #58): the person, his titles and sources, and the `spouse` link to `empress-matilda` (1114). Done 2026-10-08; closed 2026-12-26.
+Source: Empress Matilda's note in `inbox/2026-10-05-white-ship.yaml` ("not yet added").
+
+#### [P2] English artists, writers, composers and scholars, 1600–1700
+`type: task` · `area: data` · `status: done` · `issue: #52`
+
+The same work as #54 (below), which added 48 people, including every example named here, in PR #55. Done 2026-10-08; closed 2026-12-26 as a duplicate.
+Source: Ty, 2026-10-08.
 
 #### [P3] Recent searches: remember the last 5 per search box
 `type: enhancement` · `area: site` · `status: done` · `issue: #310`

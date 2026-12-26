@@ -1,12 +1,14 @@
 # History build-out plan (cloud session credits)
 
-Decided with Ty on 2026-10-07. A large, verified expansion of the database, run in Claude Code cloud sessions on Ty's **cloud session credits** (they expire 11:59 PM PST, 4 November 2026). Read `CLAUDE.md` first: every rule there applies here.
+> **Status, 2026-12-26: finished.** All six items in the queue are done, and the cloud credits this plan was sized against expired on 4 November 2026. Any large run now draws on Ty's weekly plan allowance, so don't start one unless Ty asks for it, and give a rough size first. The budget, stop rule and queue below are kept as the record of how the run was planned. Still in use: What to capture for each ruler, the lessons, the calibration figures (for estimating a new run) and How to run it.
+
+Decided with Ty on 2026-10-07. A large, verified expansion of the database, run in Claude Code cloud sessions on Ty's **cloud session credits** (they expired at 11:59 PM PST on 4 November 2026). Read `CLAUDE.md` first: every rule there applies here.
 
 ## The one hard rule: don't touch Ty's weekly allowance
 
 Ty has more important work that needs his weekly Claude usage. The cloud credits are spent first; **once they run out, cloud sessions start drawing on Ty's weekly plan, and that must not happen.**
 
-- **Credit balance:** $248 at the start of the 2026-10-08 session (Ty reads it from his billing page; Claude cannot see it). Size the work to about 70% of it. Size the work to about **70% of the credit**, leaving room in case cloud credit isn't charged exactly at API rates.
+- **Credit balance:** $248 at the start of the 2026-10-08 session (Ty reads it from his billing page; Claude cannot see it). Size the work to about **70% of the credit**, leaving room in case cloud credit isn't charged exactly at API rates.
 - **Cost guide** (API rates, Claude Opus 5.5): about $1.50–3.50 per million tokens for this kind of work, most of it re-read context at the cached rate. A verified ruler costs about 8,000–10,000 tokens all in (research, checking, intake, preview, PR). So 100 rulers ≈ 1M tokens ≈ $2–4.
 - **Stop rule:** if you can read plan usage (a usage tool showing weekly %), note the weekly figure before starting. If it rises by more than 2 points, the credit has run out: finish or close any open PR cleanly, write the summary, and stop all work. If you can't read usage at all, stay within the work caps below and stop when they're done.
 - No extra usage: it's off on Ty's account, and it stays off.
