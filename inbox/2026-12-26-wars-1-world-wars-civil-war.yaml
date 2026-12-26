@@ -1,0 +1,236 @@
+batch:
+  title: "Wars 1: the World Wars, the war in China and the English Civil War, with their battles"
+  requested: "Let events belong to a larger event, then add the missing wars"
+  date: 2026-12-26
+
+# Needs sql/023 (events.part_of_id). Each link follows the "part of" line of the event's own English Wikipedia article,
+# read on 2026-12-26, or its opening text where there is no such line (the surrenders, Cassibile, Peenemunde, Bataan).
+# - Theatres and campaigns with no entry here (the Eastern Front, the Burma campaign) are skipped: the battle goes
+#   straight to the war. Imphal and Kohima are under World War II, because their articles name only the Burma campaign.
+# - The war in China began before World War II, so the preview warns about its years. That is expected.
+# - The three events typed "War" that were a declaration or a first act become "Declaration": that type is for wars.
+# - Left out: the Holocaust and its events, and the wartime conferences, trials and inventions. They aren't battles.
+
+sources:
+  - {key: wp-world-war-i, title: "World War I (Wikipedia)", url: "https://en.wikipedia.org/wiki/World_War_I"}
+  - {key: wp-pacific-war, title: "Pacific War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Pacific_War"}
+  - {key: wp-second-sino-japanese-war, title: "Second Sino-Japanese War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Second_Sino-Japanese_War"}
+  - {key: wp-wars-of-the-three-kingdoms, title: "Wars of the Three Kingdoms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Wars_of_the_Three_Kingdoms"}
+  - {key: wp-english-civil-war, title: "English Civil War (Wikipedia)", url: "https://en.wikipedia.org/wiki/English_Civil_War"}
+  - {key: wp-first-english-civil-war, title: "First English Civil War (Wikipedia)", url: "https://en.wikipedia.org/wiki/First_English_Civil_War"}
+  - {key: wp-second-english-civil-war, title: "Second English Civil War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Second_English_Civil_War"}
+  - {key: wp-anglo-scottish-war-1650, title: "Anglo-Scottish war (1650–1652) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Anglo-Scottish_war_(1650%E2%80%931652)"}
+  - {key: wp-cromwellian-conquest-of-ireland, title: "Cromwellian conquest of Ireland (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cromwellian_conquest_of_Ireland"}
+  - {key: wp-british-entry-into-world-war-i, title: "British entry into World War I (Wikipedia)", url: "https://en.wikipedia.org/wiki/British_entry_into_World_War_I"}
+
+events:
+  # The wars
+  - key: world-war-i
+    name: World War I
+    type: War
+    date: 1914-07-28
+    end_year: 1918
+    prominence: 5
+    note: "The Allies against the Central Powers, from Austria-Hungary's declaration of war on Serbia on 28 July 1914 to 11 November 1918. It caused 15 to 22 million deaths."
+    sources: [wp-world-war-i]
+  - key: world-war-ii
+    name: World War II
+    type: War
+    date: 1939-09-01
+    end_year: 1945
+    prominence: 5
+    people:
+      - {person: winston-churchill, role: Allied leader}
+      - {person: franklin-d-roosevelt, role: Allied leader}
+      - {person: joseph-stalin, role: Allied leader}
+      - {person: chiang-kai-shek, role: Allied leader}
+      - {person: adolf-hitler, role: Axis leader}
+      - {person: hirohito, role: Axis leader}
+      - {person: benito-mussolini, role: Axis leader}
+    note: "The Allies against the Axis powers, from the German invasion of Poland on 1 September 1939 to Japan's surrender on 2 September 1945. The deadliest conflict in history: 60 to 75 million people died, most of them civilians."
+    sources: [wp-world-war-ii]
+  - key: pacific-war
+    name: Pacific War
+    type: War
+    date: 1941-12-07
+    end_year: 1945
+    part_of: world-war-ii
+    prominence: 4
+    people:
+      - {person: franklin-d-roosevelt, role: Allied leader}
+      - {person: winston-churchill, role: Allied leader}
+      - {person: chiang-kai-shek, role: Allied leader}
+      - {person: hirohito, role: Axis leader}
+    note: "World War II between Japan and the Allies in East and Southeast Asia, the Pacific and Indian Oceans and Oceania. It is usually dated from the attack on Pearl Harbor to Japan's surrender on 2 September 1945; Japan had been at war in China since the 1930s."
+    sources: [wp-pacific-war]
+  - key: second-sino-japanese-war
+    name: Second Sino-Japanese War
+    type: War
+    date: 1931-09-18
+    end_year: 1945
+    part_of: world-war-ii
+    prominence: 4
+    people:
+      - {person: chiang-kai-shek, role: led the Nationalist forces}
+      - {person: mao-zedong, role: led the Communist forces}
+    note: "China against Japan, from the Mukden incident and the invasion of Manchuria in 1931, with full-scale war from the Marco Polo Bridge incident on 7 July 1937, to Japan's surrender in 1945. From 1941 it merged into World War II."
+    sources: [wp-second-sino-japanese-war]
+  - key: wars-of-the-three-kingdoms
+    name: Wars of the Three Kingdoms
+    type: War
+    year: 1639
+    end_year: 1653
+    prominence: 4
+    people: [{person: charles-i-of-england, role: king of all three}]
+    note: "The linked wars in England, Scotland and Ireland under Charles I and after: the Bishops' Wars, the English Civil War, the Irish Confederate Wars, the Cromwellian conquest of Ireland and the Anglo-Scottish war. They led to the king's execution and the Commonwealth."
+    sources: [wp-wars-of-the-three-kingdoms]
+  - key: english-civil-war
+    name: English Civil War
+    type: Civil war
+    year: 1642
+    month: 8
+    end_year: 1651
+    part_of: wars-of-the-three-kingdoms
+    prominence: 5
+    people:
+      - {person: oliver-cromwell, role: Parliamentarian commander}
+      - {person: charles-i-of-england, role: "king, defeated and executed"}
+      - {person: charles-ii-of-england, role: Royalist leader}
+    note: "Royalists against Parliamentarians, August 1642 to September 1651, won by Parliament. It was fought as the First (1642-1646) and Second (1648) English Civil Wars; the Anglo-Scottish war of 1650-1652 is sometimes called the Third."
+    sources: [wp-english-civil-war]
+  - key: first-english-civil-war
+    name: First English Civil War
+    type: Civil war
+    year: 1642
+    month: 8
+    end_year: 1646
+    part_of: english-civil-war
+    prominence: 4
+    people:
+      - {person: charles-i-of-england, role: Royalist commander}
+      - {person: oliver-cromwell, role: Parliamentarian commander}
+    note: "Fought over the balance of power between Charles I and Parliament. It ended in June 1646 with the Royalists beaten and the king in custody."
+    sources: [wp-first-english-civil-war, wp-english-civil-war]
+  - key: second-english-civil-war
+    name: Second English Civil War
+    type: Civil war
+    year: 1648
+    month: 2
+    end_year: 1648
+    part_of: english-civil-war
+    prominence: 3
+    people: [{person: oliver-cromwell, role: Parliamentarian commander}]
+    note: "February to August 1648: Royalist risings in South Wales, Kent, Essex and Lancashire and a Scottish invasion, all defeated by Cromwell and Thomas Fairfax. It led to the execution of Charles I in January 1649."
+    sources: [wp-second-english-civil-war]
+  - key: anglo-scottish-war-1650
+    name: Anglo-Scottish war of 1650-1652
+    type: War
+    date: 1650-07-22
+    end_year: 1652
+    part_of: english-civil-war
+    prominence: 3
+    people:
+      - {person: oliver-cromwell, role: victor}
+      - {person: charles-ii-of-england, role: defeated}
+    note: "Also called the Third Civil War. Cromwell's army crossed into Scotland on 22 July 1650 to stop Charles II invading England with a Scottish army. The article lists it under the wider Wars of the Three Kingdoms; it is kept here with the English Civil War, whose dates include it."
+    sources: [wp-anglo-scottish-war-1650, wp-english-civil-war]
+  - key: cromwellian-conquest-of-ireland
+    name: Cromwellian conquest of Ireland
+    type: War
+    date: 1649-08-15
+    end_year: 1653
+    part_of: wars-of-the-three-kingdoms
+    prominence: 4
+    people: [{person: oliver-cromwell, role: commander}]
+    note: "The Commonwealth of England's defeat of the Irish Catholic Confederation and its Royalist allies, 15 August 1649 to 27 September 1653. War, famine and disease cut the Irish population by an estimated 15 to 25% from its level before 1641, and much Irish land passed to Protestant settlers."
+    sources: [wp-cromwellian-conquest-of-ireland]
+
+  # Events that open a war, no longer typed as wars themselves
+  - {key: britain-enters-first-world-war, type: Declaration, part_of: world-war-i, sources: [wp-british-entry-into-world-war-i]}
+  - {key: britain-enters-second-world-war, type: Declaration, part_of: world-war-ii}
+  - {key: charles-i-raises-the-royal-standard-1642, type: Declaration, part_of: first-english-civil-war}
+
+  # World War I
+  - {key: operation-alberich-1917, part_of: world-war-i}
+
+  # World War II
+  - {key: invasion-of-poland, part_of: world-war-ii}
+  - {key: battle-of-france, part_of: world-war-ii}
+  - {key: battle-of-britain, part_of: world-war-ii}
+  - {key: the-blitz, part_of: world-war-ii}
+  - {key: operation-barbarossa, part_of: world-war-ii}
+  - {key: siege-of-leningrad, part_of: world-war-ii}
+  - {key: battle-of-moscow, part_of: world-war-ii}
+  - {key: battle-of-stalingrad, part_of: world-war-ii}
+  - {key: second-battle-of-el-alamein, part_of: world-war-ii}
+  - {key: operation-torch, part_of: world-war-ii}
+  - {key: warsaw-ghetto-uprising, part_of: world-war-ii}
+  - {key: battle-of-kursk, part_of: world-war-ii}
+  - {key: allied-invasion-of-sicily, part_of: world-war-ii}
+  - {key: peenemunde-raid, part_of: world-war-ii}
+  - {key: armistice-of-cassibile, part_of: world-war-ii}
+  - {key: battle-of-monte-cassino, part_of: world-war-ii}
+  - {key: battle-of-imphal, part_of: world-war-ii}
+  - {key: battle-of-kohima, part_of: world-war-ii}
+  - {key: normandy-landings-1944, part_of: world-war-ii}
+  - {key: operation-bagration, part_of: world-war-ii}
+  - {key: warsaw-uprising, part_of: world-war-ii}
+  - {key: liberation-of-paris, part_of: world-war-ii}
+  - {key: operation-market-garden, part_of: world-war-ii}
+  - {key: battle-of-the-bulge, part_of: world-war-ii}
+  - {key: bombing-of-dresden, part_of: world-war-ii}
+  - {key: battle-of-berlin, part_of: world-war-ii}
+  - {key: german-surrender-1945, part_of: world-war-ii}
+
+  # The Battle of France
+  - {key: dunkirk-evacuation, part_of: battle-of-france}
+
+  # The Pacific War
+  - {key: attack-on-pearl-harbor, part_of: pacific-war}
+  - {key: fall-of-singapore, part_of: pacific-war}
+  - {key: bombing-of-darwin, part_of: pacific-war}
+  - {key: bataan-death-march, part_of: pacific-war}
+  - {key: doolittle-raid, part_of: pacific-war}
+  - {key: battle-of-the-coral-sea, part_of: pacific-war}
+  - {key: battle-of-midway, part_of: pacific-war}
+  - {key: kokoda-track-campaign, part_of: pacific-war}
+  - {key: guadalcanal-campaign, part_of: pacific-war}
+  - {key: battle-of-the-philippine-sea, part_of: pacific-war}
+  - {key: battle-of-leyte-gulf, part_of: pacific-war}
+  - {key: battle-of-iwo-jima, part_of: pacific-war}
+  - {key: bombing-of-tokyo-1945, part_of: pacific-war}
+  - {key: battle-of-okinawa-1945, part_of: pacific-war}
+  - {key: atomic-bombings-of-hiroshima-and-nagasaki, part_of: pacific-war}
+  - {key: soviet-invasion-of-manchuria, part_of: pacific-war}
+  - {key: hirohito-surrender-broadcast, part_of: pacific-war}
+  - {key: surrender-of-japan, part_of: pacific-war}
+
+  # The war in China
+  - {key: mukden-incident, part_of: second-sino-japanese-war}
+  - {key: japanese-invasion-of-manchuria, part_of: second-sino-japanese-war}
+  - {key: marco-polo-bridge-incident, part_of: second-sino-japanese-war}
+  - {key: battle-of-shanghai, part_of: second-sino-japanese-war}
+  - {key: nanjing-massacre, part_of: second-sino-japanese-war}
+  - {key: hundred-regiments-offensive, part_of: second-sino-japanese-war}
+
+  # The English Civil War
+  - {key: battle-of-edgehill, part_of: first-english-civil-war}
+  - {key: battle-of-marston-moor, part_of: first-english-civil-war}
+  - {key: battle-of-naseby, part_of: first-english-civil-war}
+
+  # The Anglo-Scottish war
+  - {key: battle-of-dunbar-1650, part_of: anglo-scottish-war-1650}
+  - {key: battle-of-worcester, part_of: anglo-scottish-war-1650}
+
+  # The conquest of Ireland
+  - {key: siege-of-drogheda, part_of: cromwellian-conquest-of-ireland}
+
+discrepancies:
+  - key: second-sino-japanese-war-start
+    question: "When did the Second Sino-Japanese War begin?"
+    about: [{event: second-sino-japanese-war}]
+    field: start_date
+    claims:
+      - {value: "1931-09-18", sources: [wp-second-sino-japanese-war], note: "The Mukden incident; the date the article gives"}
+      - {value: "1937-07-07", sources: [wp-second-sino-japanese-war, wp-pacific-war], note: "The Marco Polo Bridge incident, the start of full-scale war"}
+    note: "The record uses 1931, so the invasion of Manchuria falls inside the war."

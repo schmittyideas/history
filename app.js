@@ -1060,16 +1060,19 @@ function selectEvent(id) {
     drawMap();
     return;
   }
+  // A war's places are those of the events in it: how many there are, and which can be visited.
+  const across = db.partsOf(id).length ? [...new Map(stopsForEvent(id).map(s => [s.place.id, s.place])).values()] : [];
+  const open = across.filter(pl => pl.visitable_today);
   const dl = h("dl");
   [["Date", fmtDate(e.start_date) || fmtYear(e.start_year) || "Unknown"],
    ...(e.end_year != null && e.end_year !== e.start_year ? [["Ended", fmtYear(e.end_year)]] : []),
    ...(db.wholesOf(id).length ? [["Part of", joinNodes(db.wholesOf(id).map(w => eventLink(w, ` (${eventYears(w)})`)))]] : []),
-   ["Where", place ? placeLink(place, place.historical_name ? ` (then ${place.historical_name})` : "") : (e.location || "Unknown")],
+   ["Where", place ? placeLink(place, place.historical_name ? ` (then ${place.historical_name})` : "") : (e.location || (across.length ? `${across.length} place${across.length === 1 ? "" : "s"}, on the map below` : "Unknown"))],
    ...(e.venues?.length ? [[`Venues (${e.venues.length})`, joinNodes(e.venues.map(v => db.placeById[v.place_id]).map((pl, i) => pl && placeLink(pl, ` (${e.venues[i].note || e.venues[i].role})`)).filter(Boolean))]] : []),
-   ...(db.partsOf(id).length ? [[`Events in it (${db.partsOf(id).length})`, joinNodes(db.partsOf(id).map(o => eventLink(o, ` (${eventYears(o)})`)))]] : []),
+   ...(db.partsOf(id).length ? [[`Events in it (${db.partsOf(id).length})`, db.partsOf(id).map(o => h("div", {}, eventLink(o, ` (${eventYears(o)})`)))]] : []),
    ["People", joinNodes(db.peopleInEvent(id).map(x => personLink(x.person, x.role ? ` (${x.role})` : "")), "None linked")],
    ...(db.filmsAbout(id).length ? [["Films about it", joinNodes(db.filmsAbout(id).map(f => eventLink(f, ` (${fmtYear(f.start_year)})`)))]] : []),
-   ["Visit today", e.visitable_today ? (e.visit_site || "Yes") : "No"],
+   ["Visit today", e.visitable_today ? (e.visit_site || "Yes") : open.length ? open.map(pl => h("div", {}, placeLink(pl))) : "No"],
    ...externalRow("event", e.key),
    ["Sources", sourceLinks(db.sourcesFor("event", e.key))],
    ["Obsidian note", obsidianLink(e.obsidian_link)]]
@@ -2462,7 +2465,9 @@ function pickEvent(set, kind) {
   const best = es => es.filter(e => !e.film).sort((a, b) => near(a) - near(b) || evOrder(a, b))[0];
   const ofPerson = set.person != null ? best(db.eventsOf(set.person).map(x => x.event).filter(e => near(e) <= 10)) : null;
   const atPlace = set.place != null ? best(db.eventsAt(set.place).filter(e => near(e) <= 10)) : null;
-  const thatYear = y != null ? db.events.filter(e => !e.film && overlaps(e.start_year, e.end_year ?? e.start_year, y, y)).sort(evOrder) : [];
+  // A war already under way (1943) comes after what began that year, or every year of it would open on the war itself.
+  const carried = e => e.start_year < y && db.partsOf(e.id).length > 0;
+  const thatYear = y != null ? db.events.filter(e => !e.film && overlaps(e.start_year, e.end_year ?? e.start_year, y, y)).sort((a, b) => carried(a) - carried(b) || evOrder(a, b)) : [];
   const inYear = thatYear.find(e => !X.country || inCountryEvent(e, X.country)), anywhere = thatYear[0];
   const nearInCountry = y != null && X.country ? best(db.events.filter(e => e.start_year != null && near(e) <= 10 && inCountryEvent(e, X.country))) : null;
   const sameYear = e => e && near(e) === 0 ? e : null;
