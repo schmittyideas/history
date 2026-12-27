@@ -1,0 +1,678 @@
+batch:
+  title: "Spain in the 1500s, part 2: Spain and the Americas"
+  requested: "Spain and the Americas, the next batch after Charles V and Oviedo"
+  date: 2026-12-27
+
+# Checked against the English Wikipedia articles cited below, read 2026-12-27. Read as full text: Cortes (revision
+# 1392208641), Moctezuma II (1392437960), Las Casas (1390043407), Pizarro (1391178539), Atahualpa (1392673713),
+# Magellan (1380002474), the Magellan expedition, Otumba, the Great Temple massacre, Cusco (battle and siege) and
+# Mactan. The rest were checked for the facts used here, through stored copies from June to December 2026.
+#
+# Left out:
+# - Where Cuauhtemoc was hanged: his article says Itzamkanac, that site's article says Taxaha, and neither gives
+#   coordinates. The remains shown at Ixcateopan were rejected as his by Mexico's INAH, so no burial place.
+# - Magellan's birthplace: his article says only northern Portugal.
+# - The founding of Veracruz: its articles give June and July 1519, and the town moved more than once.
+# - Las Casas's colony at Cumana (1520-22) and his Guatemala mission: in his note, without places.
+# - Cortes's expedition to Honduras, his Pacific voyages and children other than his son by La Malinche.
+# - Cuitlahuac, Manco Inca, Almagro, Lapulapu and the later Inca resistance (to 1572): named in notes only.
+# - Artworks: each person's picture is a link on the person, not an artwork record.
+# Sacsayhuaman, Cusco, Cajamarca, Tidore and the Strait of Magellan are cited to the articles on what happened there;
+# their coordinates come from their own Wikipedia articles.
+
+sources:
+  - {key: wp-hernan-cortes, title: "Hernán Cortés (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hern%C3%A1n_Cort%C3%A9s"}
+  - {key: wp-moctezuma-ii, title: "Moctezuma II (Wikipedia)", url: "https://en.wikipedia.org/wiki/Moctezuma_II"}
+  - {key: wp-bartolome-de-las-casas, title: "Bartolomé de las Casas (Wikipedia)", url: "https://en.wikipedia.org/wiki/Bartolom%C3%A9_de_las_Casas"}
+  - {key: wp-francisco-pizarro, title: "Francisco Pizarro (Wikipedia)", url: "https://en.wikipedia.org/wiki/Francisco_Pizarro"}
+  - {key: wp-atahualpa, title: "Atahualpa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Atahualpa"}
+  - {key: wp-huascar, title: "Huáscar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hu%C3%A1scar"}
+  - {key: wp-ferdinand-magellan, title: "Ferdinand Magellan (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ferdinand_Magellan"}
+  - {key: wp-juan-sebastian-elcano, title: "Juan Sebastián Elcano (Wikipedia)", url: "https://en.wikipedia.org/wiki/Juan_Sebasti%C3%A1n_Elcano"}
+  - {key: wp-cuauhtemoc, title: "Cuauhtémoc (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cuauht%C3%A9moc"}
+  - {key: wp-la-malinche, title: "La Malinche (Wikipedia)", url: "https://en.wikipedia.org/wiki/La_Malinche"}
+  - {key: wp-spanish-conquest-of-the-aztec-empire, title: "Spanish conquest of the Aztec Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Aztec_Empire"}
+  - {key: wp-spanish-conquest-of-the-inca-empire, title: "Spanish conquest of the Inca Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Spanish_conquest_of_the_Inca_Empire"}
+  - {key: wp-magellan-expedition, title: "Magellan expedition (Wikipedia)", url: "https://en.wikipedia.org/wiki/Magellan_expedition"}
+  - {key: wp-inca-empire, title: "Inca Empire (Wikipedia)", url: "https://en.wikipedia.org/wiki/Inca_Empire"}
+  - {key: wp-cholula-massacre, title: "Cholula massacre (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cholula_massacre"}
+  - {key: wp-massacre-in-the-great-temple, title: "Massacre in the Great Temple of Tenochtitlan (Wikipedia)", url: "https://en.wikipedia.org/wiki/Massacre_in_the_Great_Temple_of_Tenochtitlan"}
+  - {key: wp-la-noche-triste, title: "La Noche Triste (Wikipedia)", url: "https://en.wikipedia.org/wiki/La_Noche_Triste"}
+  - {key: wp-battle-of-otumba, title: "Battle of Otumba (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Otumba"}
+  - {key: wp-fall-of-tenochtitlan, title: "Fall of Tenochtitlan (Wikipedia)", url: "https://en.wikipedia.org/wiki/Fall_of_Tenochtitlan"}
+  - {key: wp-battle-of-cajamarca, title: "Battle of Cajamarca (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Cajamarca"}
+  - {key: wp-battle-of-cusco, title: "Battle of Cusco (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Cusco"}
+  - {key: wp-siege-of-cusco, title: "Siege of Cusco (Wikipedia)", url: "https://en.wikipedia.org/wiki/Siege_of_Cusco"}
+  - {key: wp-battle-of-mactan, title: "Battle of Mactan (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Mactan"}
+  - {key: wp-short-account-destruction-indies, title: "A Short Account of the Destruction of the Indies (Wikipedia)", url: "https://en.wikipedia.org/wiki/A_Short_Account_of_the_Destruction_of_the_Indies"}
+  - {key: wp-medellin-spain, title: "Medellín, Spain (Wikipedia)", url: "https://en.wikipedia.org/wiki/Medell%C3%ADn,_Spain"}
+  - {key: wp-trujillo-spain, title: "Trujillo, Spain (Wikipedia)", url: "https://en.wikipedia.org/wiki/Trujillo,_Spain"}
+  - {key: wp-san-juan-de-ulua, title: "San Juan de Ulúa (Wikipedia)", url: "https://en.wikipedia.org/wiki/San_Juan_de_Ul%C3%BAa"}
+  - {key: wp-templo-mayor, title: "Templo Mayor (Wikipedia)", url: "https://en.wikipedia.org/wiki/Templo_Mayor"}
+  - {key: wp-palace-of-cortes, title: "Palace of Cortés, Cuernavaca (Wikipedia)", url: "https://en.wikipedia.org/wiki/Palace_of_Cort%C3%A9s,_Cuernavaca"}
+  - {key: wp-hospital-de-jesus, title: "Hospital de Jesús Nazareno (Wikipedia)", url: "https://en.wikipedia.org/wiki/Hospital_de_Jes%C3%BAs_Nazareno"}
+  - {key: wp-castilleja-de-la-cuesta, title: "Castilleja de la Cuesta (Wikipedia)", url: "https://en.wikipedia.org/wiki/Castilleja_de_la_Cuesta"}
+  - {key: wp-san-cristobal-de-las-casas, title: "San Cristóbal de las Casas (Wikipedia)", url: "https://en.wikipedia.org/wiki/San_Crist%C3%B3bal_de_las_Casas"}
+  - {key: wp-ransom-room, title: "Ransom Room (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ransom_Room"}
+  - {key: wp-lima, title: "Lima (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lima"}
+  - {key: wp-lima-cathedral, title: "Metropolitan Cathedral of Lima (Wikipedia)", url: "https://en.wikipedia.org/wiki/Metropolitan_Cathedral_of_Lima"}
+  - {key: wp-getaria, title: "Getaria, Spain (Wikipedia)", url: "https://en.wikipedia.org/wiki/Getaria,_Spain"}
+  - {key: wp-sanlucar-de-barrameda, title: "Sanlúcar de Barrameda (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sanl%C3%BAcar_de_Barrameda"}
+  - {key: wp-puerto-san-julian, title: "Puerto San Julián (Wikipedia)", url: "https://en.wikipedia.org/wiki/Puerto_San_Juli%C3%A1n"}
+  - {key: wp-mactan-shrine, title: "Mactan Shrine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Mactan_Shrine"}
+
+realms:
+  - {name: New Spain, region: Americas, country: Mexico, note: "Named by Cortés after the conquest of 1521; a viceroyalty from 1535"}
+  - {name: New Castile, region: Americas, country: Peru, note: "The part of Peru granted to Francisco Pizarro in 1529"}
+  - name: Inca Empire
+    region: Americas
+    country: Peru
+    from: 1438
+    to: 1533
+    countries:
+      - {country: Peru}
+      - {country: Ecuador, note: "western Ecuador"}
+      - {country: Bolivia, note: "western and south-central Bolivia"}
+      - {country: Argentina, note: "the north-west"}
+      - {country: Colombia, note: "the far south-west"}
+      - {country: Chile, note: "a large part of Chile"}
+    note: "Tawantinsuyu, ruled from Cusco. The last Inca resistance ended in 1572."
+    sources: [wp-inca-empire]
+
+people:
+  - key: hernan-cortes
+    name: Hernán Cortés
+    type: Military
+    roles: [conquistador, explorer]
+    born: 1485
+    born_estimated: true
+    died: 1547-12-02
+    realm: Spain
+    sex: male
+    prominence: 5
+    sitelinks: 157
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/0/06/Retrato_de_Hern%C3%A1n_Cort%C3%A9s.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Retrato_de_Hern%C3%A1n_Cort%C3%A9s.jpg/500px-Retrato_de_Hern%C3%A1n_Cort%C3%A9s.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Retrato_de_Hern%C3%A1n_Cort%C3%A9s.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read in full. Captured: life dates, offices, the conquest, the palace and hospital he built, Algiers, death and reburial. Not captured: Cuba, the Honduras expedition, the Pacific voyages, his five letters and most of his children."
+    note: "Spanish conquistador who led the conquest of the Aztec Empire. He sailed from Cuba in 1519 against the governor's orders, allied with the Tlaxcalans and other enemies of the Aztecs, and took Tenochtitlan in 1521. He built Mexico City on its ruins and governed New Spain until 1524. Charles V made him Marquess of the Valley of Oaxaca in 1529 but never gave him back the government. He died near Seville, in debt; his bones are in the hospital he founded in Mexico City."
+    sources: [wp-hernan-cortes]
+  - key: moctezuma-ii
+    name: Moctezuma II
+    type: Royalty
+    born: 1466
+    born_estimated: true
+    died: 1520-06-29
+    realm: Aztec Empire
+    sex: male
+    prominence: 5
+    sitelinks: 65
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/c/ca/Moctezuma_Mendoza.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Moctezuma_Mendoza.jpg/500px-Moctezuma_Mendoza.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Moctezuma_Mendoza.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Life dates, reign, the meeting with Cortés and his death. Not captured: his parents, campaigns, the Tlaxcala war, the Texcoco succession and his children."
+    note: "Ninth ruler of the Aztec Empire, often called Montezuma. The empire reached its greatest size under him. He received Cortés in Tenochtitlan on 8 November 1519, was made a prisoner in his own palace, and was killed in the fighting of June 1520. His palace stood where the National Palace of Mexico City stands now."
+    sources: [wp-moctezuma-ii]
+  - key: cuauhtemoc
+    name: Cuauhtémoc
+    type: Royalty
+    born: 1496
+    born_estimated: true
+    died: 1525-02-28
+    realm: Aztec Empire
+    sex: male
+    prominence: 4
+    sitelinks: 46
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/9/9e/Relieve_de_Cuauht%C3%A9moc_%28Jes%C3%BAs_F._Contreras%29_09.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Relieve_de_Cuauht%C3%A9moc_%28Jes%C3%BAs_F._Contreras%29_09.jpg/500px-Relieve_de_Cuauht%C3%A9moc_%28Jes%C3%BAs_F._Contreras%29_09.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Relieve_de_Cuauht%C3%A9moc_%28Jes%C3%BAs_F._Contreras%29_09.jpg"
+    image_license: CC BY-SA 4.0
+    coverage: partly
+    coverage_note: "Father, reign, capture and execution. Not captured: his rule of Tlatelolco, his wife Isabel Moctezuma, and where he was hanged (sources differ)."
+    note: "Last Aztec ruler of Tenochtitlan, who led its defence in the siege of 1521. Captured on Lake Texcoco on 13 August 1521, he was later tortured for gold, then taken on Cortés's march to Honduras and hanged on a charge of plotting. A monument to him stands on the Paseo de la Reforma in Mexico City."
+    sources: [wp-cuauhtemoc]
+  - key: la-malinche
+    name: La Malinche
+    type: Notable
+    roles: [interpreter]
+    born: 1500
+    born_estimated: true
+    died: 1529
+    died_estimated: true
+    sex: female
+    prominence: 2
+    sitelinks: 41
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/e/ee/MOM_D093_Donna_Marina_%28La_Malinche%29.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/MOM_D093_Donna_Marina_%28La_Malinche%29.jpg/500px-MOM_D093_Donna_Marina_%28La_Malinche%29.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:MOM_D093_Donna_Marina_%28La_Malinche%29.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Life in outline, her part in the conquest. Not captured: her birthplace (sources differ), Potonchán, Coyoacán and the Honduras march."
+    note: "Interpreter, adviser and companion of Cortés, also called Malintzin or Doña Marina. Enslaved as a girl, she was one of 20 women given to the Spaniards at Potonchán in 1519. She spoke Nahuatl and Maya, and through her Cortés negotiated with the Tlaxcalans and Moctezuma. Their son Martín was born in 1522; she later married Juan Jaramillo. She probably died before February 1529."
+    sources: [wp-la-malinche, wp-hernan-cortes]
+  - key: bartolome-de-las-casas
+    name: Bartolomé de las Casas
+    type: Clergy
+    roles: [bishop, friar, historian]
+    born: 1484-11-11
+    died: 1566-07-18
+    realm: Spain
+    sex: male
+    prominence: 4
+    sitelinks: 57
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/b/b9/Fray_Bartolom%C3%A9_de_las_Casas.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Fray_Bartolom%C3%A9_de_las_Casas.jpg/500px-Fray_Bartolom%C3%A9_de_las_Casas.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Fray_Bartolom%C3%A9_de_las_Casas.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read. Captured: life dates, vows, bishopric, the New Laws, the Valladolid debate, the Short Account, death and burial. Not captured: Cuba, Cumaná, the Guatemala mission and his History of the Indies."
+    note: "Dominican friar and the best-known defender of the peoples of the Americas. He came to Hispaniola in 1502 as a settler and slave owner, gave up his slaves after 1514, and spent fifty years arguing at court against the conquerors. His campaign led to the New Laws of 1542. He first proposed bringing African slaves instead, and later called that equally wrong. His peaceful colony at Cumaná failed in 1522. Oviedo was one of his opponents."
+    sources: [wp-bartolome-de-las-casas]
+  - key: francisco-pizarro
+    name: Francisco Pizarro
+    type: Military
+    roles: [conquistador, explorer]
+    born: 1478
+    born_estimated: true
+    died: 1541-06-26
+    realm: Spain
+    sex: male
+    prominence: 5
+    sitelinks: 86
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/9/91/Portrait_of_Francisco_Pizarro.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Portrait_of_Francisco_Pizarro.jpg/500px-Portrait_of_Francisco_Pizarro.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Portrait_of_Francisco_Pizarro.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read. Captured: life dates, governorship, the conquest, Lima, death and tomb. Not captured: Urabá, Panama, the first two expeditions, Las Salinas and his children."
+    note: "Spanish conquistador who conquered the Inca Empire. Born poor in Trujillo, he was with Balboa when he reached the Pacific in 1513. With under 200 men he seized the Inca Atahualpa at Cajamarca in 1532, took a huge ransom and had him killed anyway. He entered Cusco in 1533, founded Lima in 1535, and was murdered there by followers of his former partner Diego de Almagro. He and Cortés were distant cousins."
+    sources: [wp-francisco-pizarro]
+  - key: atahualpa
+    name: Atahualpa
+    type: Royalty
+    born: 1502
+    born_estimated: true
+    died: 1533
+    realm: Inca Empire
+    sex: male
+    prominence: 4
+    sitelinks: 70
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/2/29/Atahuallpa%2C_Inca_XIIII_From_Berlin_Ethnologisches_Museum%2C_Staatliche_Museen%2C_Berlin%2C_Germany.png"
+    image_thumb: "https://upload.wikimedia.org/wikipedia/commons/2/29/Atahuallpa%2C_Inca_XIIII_From_Berlin_Ethnologisches_Museum%2C_Staatliche_Museen%2C_Berlin%2C_Germany.png"
+    image_page: "https://commons.wikimedia.org/wiki/File:Atahuallpa%2C_Inca_XIIII_From_Berlin_Ethnologisches_Museum%2C_Staatliche_Museen%2C_Berlin%2C_Germany.png"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Father, civil war, reign, capture, ransom and death. Not captured: his mother and birthplace (chroniclers disagree), and the battles of the civil war."
+    note: "Last Inca emperor to hold real power. He had just beaten his half-brother Huáscar in a civil war when Pizarro captured him at Cajamarca on 16 November 1532. He offered to fill a room once with gold and twice with silver. The Spaniards took it, tried him and had him strangled."
+    sources: [wp-atahualpa]
+  - key: huascar
+    name: Huáscar
+    type: Royalty
+    died: 1532
+    realm: Inca Empire
+    sex: male
+    prominence: 3
+    sitelinks: 39
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/6/6b/Waskhar_portrait.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Waskhar_portrait.jpg/500px-Waskhar_portrait.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Waskhar_portrait.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Father, reign, civil war and death. Not captured: his wife and daughter, and the separate battles."
+    note: "Inca emperor after Huayna Capac. He fought his half-brother Atahualpa for the throne from 1529, was defeated and captured at Quipaipán in 1532, and was killed on Atahualpa's orders."
+    sources: [wp-huascar, wp-atahualpa]
+  - key: ferdinand-magellan
+    name: Ferdinand Magellan
+    type: Military
+    roles: [navigator, explorer]
+    born: 1480
+    born_estimated: true
+    died: 1521-04-27
+    realm: Spain
+    sex: male
+    prominence: 5
+    sitelinks: 184
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/9/9c/Ferdinand_Magellan.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Ferdinand_Magellan.jpg/500px-Ferdinand_Magellan.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Ferdinand_Magellan.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read. Captured: life dates, command, the main stages of the voyage and his death. Not captured: his birthplace, his years in India, Malacca and Morocco, and his family."
+    note: "Portuguese navigator who planned and led the Spanish expedition that first sailed round the world. Turned down by the king of Portugal, he won the backing of the young Charles V. He found the strait at the foot of South America that bears his name, crossed the Pacific, which he named, and was killed in the Philippines in 1521. Elcano brought the last ship home."
+    sources: [wp-ferdinand-magellan]
+  - key: juan-sebastian-elcano
+    name: Juan Sebastián Elcano
+    type: Military
+    roles: [navigator, explorer]
+    born: 1486
+    born_estimated: true
+    died: 1526
+    realm: Spain
+    sex: male
+    prominence: 3
+    sitelinks: 63
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/2/28/Juan_Sebasti%C3%A1n_Elcano%2C_anonymous_19th_century_painting.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Juan_Sebasti%C3%A1n_Elcano%2C_anonymous_19th_century_painting.jpg/500px-Juan_Sebasti%C3%A1n_Elcano%2C_anonymous_19th_century_painting.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Juan_Sebasti%C3%A1n_Elcano%2C_anonymous_19th_century_painting.jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Birthplace, the voyage home, death. Not captured: his early life, children, and the Loaísa expedition of 1525-26."
+    note: "Basque navigator who completed the first voyage round the world. He joined the mutiny against Magellan at San Julián and was pardoned. Chosen as captain in September 1521, he brought the Victoria home with 18 men. By most accounts Charles V gave him arms showing a globe and the words 'Primus circumdedisti me' (you were the first to go round me). He died in the Pacific on a second expedition."
+    sources: [wp-juan-sebastian-elcano, wp-magellan-expedition]
+
+titles:
+  - {person: hernan-cortes, title: Governor of New Spain, realm: New Spain, from: 1521-08-13, to: 1524-10-12, note: "Until he left for Honduras. His article lists Cristóbal de Tapia as governor for a few days in December 1521. Cortés took the post back only from 25 June to 3 July 1526", sources: [wp-hernan-cortes]}
+  - {person: hernan-cortes, title: Marquess of the Valley of Oaxaca, realm: New Spain, from: 1529, to: 1547-12-02, note: "Granted by Charles V with 23,000 vassals; his descendants held it until 1811", sources: [wp-hernan-cortes]}
+  - {person: moctezuma-ii, title: Huey Tlatoani, realm: Aztec Empire, from: 1502, to: 1520-06-29, note: "Crowned in 1502 or 1503. A Spanish captive from November 1519", sources: [wp-moctezuma-ii]}
+  - {person: cuauhtemoc, title: Huey Tlatoani, realm: Aztec Empire, from: 1520, to: 1521-08-13, note: "After Cuitláhuac, who died of smallpox. His article gives both 1520 and 25 January 1521 for the start", sources: [wp-cuauhtemoc]}
+  - {person: huascar, title: Sapa Inca, realm: Inca Empire, from: 1527, to: 1532, note: "The Inca Empire article starts his reign in 1525", sources: [wp-huascar, wp-inca-empire]}
+  - {person: atahualpa, title: Sapa Inca, realm: Inca Empire, from: 1532, to: 1533, note: "From April 1532, after his army took Cusco. A Spanish prisoner from 16 November 1532", sources: [wp-atahualpa]}
+  - {person: francisco-pizarro, title: Governor of New Castile, realm: New Castile, from: 1529-07-26, to: 1541-06-26, note: "Also captain general, by the agreement signed at Toledo", sources: [wp-francisco-pizarro]}
+  - {person: bartolome-de-las-casas, title: Bishop of Chiapas, realm: New Spain, from: 1544-03-13, to: 1550-09-11, note: "The first bishop to live there. He took possession in 1545 and left for good within about a year", sources: [wp-bartolome-de-las-casas]}
+  - {person: ferdinand-magellan, title: "Captain General, Armada of Molucca", realm: Spain, kind: military, from: 1518, to: 1521-04-27, note: "Five ships and about 270 men", sources: [wp-ferdinand-magellan, wp-magellan-expedition]}
+  - {person: juan-sebastian-elcano, title: Captain of the Victoria, realm: Spain, kind: military, from: 1521-09-17, to: 1522-09-08, note: "Elected after Carvalho was removed; the ship reached Seville on 8 September 1522", sources: [wp-juan-sebastian-elcano]}
+
+places:
+  - {key: medellin-spain, name: Medellín, kind: town, region: Extremadura, country: Spain, lat: 38.96306, lng: -5.95778, visitable: true, visit_site: "The Roman theatre, the old castle and the bridge over the Guadiana", sources: [wp-medellin-spain, wp-hernan-cortes]}
+  - {key: trujillo-spain, name: Trujillo, kind: town, region: Extremadura, country: Spain, lat: 39.46528, lng: -5.87889, visitable: true, visit_site: "Pizarro's House museum, his statue on horseback in the Plaza Mayor, and the Palace of the Conquest built by his family", sources: [wp-trujillo-spain, wp-francisco-pizarro]}
+  - {key: san-juan-de-ulua, name: San Juan de Ulúa, kind: fortress, city: Veracruz, region: Veracruz, country: Mexico, lat: 19.20917, lng: -96.13139, visitable: true, visit_site: "The fortress, open to the public, with a museum", sources: [wp-san-juan-de-ulua]}
+  - {key: cholula, name: Cholula, kind: city, region: Puebla, country: Mexico, lat: 19.06333, lng: -98.30639, sources: [wp-cholula-massacre]}
+  - {key: templo-mayor, name: Templo Mayor, historical_name: Great Temple of Tenochtitlan, kind: archaeological site, city: Mexico City, region: Mexico City, country: Mexico, lat: 19.4333, lng: -99.13278, ended: 1521, visitable: true, visit_site: "The excavated temple and the Templo Mayor Museum, beside the Zócalo", sources: [wp-templo-mayor]}
+  - {key: otumba-battlefield, name: Otumba battlefield, kind: battlefield, city: Otumba, region: State of Mexico, country: Mexico, lat: 19.6969, lng: -98.7547, sources: [wp-battle-of-otumba]}
+  - {key: palace-of-cortes-cuernavaca, name: Palace of Cortés, kind: palace, city: Cuernavaca, region: Morelos, country: Mexico, lat: 18.92134, lng: -99.23338, visitable: true, visit_site: "Regional museum of Morelos, with Diego Rivera's 1930 mural of the conquest; reopened in 2023 after earthquake damage", founded: 1526, built_by: Hernán Cortés, sources: [wp-palace-of-cortes]}
+  - {key: hospital-de-jesus-nazareno, name: Hospital de Jesús Nazareno, historical_name: Purísima Concepción, kind: hospital, city: Mexico City, region: Mexico City, country: Mexico, lat: 19.42869, lng: -99.13293, founded: 1524, built_by: Hernán Cortés, architect: Pedro Vázquez, sources: [wp-hospital-de-jesus, wp-hernan-cortes]}
+  - {key: castilleja-de-la-cuesta, name: Castilleja de la Cuesta, kind: town, region: Seville, country: Spain, lat: 37.38333, lng: -6.05, sources: [wp-castilleja-de-la-cuesta]}
+  - {key: san-cristobal-de-las-casas, name: San Cristóbal de las Casas, historical_name: Villa Real de Chiapa, kind: city, region: Chiapas, country: Mexico, lat: 16.73667, lng: -92.63833, visitable: true, visit_site: "The colonial centre, the yellow Baroque cathedral and the Santo Domingo church and craft market", founded: 1528, built_by: Diego de Mazariegos, sources: [wp-san-cristobal-de-las-casas]}
+  - {key: basilica-of-atocha, name: Basilica of Our Lady of Atocha, kind: basilica, city: Madrid, region: Community of Madrid, country: Spain, lat: 40.40533, lng: -3.68321, sources: [wp-bartolome-de-las-casas]}
+  - {key: cajamarca, name: Cajamarca, kind: city, region: Cajamarca, country: Peru, lat: -7.1575, lng: -78.5175, sources: [wp-battle-of-cajamarca]}
+  - {key: ransom-room, name: Ransom Room, historical_name: Cuarto del Rescate, kind: building, city: Cajamarca, region: Cajamarca, country: Peru, lat: -7.15778, lng: -78.51667, sources: [wp-ransom-room]}
+  - {key: cusco, name: Cusco, kind: city, region: Cusco, country: Peru, lat: -13.5169, lng: -71.9786, visitable: true, sources: [wp-battle-of-cusco, wp-inca-empire]}
+  - {key: sacsayhuaman, name: Sacsayhuamán, kind: fortress, city: Cusco, region: Cusco, country: Peru, lat: -13.50778, lng: -71.98222, sources: [wp-siege-of-cusco]}
+  - {key: lima, name: Lima, historical_name: City of the Kings, kind: city, region: Lima, country: Peru, lat: -12.06, lng: -77.0375, visitable: true, visit_site: "The Historic Centre, a World Heritage Site", founded: 1535, built_by: Francisco Pizarro, sources: [wp-lima]}
+  - {key: lima-cathedral, name: Lima Cathedral, kind: cathedral, city: Lima, region: Lima, country: Peru, lat: -12.04694, lng: -77.02972, visitable: true, visit_site: "Pizarro's tomb chapel, and a museum of colonial art on weekdays", founded: 1535, built_by: Francisco Pizarro (first stone); present building 1602-1797, architect: Francisco Becerra, sources: [wp-lima-cathedral]}
+  - {key: getaria, name: Getaria, kind: town, region: Basque Country, country: Spain, lat: 43.30444, lng: -2.20361, visitable: true, visit_site: "The monument and statue of Elcano, and the Cristóbal Balenciaga Museum", sources: [wp-getaria, wp-juan-sebastian-elcano]}
+  - {key: sanlucar-de-barrameda, name: Sanlúcar de Barrameda, kind: town, region: Andalusia, country: Spain, lat: 36.76667, lng: -6.35, visitable: true, visit_site: "The historic centre, the Castle of Santiago and the 'Legua Cero' monument to the first voyage round the world", sources: [wp-sanlucar-de-barrameda]}
+  - {key: puerto-san-julian, name: Puerto San Julián, kind: harbour, region: Santa Cruz, country: Argentina, lat: -49.3, lng: -67.71667, sources: [wp-puerto-san-julian, wp-magellan-expedition]}
+  - {key: strait-of-magellan, name: Strait of Magellan, historical_name: Estrecho de Todos los Santos, kind: strait, country: Chile, lat: -54, lng: -71, sources: [wp-magellan-expedition]}
+  - {key: mactan-shrine, name: Mactan Shrine, kind: memorial, city: Lapu-Lapu City, region: Cebu, country: Philippines, lat: 10.31111, lng: 124.01528, visitable: true, visit_site: "The Magellan monument of 1866 and the bronze statue of Lapulapu", founded: 1969, sources: [wp-mactan-shrine]}
+  - {key: tidore, name: Tidore, kind: island, region: North Maluku, country: Indonesia, lat: 0.68333, lng: 127.4, sources: [wp-magellan-expedition]}
+
+events:
+  - key: spanish-conquest-of-the-aztec-empire
+    name: Spanish conquest of the Aztec Empire
+    type: War
+    year: 1519
+    month: 2
+    end_year: 1521
+    people: [{person: hernan-cortes, role: victor}, {person: moctezuma-ii, role: defeated}, {person: cuauhtemoc, role: defeated}, {person: la-malinche, role: interpreter}]
+    prominence: 5
+    note: "Cortés and a few hundred Spaniards, with many thousands of Tlaxcalan and other allies, destroyed the Aztec Empire. It ended with the capture of Cuauhtémoc on 13 August 1521."
+    sources: [wp-spanish-conquest-of-the-aztec-empire]
+  - key: cortes-lands-at-san-juan-de-ulua-1519
+    name: Cortés lands at San Juan de Ulúa
+    type: Invasion
+    date: 1519-04-21
+    place: san-juan-de-ulua
+    part_of: spanish-conquest-of-the-aztec-empire
+    people: [{person: hernan-cortes, role: commander}]
+    prominence: 3
+    note: "He met Moctezuma's envoys here, founded Veracruz on the coast nearby, and scuttled his ships so that nobody could turn back."
+    sources: [wp-spanish-conquest-of-the-aztec-empire, wp-hernan-cortes]
+  - key: cholula-massacre-1519
+    name: Cholula massacre
+    type: Massacre
+    date: 1519-10-18
+    place: cholula
+    part_of: spanish-conquest-of-the-aztec-empire
+    people: [{person: hernan-cortes, role: commander}, {person: la-malinche, role: interpreter}]
+    prominence: 3
+    note: "On the march to Tenochtitlan, Cortés's men and their Tlaxcalan allies killed the unarmed nobles of Cholula and burned part of the city. Cortés wrote of 3,000 dead; other accounts say 6,000 or more."
+    sources: [wp-cholula-massacre, wp-hernan-cortes]
+  - key: cortes-meets-moctezuma-1519
+    name: Cortés meets Moctezuma
+    type: Diplomacy
+    date: 1519-11-08
+    place: tenochtitlan
+    places: [{place: hospital-de-jesus-nazareno, role: traditional site, note: "Supposedly where the two men first met"}]
+    part_of: spanish-conquest-of-the-aztec-empire
+    people: [{person: hernan-cortes, role: guest}, {person: moctezuma-ii, role: host}, {person: la-malinche, role: interpreter}]
+    prominence: 5
+    note: "They met on the causeway into Tenochtitlan and exchanged gifts. The Hospital de Jesús is said to stand on the spot. Moctezuma was soon a prisoner in his own palace."
+    sources: [wp-moctezuma-ii, wp-hospital-de-jesus, wp-la-malinche]
+  - key: massacre-in-the-great-temple-1520
+    name: Massacre in the Great Temple
+    type: Massacre
+    date: 1520-05-22
+    place: templo-mayor
+    part_of: spanish-conquest-of-the-aztec-empire
+    prominence: 4
+    note: "While Cortés was away, his captain Pedro de Alvarado attacked unarmed nobles celebrating the feast of Toxcatl. The city rose against the Spaniards."
+    sources: [wp-massacre-in-the-great-temple]
+  - key: death-of-moctezuma-ii-1520
+    name: Death of Moctezuma II
+    type: Death
+    date: 1520-06-29
+    place: tenochtitlan
+    part_of: spanish-conquest-of-the-aztec-empire
+    people: [{person: moctezuma-ii, role: died}]
+    prominence: 4
+    note: "Killed during the rising in Tenochtitlan. Spanish accounts say his own people stoned him; indigenous accounts say the Spaniards killed him."
+    sources: [wp-moctezuma-ii]
+  - key: la-noche-triste-1520
+    name: La Noche Triste
+    type: Battle
+    date: 1520-06-30
+    end_year: 1520
+    place: tenochtitlan
+    part_of: spanish-conquest-of-the-aztec-empire
+    people: [{person: hernan-cortes, role: defeated}]
+    prominence: 4
+    note: "The 'Sad Night' of 30 June to 1 July: the Spaniards fled Tenochtitlan along the Tlacopan causeway and lost hundreds of men, thousands of allies and most of their loot."
+    sources: [wp-la-noche-triste, wp-hernan-cortes]
+  - key: battle-of-otumba-1520
+    name: Battle of Otumba
+    type: Battle
+    date: 1520-07-07
+    place: otumba-battlefield
+    part_of: spanish-conquest-of-the-aztec-empire
+    people: [{person: hernan-cortes, role: commander}]
+    prominence: 3
+    note: "The survivors of the Noche Triste fought off an Aztec army and reached safety in Tlaxcala."
+    sources: [wp-battle-of-otumba]
+  - key: siege-of-tenochtitlan-1521
+    name: Siege and fall of Tenochtitlan
+    type: Siege
+    year: 1521
+    month: 5
+    end_year: 1521
+    place: tenochtitlan
+    part_of: spanish-conquest-of-the-aztec-empire
+    people: [{person: hernan-cortes, role: victor}, {person: cuauhtemoc, role: defeated and captured}]
+    prominence: 5
+    note: "Cortés and his allies cut off the island city, already weakened by smallpox, and destroyed it block by block. Cuauhtémoc was captured on 13 August 1521 and the Aztec Empire ended. Mexico City was built on the ruins."
+    sources: [wp-fall-of-tenochtitlan, wp-spanish-conquest-of-the-aztec-empire]
+  - key: execution-of-cuauhtemoc-1525
+    name: Execution of Cuauhtémoc
+    type: Execution
+    date: 1525-02-28
+    people: [{person: cuauhtemoc, role: executed}, {person: hernan-cortes, role: ordered it}]
+    prominence: 3
+    note: "Cortés had him hanged on the march to Honduras, in what is now Campeche, on a charge of plotting. The accounts differ on whether there was a plot."
+    sources: [wp-cuauhtemoc, wp-hernan-cortes]
+  - key: inca-civil-war
+    name: Inca Civil War
+    type: Civil war
+    year: 1529
+    end_year: 1532
+    people: [{person: atahualpa, role: victor}, {person: huascar, role: defeated}]
+    prominence: 4
+    note: "Atahualpa and his half-brother Huáscar fought for the empire after Huayna Capac died. Atahualpa won in 1532, just as Pizarro arrived."
+    sources: [wp-atahualpa, wp-huascar]
+  - key: capitulation-of-toledo-1529
+    name: Capitulation of Toledo
+    type: Charter
+    year: 1529
+    month: 7
+    place: toledo
+    people: [{person: francisco-pizarro, role: grantee}, {person: isabella-of-portugal, role: signed it}]
+    prominence: 3
+    note: "The queen, Isabella of Portugal, signed the licence for Pizarro to conquer Peru while Charles V was away. It named Pizarro governor and captain general, and gave his partners lesser posts, which Almagro resented."
+    sources: [wp-francisco-pizarro]
+  - key: spanish-conquest-of-the-inca-empire
+    name: Spanish conquest of the Inca Empire
+    type: War
+    year: 1532
+    end_year: 1572
+    people: [{person: francisco-pizarro, role: victor}, {person: atahualpa, role: defeated}]
+    prominence: 5
+    note: "Pizarro broke the empire in 1532-33. Inca resistance went on from Vilcabamba until 1572."
+    sources: [wp-spanish-conquest-of-the-inca-empire]
+  - key: battle-of-cajamarca-1532
+    name: Battle of Cajamarca
+    type: Battle
+    date: 1532-11-16
+    place: cajamarca
+    part_of: spanish-conquest-of-the-inca-empire
+    people: [{person: francisco-pizarro, role: victor}, {person: atahualpa, role: captured}]
+    prominence: 5
+    note: "Pizarro's men, fewer than 200, ambushed Atahualpa and his mostly unarmed escort in the town square, killed thousands and took him prisoner."
+    sources: [wp-battle-of-cajamarca, wp-atahualpa]
+  - key: execution-of-atahualpa-1533
+    name: Execution of Atahualpa
+    type: Execution
+    year: 1533
+    place: cajamarca
+    part_of: spanish-conquest-of-the-inca-empire
+    people: [{person: atahualpa, role: executed}, {person: francisco-pizarro, role: ordered it}]
+    prominence: 4
+    note: "Tried for treason and the murder of Huáscar after his ransom was paid, baptised to escape burning, and strangled. Charles V wrote that he was displeased."
+    sources: [wp-atahualpa, wp-francisco-pizarro]
+  - key: spanish-entry-into-cusco-1533
+    name: Spanish capture of Cusco
+    type: Conquest
+    date: 1533-11-15
+    place: cusco
+    part_of: spanish-conquest-of-the-inca-empire
+    people: [{person: francisco-pizarro, role: victor}]
+    prominence: 4
+    note: "Pizarro entered the Inca capital after a battle outside it, plundered its gold and silver, and had Manco Inca crowned as a puppet."
+    sources: [wp-battle-of-cusco, wp-francisco-pizarro]
+  - key: founding-of-lima-1535
+    name: Founding of Lima
+    type: Founding
+    year: 1535
+    month: 1
+    place: lima
+    people: [{person: francisco-pizarro, role: founder}]
+    prominence: 4
+    note: "Pizarro wanted a capital near the sea. It was first called the City of the Kings."
+    sources: [wp-lima, wp-francisco-pizarro]
+  - key: siege-of-cusco-1536
+    name: Siege of Cusco
+    type: Siege
+    date: 1536-05-06
+    end_year: 1537
+    place: cusco
+    places: [{place: sacsayhuaman, role: fortress, note: "Seized by the Incas and stormed by the Spaniards"}]
+    part_of: spanish-conquest-of-the-inca-empire
+    prominence: 3
+    note: "Manco Inca turned against the Spaniards and besieged them for ten months. Pizarro's brother Juan was killed retaking the fortress of Sacsayhuamán. Manco withdrew to Vilcabamba."
+    sources: [wp-siege-of-cusco]
+  - key: assassination-of-pizarro-1541
+    name: Assassination of Francisco Pizarro
+    type: Assassination
+    date: 1541-06-26
+    place: lima
+    people: [{person: francisco-pizarro, role: killed}]
+    prominence: 3
+    note: "About 20 supporters of Diego de Almagro's son stormed his palace in Lima and killed him."
+    sources: [wp-francisco-pizarro]
+  - key: magellan-expedition-1519
+    name: First voyage round the world
+    type: Voyage
+    date: 1519-09-20
+    end_year: 1522
+    place: sanlucar-de-barrameda
+    places: [{place: seville, role: start, note: "The ships left Seville on 10 August 1519"}, {place: tidore, role: destination, note: "Reached on 8 November 1521; the Victoria left on 21 December with a cargo of cloves"}]
+    people: [{person: ferdinand-magellan, role: commander}, {person: juan-sebastian-elcano, role: commander from 1521}, {person: charles-v-holy-roman-emperor, role: sponsor}]
+    prominence: 5
+    note: "Five ships left to reach the Spice Islands by sailing west. One, the Victoria, came home by way of the Cape of Good Hope, with 18 men. Charles V paid for most of it."
+    sources: [wp-magellan-expedition]
+  - key: mutiny-at-san-julian-1520
+    name: Mutiny at San Julián
+    type: Mutiny
+    date: 1520-04-01
+    place: puerto-san-julian
+    part_of: magellan-expedition-1519
+    people: [{person: ferdinand-magellan, role: commander}, {person: juan-sebastian-elcano, role: mutineer}]
+    prominence: 3
+    note: "Three Spanish captains rose against Magellan while the fleet wintered in Patagonia. He put it down, had one beheaded and marooned another. Elcano was among the pardoned."
+    sources: [wp-magellan-expedition, wp-ferdinand-magellan, wp-juan-sebastian-elcano]
+  - key: magellan-reaches-the-pacific-1520
+    name: Magellan passes the strait into the Pacific
+    type: Exploration
+    date: 1520-11-28
+    place: strait-of-magellan
+    part_of: magellan-expedition-1519
+    people: [{person: ferdinand-magellan, role: commander}, {person: juan-sebastian-elcano, role: crew}]
+    prominence: 4
+    note: "Three ships came out of the strait into an ocean so calm that he named it the Pacific. The crossing took more than three months."
+    sources: [wp-magellan-expedition]
+  - key: battle-of-mactan-1521
+    name: Battle of Mactan
+    type: Battle
+    date: 1521-04-27
+    place: mactan-shrine
+    part_of: magellan-expedition-1519
+    people: [{person: ferdinand-magellan, role: killed}]
+    prominence: 4
+    note: "Magellan attacked Lapulapu, a chief who refused to submit, and was killed in the shallows."
+    sources: [wp-battle-of-mactan, wp-ferdinand-magellan]
+  - key: victoria-returns-to-spain-1522
+    name: The Victoria returns to Spain
+    type: Voyage
+    date: 1522-09-06
+    place: sanlucar-de-barrameda
+    part_of: magellan-expedition-1519
+    people: [{person: juan-sebastian-elcano, role: commander}]
+    prominence: 4
+    note: "Elcano reached Sanlúcar almost exactly three years after leaving it, having sailed round the world, and went on to Seville two days later."
+    sources: [wp-magellan-expedition, wp-juan-sebastian-elcano]
+  - key: short-account-of-the-destruction-of-the-indies-1552
+    name: A Short Account of the Destruction of the Indies
+    type: Publication
+    year: 1552
+    place: seville
+    people: [{person: bartolome-de-las-casas, role: author}]
+    prominence: 4
+    note: "Written in 1542 and addressed to the future Philip II, it described the conquerors' cruelty. Spain's enemies translated it widely, and it fed the 'Black Legend' of Spain."
+    sources: [wp-short-account-destruction-indies, wp-bartolome-de-las-casas]
+  - key: new-laws-1542
+    people: [{person: bartolome-de-las-casas, role: campaigned for them}]
+    sources: [wp-bartolome-de-las-casas]
+  - key: valladolid-debate-1550
+    people: [{person: bartolome-de-las-casas, role: speaker}]
+    sources: [wp-bartolome-de-las-casas]
+  - key: algiers-expedition-1541
+    people: [{person: hernan-cortes, role: took part}]
+    sources: [wp-hernan-cortes]
+
+links:
+  - {parent: ahuitzotl, child: cuauhtemoc, sources: [wp-cuauhtemoc]}
+  - {parent: huayna-capac, child: atahualpa, sources: [wp-atahualpa]}
+  - {parent: huayna-capac, child: huascar, sources: [wp-huascar]}
+
+moments:
+  - {person: hernan-cortes, role: born, place: medellin-spain, year: 1485, sources: [wp-hernan-cortes, wp-medellin-spain]}
+  - {person: hernan-cortes, role: settled, place: santo-domingo, year: 1504, sources: [wp-hernan-cortes]}
+  - {person: hernan-cortes, role: built, place: palace-of-cortes-cuernavaca, year: 1526, sources: [wp-hernan-cortes, wp-palace-of-cortes]}
+  - {person: hernan-cortes, role: founded, place: hospital-de-jesus-nazareno, year: 1524, sources: [wp-hospital-de-jesus]}
+  - {person: hernan-cortes, role: died, place: castilleja-de-la-cuesta, year: 1547, sources: [wp-hernan-cortes, wp-castilleja-de-la-cuesta]}
+  - {person: hernan-cortes, role: reburied, place: hospital-de-jesus-nazareno, year: 1947, sources: [wp-hernan-cortes]}
+  - {person: moctezuma-ii, role: born, place: tenochtitlan, year: 1466, sources: [wp-moctezuma-ii]}
+  - {person: moctezuma-ii, role: died, place: tenochtitlan, year: 1520, sources: [wp-moctezuma-ii]}
+  - {person: cuauhtemoc, role: born, place: tenochtitlan, year: 1496, sources: [wp-cuauhtemoc]}
+  - {person: bartolome-de-las-casas, role: born, place: seville, year: 1484, sources: [wp-bartolome-de-las-casas]}
+  - {person: bartolome-de-las-casas, role: became a friar, place: santo-domingo, year: 1522, sources: [wp-bartolome-de-las-casas]}
+  - {person: bartolome-de-las-casas, role: lived, place: national-museum-of-sculpture-valladolid, year: 1551, sources: [wp-bartolome-de-las-casas]}
+  - {person: bartolome-de-las-casas, role: died, place: madrid, year: 1566, sources: [wp-bartolome-de-las-casas]}
+  - {person: bartolome-de-las-casas, role: buried, place: basilica-of-atocha, year: 1566, sources: [wp-bartolome-de-las-casas]}
+  - {person: bartolome-de-las-casas, role: city named after him, place: san-cristobal-de-las-casas, year: 1848, sources: [wp-san-cristobal-de-las-casas]}
+  - {person: francisco-pizarro, role: born, place: trujillo-spain, year: 1478, sources: [wp-francisco-pizarro]}
+  - {person: francisco-pizarro, role: laid the first stone, place: lima-cathedral, year: 1535, sources: [wp-lima-cathedral]}
+  - {person: francisco-pizarro, role: died, place: lima, year: 1541, sources: [wp-francisco-pizarro]}
+  - {person: francisco-pizarro, role: buried, place: lima-cathedral, year: 1541, sources: [wp-francisco-pizarro, wp-lima-cathedral]}
+  - {person: atahualpa, role: held prisoner, place: ransom-room, year: 1532, sources: [wp-ransom-room, wp-francisco-pizarro]}
+  - {person: atahualpa, role: died, place: cajamarca, year: 1533, sources: [wp-atahualpa]}
+  - {person: huascar, role: died, place: cusco, year: 1532, sources: [wp-huascar]}
+  - {person: ferdinand-magellan, role: lived, place: seville, year: 1517, sources: [wp-ferdinand-magellan]}
+  - {person: ferdinand-magellan, role: died, place: mactan-shrine, year: 1521, sources: [wp-battle-of-mactan, wp-ferdinand-magellan]}
+  - {person: juan-sebastian-elcano, role: born, place: getaria, year: 1486, sources: [wp-juan-sebastian-elcano, wp-getaria]}
+
+discrepancies:
+  - key: atahualpa-execution-date
+    question: "On what day was Atahualpa executed?"
+    about: [{person: atahualpa}, {event: execution-of-atahualpa-1533}]
+    field: date
+    claims:
+      - {value: "26 July 1533", sources: [wp-atahualpa, wp-battle-of-cusco], note: "His article's text; its opening gives 29 August"}
+      - {value: "29 August 1533", sources: [wp-francisco-pizarro, wp-ransom-room, wp-spanish-conquest-of-the-inca-empire]}
+    note: "The records keep the year only."
+  - key: moctezuma-ii-killers
+    question: "Who killed Moctezuma II?"
+    about: [{person: moctezuma-ii}, {event: death-of-moctezuma-ii-1520}]
+    field: note
+    claims:
+      - {value: "His own people, by stones thrown at him", sources: [wp-moctezuma-ii, wp-hernan-cortes], note: "Spanish accounts, including Bernal Díaz"}
+      - {value: "The Spaniards", sources: [wp-moctezuma-ii], note: "Indigenous accounts: the Florentine Codex, and Durán's informants, who said he was stabbed"}
+    note: "His article gives both versions and says the details are unknown."
+  - key: siege-of-tenochtitlan-start
+    question: "When did the siege of Tenochtitlan begin?"
+    about: [{event: siege-of-tenochtitlan-1521}]
+    field: date
+    claims:
+      - {value: "26 May 1521", sources: [wp-fall-of-tenochtitlan]}
+      - {value: "10 May 1521", sources: [wp-spanish-conquest-of-the-aztec-empire]}
+    note: "The event has the month only. Both end it on 13 August 1521."
+  - key: cortes-meets-envoys-1519-date
+    question: "When did Cortés reach San Juan de Ulúa and meet Moctezuma's envoys?"
+    about: [{event: cortes-lands-at-san-juan-de-ulua-1519}, {place: san-juan-de-ulua}]
+    field: date
+    claims:
+      - {value: "21 April 1519", sources: [wp-spanish-conquest-of-the-aztec-empire], note: "The landing"}
+      - {value: "30 March 1519", sources: [wp-san-juan-de-ulua], note: "The meeting with the envoys"}
+    note: "The record uses 21 April. Cortés's article puts the meeting on Easter Sunday 1519."
+  - key: founding-of-lima-day
+    question: "On what day was Lima founded?"
+    about: [{event: founding-of-lima-1535}, {place: lima}]
+    field: date
+    claims:
+      - {value: "6 January 1535", sources: [wp-francisco-pizarro, wp-lima], note: "The Lima article's text"}
+      - {value: "18 January 1535", sources: [wp-lima], note: "The Lima article's summary table"}
+    note: "The event has the month only."
+  - key: capitulation-of-toledo-day
+    question: "On what day in July 1529 was Pizarro's licence signed?"
+    about: [{event: capitulation-of-toledo-1529}, {person: francisco-pizarro}]
+    field: date
+    claims:
+      - {value: "6 July 1529", sources: [wp-francisco-pizarro], note: "The article's text"}
+      - {value: "26 July 1529", sources: [wp-francisco-pizarro], note: "The article's summary table, as the start of his governorship"}
+    note: "The event has the month only; his title starts on 26 July."
+  - key: pizarro-birth-year
+    question: "When was Francisco Pizarro born?"
+    about: [{person: francisco-pizarro}]
+    field: born
+    claims:
+      - {value: "About 1478", sources: [wp-francisco-pizarro], note: "The article's opening"}
+      - {value: "Probably 1475", sources: [wp-francisco-pizarro], note: "The article's section on his early life"}
+    note: "The record uses c. 1478."
+  - key: mutiny-at-san-julian-date
+    question: "On what day did the mutiny at San Julián begin?"
+    about: [{event: mutiny-at-san-julian-1520}]
+    field: date
+    claims:
+      - {value: "1 April 1520", sources: [wp-magellan-expedition]}
+      - {value: "20 April 1520", sources: [wp-puerto-san-julian]}
+    note: "Both call it Easter Sunday. The record uses 1 April, within a day of the fleet's landing on 31 March."
+  - key: elcano-death-day
+    question: "On what day did Elcano die?"
+    about: [{person: juan-sebastian-elcano}]
+    field: died
+    claims:
+      - {value: "4 August 1526", sources: [wp-juan-sebastian-elcano], note: "The article's summary table"}
+      - {value: "6 August 1526", sources: [wp-juan-sebastian-elcano], note: "The article's text: 'probably'"}
+    note: "The record keeps the year only."
