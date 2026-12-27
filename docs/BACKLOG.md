@@ -70,6 +70,12 @@ Already in: the `city` column (sql/009), its intake field, the full location in 
 Left: check the places that still have no city. The intake files hold 182 that aren't a city, town or village themselves; many are right to be blank (36 battlefields, 14 islands, mountains, lakes, straits), but castles, country houses and churches among them may need one. Also check the approximate coordinates.
 Source: Ty, 2026-10-08.
 
+#### [P2] Spain in the 1500s: the Americas, Philip II and the Golden Age
+`type: task` · `area: data` · `status: ready` · `issue: #326`
+
+Part 1 (Charles V, his parents, Isabella of Portugal and Oviedo) went in on 2026-12-27. Possible next batches of about 100–150 rows each: Spain and the Americas (Cortés, Las Casas, Pizarro, Moctezuma II, Atahualpa, Magellan and Elcano); Philip II's Spain (El Escorial, Alba, John of Austria, Lepanto, the Dutch revolt); the Golden Age (Cervantes, Garcilaso, Teresa of Ávila, Loyola). Robert Goodwin's book is source `goodwin-spain-2015`; only pages 2–4 have been read, so citing more needs passages with page numbers.
+Source: Ty, 2026-12-27 (reading about Spain in the 1500s).
+
 #### [P3] Period emblems for realms, with today's flag as context
 `type: enhancement` · `area: data` · `status: ready` · `issue: #27`
 
