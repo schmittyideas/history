@@ -183,11 +183,12 @@ The Explore search, the Timeline search and the Year form each remember their la
 The Roman Republic's dictators and consuls are now treated as its heads of state, a dictator first, so the Explore page names them as who led Rome. Done 2026-12-26.
 Source: Ty, 2026-12-26.
 
-#### [P2] Roman leaders: Sulla and Cinna
+#### [P2] Roman leaders: Sulla, Cinna and Marius
 `type: task` · `area: data` · `status: done`
 
 The first people of the Roman Republic, with their offices, 12 events (89 to 82 BC), 8 new places and the realm. PR #314. Done 2026-12-26.
-Left out: Sulla's career before 89 BC, both men's families, and the people around them who aren't in yet (Marius, Mithridates VI, Octavius, Carbo). Reasons are in the intake file.
+Marius followed the same day, with the Jugurthine and Cimbrian Wars, their battles, and 5 places.
+Left out: Sulla's career before 89 BC, the three men's families, and people around them who aren't in yet (Mithridates VI, Octavius, Carbo, Jugurtha). Reasons are in the intake files.
 Source: Ty, 2026-12-26.
 
 #### [P2] Royal families: English monarchs
