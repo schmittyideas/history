@@ -1,0 +1,576 @@
+batch:
+  title: "Spain in the 1500s, part 1: Charles V, his family and Oviedo"
+  requested: "Spain in the 1500s: King Charles V, Oviedo, etc., with Robert Goodwin's Spain as a reference beside Wikipedia"
+  date: 2026-12-27
+
+# Checked against the English Wikipedia articles cited below (read 2026-12-27; main revisions: Charles V 1390128094,
+# Joanna of Castile 1392729050, Philip the Handsome 1391921291, Isabella of Portugal 1371886532, Oviedo 1370649723,
+# Philip II 1393184900).
+#
+# Robert Goodwin, "Spain: The Centre of the World 1519-1682" (Bloomsbury, 2015): only pages 2-4 could be read, as an
+# excerpt on delanceyplace.com. It is cited only for what those pages say. They date two events differently from
+# Wikipedia (the Catholic Monarchs' marriage, Isabella I's death); both are recorded as discrepancies.
+#
+# Left out:
+# - Where Isabella of Portugal died: her article gives the date but not the place.
+# - Where Charles was elected (1519) and proclaimed king (1516): the articles read do not say.
+# - Oviedo's day of birth and death: his article gives August 1478 and 1557 only. His office at the fortress is in his
+#   note, not a title, because it is not a realm he ruled.
+# - The Diet of Worms's opening day: its article gives both 23 and 28 January 1521, so the event has the year and month.
+# - Philip II's lordship of the Netherlands: he held it from 1555, but the article text read gives no clear end date.
+# - Cortes, Las Casas, Magellan's voyage and the conquests of Mexico and Peru: for later batches.
+# Coordinates for the Alcazar of Seville and the Palacio de Pimentel are approximate; the rest are from the articles.
+
+sources:
+  - {key: goodwin-spain-2015, title: "Spain: The Centre of the World 1519-1682 (Bloomsbury, 2015)", author: Robert Goodwin, url: "https://books.google.com/books?id=suJcCAAAQBAJ", note: "Book. Only pages 2-4 have been read, in the excerpt at https://delanceyplace.com/view-archives.php?p=2880. Add page numbers when citing more of it."}
+  - {key: wp-joanna-of-castile, title: "Joanna of Castile (Wikipedia)", url: "https://en.wikipedia.org/wiki/Joanna_of_Castile"}
+  - {key: wp-philip-i-of-castile, title: "Philip the Handsome (Wikipedia)", url: "https://en.wikipedia.org/wiki/Philip_the_Handsome"}
+  - {key: wp-gonzalo-fernandez-de-oviedo, title: "Gonzalo Fernández de Oviedo y Valdés (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gonzalo_Fern%C3%A1ndez_de_Oviedo_y_Vald%C3%A9s"}
+  - {key: wp-revolt-of-the-comuneros, title: "Revolt of the Comuneros (Wikipedia)", url: "https://en.wikipedia.org/wiki/Revolt_of_the_Comuneros"}
+  - {key: wp-battle-of-villalar, title: "Battle of Villalar (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Villalar"}
+  - {key: wp-diet-of-worms-1521, title: "Diet of Worms (Wikipedia)", url: "https://en.wikipedia.org/wiki/Diet_of_Worms"}
+  - {key: wp-italian-war-of-1521, title: "Italian War of 1521–1526 (Wikipedia)", url: "https://en.wikipedia.org/wiki/Italian_War_of_1521%E2%80%931526"}
+  - {key: wp-battle-of-pavia, title: "Battle of Pavia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Pavia"}
+  - {key: wp-war-of-the-league-of-cognac, title: "War of the League of Cognac (Wikipedia)", url: "https://en.wikipedia.org/wiki/War_of_the_League_of_Cognac"}
+  - {key: wp-sack-of-rome-1527, title: "Sack of Rome (1527) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sack_of_Rome_(1527)"}
+  - {key: wp-treaty-of-cambrai, title: "Treaty of Cambrai (Wikipedia)", url: "https://en.wikipedia.org/wiki/Treaty_of_Cambrai"}
+  - {key: wp-coronation-of-charles-v, title: "Coronation of Charles V (Wikipedia)", url: "https://en.wikipedia.org/wiki/Coronation_of_Charles_V"}
+  - {key: wp-conquest-of-tunis-1535, title: "Conquest of Tunis (1535) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Conquest_of_Tunis_(1535)"}
+  - {key: wp-revolt-of-ghent, title: "Revolt of Ghent (1539–1540) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Revolt_of_Ghent_(1539%E2%80%931540)"}
+  - {key: wp-battle-of-algiers-1541, title: "Battle of Algiers (1541) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Algiers_(1541)"}
+  - {key: wp-new-laws, title: "New Laws (Wikipedia)", url: "https://en.wikipedia.org/wiki/New_Laws"}
+  - {key: wp-schmalkaldic-war, title: "Schmalkaldic War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Schmalkaldic_War"}
+  - {key: wp-battle-of-muhlberg, title: "Battle of Mühlberg (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_M%C3%BChlberg"}
+  - {key: wp-valladolid-debate, title: "Valladolid debate (Wikipedia)", url: "https://en.wikipedia.org/wiki/Valladolid_debate"}
+  - {key: wp-siege-of-metz-1552, title: "Siege of Metz (1552) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Siege_of_Metz_(1552)"}
+  - {key: wp-peace-of-augsburg, title: "Peace of Augsburg (Wikipedia)", url: "https://en.wikipedia.org/wiki/Peace_of_Augsburg"}
+  - {key: wp-prinsenhof-ghent, title: "Prinsenhof, Ghent (Wikipedia)", url: "https://en.wikipedia.org/wiki/Prinsenhof,_Ghent"}
+  - {key: wp-saint-bavos-cathedral, title: "Saint Bavo's Cathedral, Ghent (Wikipedia)", url: "https://en.wikipedia.org/wiki/Saint_Bavo%27s_Cathedral,_Ghent"}
+  - {key: wp-lier-belgium, title: "Lier, Belgium (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lier,_Belgium"}
+  - {key: wp-palace-of-coudenberg, title: "Palace of Coudenberg (Wikipedia)", url: "https://en.wikipedia.org/wiki/Palace_of_Coudenberg"}
+  - {key: wp-san-petronio-bologna, title: "San Petronio, Bologna (Wikipedia)", url: "https://en.wikipedia.org/wiki/San_Petronio,_Bologna"}
+  - {key: wp-palace-of-charles-v, title: "Palace of Charles V (Wikipedia)", url: "https://en.wikipedia.org/wiki/Palace_of_Charles_V"}
+  - {key: wp-alcazar-of-seville, title: "Alcázar of Seville (Wikipedia)", url: "https://en.wikipedia.org/wiki/Alc%C3%A1zar_of_Seville"}
+  - {key: wp-monastery-of-yuste, title: "Monastery of Yuste (Wikipedia)", url: "https://en.wikipedia.org/wiki/Monastery_of_Yuste"}
+  - {key: wp-tordesillas, title: "Tordesillas (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tordesillas"}
+  - {key: wp-palacio-de-pimentel, title: "Palacio de Pimentel (Wikipedia)", url: "https://en.wikipedia.org/wiki/Palacio_de_Pimentel"}
+  - {key: wp-la-goulette, title: "La Goulette (Wikipedia)", url: "https://en.wikipedia.org/wiki/La_Goulette"}
+  - {key: wp-fortaleza-ozama, title: "Fortaleza Ozama (Wikipedia)", url: "https://en.wikipedia.org/wiki/Fortaleza_Ozama"}
+  - {key: wp-santo-domingo, title: "Santo Domingo (Wikipedia)", url: "https://en.wikipedia.org/wiki/Santo_Domingo"}
+  - {key: wp-santa-maria-la-antigua-del-darien, title: "Santa María la Antigua del Darién (Wikipedia)", url: "https://en.wikipedia.org/wiki/Santa_Mar%C3%ADa_la_Antigua_del_Dari%C3%A9n"}
+  - {key: commons-isabella-of-portugal-titian, title: "File:Isabella of Portugal by Titian.jpg (Wikimedia Commons)", url: "https://commons.wikimedia.org/wiki/File:Isabella_of_Portugal_by_Titian.jpg"}
+
+people:
+  - key: charles-v-holy-roman-emperor
+    coverage: partly
+    coverage_note: "Article read in full. Captured: parents, marriage, titles, the main wars, diets, treaties and abdications, the places of his birth, marriage, retirement and burial. Not captured: his siblings and other children, the 1536-38 and 1542-44 wars with France, the Guelders wars, and the conquests of Mexico and Peru."
+    note: "King of Spain (as Charles I) and Holy Roman Emperor. Born in Ghent and raised in the Low Countries, he inherited Spain, Naples, Sicily and the Spanish Americas in 1516 and Austria in 1519. He fought France, the Ottomans and the German Protestant princes, spent a quarter of his reign travelling, gave up his crowns in 1554-1556 and died in retirement at Yuste in Extremadura."
+    sources: [wp-charles-v-holy-roman-emperor, goodwin-spain-2015]
+  - key: joanna-of-castile
+    name: Joanna of Castile
+    type: Royalty
+    sex: female
+    born: 1479-11-06
+    died: 1555-04-12
+    house: Trastámara
+    realm: Castile
+    prominence: 4
+    sitelinks: 70
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/3/33/Johanna_I_van_Castili%C3%AB.JPG"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Johanna_I_van_Castili%C3%AB.JPG/500px-Johanna_I_van_Castili%C3%AB.JPG"
+    image_page: "https://commons.wikimedia.org/wiki/File:Johanna_I_van_Castili%C3%AB.JPG"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read: life dates, marriage, both crowns, confinement, the Comuneros' appeal, death and burial. Not captured: her other five children and the 1506 negotiations at Villafáfila."
+    note: "Queen of Castile from 1504 and of Aragon from 1516, mother of Charles V. Called Joanna the Mad (Juana la Loca). Her father, then her son, ruled in her name and kept her confined at Tordesillas from 1509 until she died. Historians dispute how ill she really was."
+    sources: [wp-joanna-of-castile]
+  - key: philip-i-of-castile
+    name: Philip the Handsome
+    type: Royalty
+    sex: male
+    born: 1478
+    died: 1506-09-25
+    house: Habsburg
+    realm: Castile
+    prominence: 3
+    sitelinks: 58
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/5/51/Ma%C3%AEtre_de_la_l%C3%A9gende_de_Sainte_Marie-Madeleine_-_Philippe_le_Beau%2C_INV_2085_%3B_C_324_%28cropped%29.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Ma%C3%AEtre_de_la_l%C3%A9gende_de_Sainte_Marie-Madeleine_-_Philippe_le_Beau%2C_INV_2085_%3B_C_324_%28cropped%29.jpg/500px-Ma%C3%AEtre_de_la_l%C3%A9gende_de_Sainte_Marie-Madeleine_-_Philippe_le_Beau%2C_INV_2085_%3B_C_324_%28cropped%29.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Ma%C3%AEtre_de_la_l%C3%A9gende_de_Sainte_Marie-Madeleine_-_Philippe_le_Beau,_INV_2085_;_C_324_(cropped).jpg"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read: life dates, parents, marriage, rule of the Netherlands and Castile, death and burial. Not captured: his government of the Low Countries and dealings with France."
+    note: "Ruler of the Habsburg Netherlands from the age of three and, by marriage to Joanna, the first Habsburg king of Castile, for a few months in 1506. Father of Charles V. Died suddenly at Burgos, apparently of typhoid; poison was rumoured. His article gives his birthday as 22 June or July 1478."
+    sources: [wp-philip-i-of-castile]
+  - key: isabella-of-portugal
+    prominence: 3
+    sitelinks: 52
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Isabella_of_Portugal_by_Titian.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Isabella_of_Portugal_by_Titian.jpg/500px-Isabella_of_Portugal_by_Titian.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Isabella_of_Portugal_by_Titian.jpg"
+    image_license: Public domain
+    portrait: portrait-of-isabella-of-portugal-titian
+    coverage: partly
+    coverage_note: "Article read: life dates, father, marriage, regencies, burials and Titian's portrait. Not captured: where she died (the article does not say) and her daughters."
+    note: "Empress and Queen of Spain, wife of Charles V and mother of Philip II. She governed Spain as regent through his long absences. She died two weeks after a stillbirth, and Charles wore black for the rest of his life."
+    sources: [wp-isabella-of-portugal]
+  - key: gonzalo-fernandez-de-oviedo
+    name: Gonzalo Fernández de Oviedo
+    type: Writer
+    roles: [historian, chronicler, soldier, naturalist]
+    sex: male
+    born: 1478
+    died: 1557
+    realm: Spain
+    prominence: 1
+    sitelinks: 18
+    sitelinks_on: 2026-12-27
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/6/63/Gonzalo_Fern%C3%A1ndez_de_Oviedo.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Gonzalo_Fern%C3%A1ndez_de_Oviedo.jpg/500px-Gonzalo_Fern%C3%A1ndez_de_Oviedo.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Gonzalo_Fern%C3%A1ndez_de_Oviedo.jpg"
+    image_license: CC BY-SA 4.0
+    coverage: complete
+    coverage_note: "Article read in full: life, posts in the Indies and his three books printed in his lifetime. Las Quinquagenas, first printed in 1880, is not entered."
+    note: "Chronicler of the Spanish Indies, known as Oviedo. A page at the court of Ferdinand and Isabella, he went to the Americas in 1514, was named historian of the West Indies in 1523 and ran the fortress of Santo Domingo from 1533. His books introduced Europeans to the hammock, the pineapple and tobacco. Las Casas called him a tyrant whose history held 'almost as many lies as pages'."
+    sources: [wp-gonzalo-fernandez-de-oviedo, wp-fortaleza-ozama]
+
+titles:
+  - {person: charles-v-holy-roman-emperor, title: King of Spain, realm: Spain, from: 1516-03-14, to: 1556-01-16, note: "As Charles I, king of Castile and of Aragon jointly with his mother Joanna until she died in 1555. Proclaimed after Ferdinand II's funeral; gave Spain and the Americas to his son Philip on 16 January 1556", sources: [wp-charles-v-holy-roman-emperor, goodwin-spain-2015]}
+  - {person: charles-v-holy-roman-emperor, title: Holy Roman Emperor, realm: Holy Roman Empire, from: 1519-06-28, to: 1556-08-27, note: "Elected 28 June 1519, crowned by the pope in 1530. Abdicated in favour of his brother Ferdinand; the Imperial Diet accepted it only on 24 February 1558, and he used the title until then", sources: [wp-charles-v-holy-roman-emperor]}
+  - {person: charles-v-holy-roman-emperor, title: Lord of the Netherlands, realm: Habsburg Netherlands, from: 1506-09-25, to: 1555-10-25, note: "Inherited from his father at the age of six. His aunt Margaret of Austria was regent until 1515", sources: [wp-charles-v-holy-roman-emperor]}
+  - {person: charles-v-holy-roman-emperor, title: Archduke of Austria, realm: Austria, from: 1519, to: 1556, note: "Inherited from Maximilian I. His brother Ferdinand governed the Austrian lands in his name from 1521-22", sources: [wp-charles-v-holy-roman-emperor]}
+  - {person: charles-v-holy-roman-emperor, title: King of Naples, realm: Naples, from: 1516, to: 1554-07-25, note: "Given up to his son Philip", sources: [wp-charles-v-holy-roman-emperor, goodwin-spain-2015]}
+  - {person: charles-v-holy-roman-emperor, title: King of Sicily, realm: Sicily, from: 1516, to: 1554-07-25, note: "Given up to his son Philip", sources: [wp-charles-v-holy-roman-emperor]}
+  - {person: joanna-of-castile, title: Queen of Castile, realm: Castile, from: 1504-11-26, to: 1555-04-12, note: "Queen in name only after 1507: her father Ferdinand, then her son Charles, ruled for her", sources: [wp-joanna-of-castile, wp-isabella-i-of-castile]}
+  - {person: joanna-of-castile, title: Queen of Aragon, realm: Aragon, from: 1516-01-23, to: 1555-04-12, note: "Inherited from her father while confined at Tordesillas; her son Charles ruled as co-monarch", sources: [wp-joanna-of-castile]}
+  - {person: philip-i-of-castile, title: King of Castile, realm: Castile, from: 1506, to: 1506-09-25, note: "By right of his wife Joanna. The Cortes swore allegiance to them both at Valladolid on 12 July 1506", sources: [wp-philip-i-of-castile, wp-joanna-of-castile]}
+  - {person: philip-i-of-castile, title: Lord of the Netherlands, realm: Habsburg Netherlands, from: 1482, to: 1506-09-25, note: "Inherited from his mother, Mary of Burgundy, at the age of three. His father Maximilian was guardian until about 1493", sources: [wp-philip-i-of-castile]}
+  - {person: isabella-of-portugal, title: Regent of Spain, realm: Spain, from: 1529, to: 1533, note: "For Charles V, who was away from 1529 to April 1533", sources: [wp-isabella-of-portugal]}
+  - {person: isabella-of-portugal, title: Regent of Spain, realm: Spain, from: 1537, to: 1539-05-01, note: "Second regency, which her article dates 1537-39. Charles left in December 1536 and was briefly back in 1538", sources: [wp-isabella-of-portugal]}
+  - {person: philip-ii-of-spain, title: King of Spain, realm: Spain, from: 1556-01-16, to: 1598-09-13, sources: [wp-philip-ii-of-spain]}
+  - {person: philip-ii-of-spain, title: King of Naples, realm: Naples, from: 1554-07-25, to: 1598-09-13, sources: [wp-philip-ii-of-spain]}
+  - {person: philip-ii-of-spain, title: King of Sicily, realm: Sicily, from: 1554, to: 1598-09-13, sources: [wp-philip-ii-of-spain]}
+  - {person: philip-ii-of-spain, title: King of Portugal, realm: Portugal, from: 1580, to: 1598-09-13, note: "Succeeded after a dynastic crisis, joining the two crowns in the Iberian Union", sources: [wp-philip-ii-of-spain]}
+
+places:
+  - {key: prinsenhof-ghent, name: "Prinsenhof, Ghent", historical_name: Hof ten Walle, kind: palace, city: Ghent, region: East Flanders, country: Belgium, lat: 51.0592, lng: 3.71574, visitable: true, visit_site: "The Donkere Poort (Dark Gate) on Bachtenwalle, the only part still standing", ended: 1776, sources: [wp-prinsenhof-ghent]}
+  - {key: saint-bavos-cathedral-ghent, name: "Saint Bavo's Cathedral, Ghent", historical_name: Church of Saint John, kind: cathedral, city: Ghent, region: East Flanders, country: Belgium, lat: 51.053, lng: 3.727, visitable: true, sources: [wp-saint-bavos-cathedral]}
+  - {key: lier, name: Lier, kind: town, region: Antwerp, country: Belgium, lat: 51.13, lng: 4.57, visitable: true, sources: [wp-lier-belgium]}
+  - {key: coudenberg-palace, name: Palace of Coudenberg, kind: palace, city: Brussels, region: Brussels-Capital Region, country: Belgium, lat: 50.84263, lng: 4.36009, visitable: true, visit_site: "Underground remains of the palace, reached through the BELvue Museum", ended: 1731, sources: [wp-palace-of-coudenberg]}
+  - {key: san-petronio-bologna, name: "Basilica of San Petronio, Bologna", kind: church, city: Bologna, region: Emilia-Romagna, country: Italy, lat: 44.49278, lng: 11.34361, visitable: true, visit_site: "The Chapel of St. Abbondio, where Charles V was crowned", founded: 1390, architect: Antonio di Vincenzo, sources: [wp-san-petronio-bologna]}
+  - {key: palace-of-charles-v, name: Palace of Charles V, kind: palace, city: Granada, region: Andalusia, country: Spain, lat: 37.17694, lng: -3.58944, visitable: true, visit_site: "In the Alhambra; houses the Alhambra Museum and the Fine Arts Museum of Granada", founded: 1527, built_by: Charles V, architect: "Pedro Machuca, then his son Luis", sources: [wp-palace-of-charles-v]}
+  - {key: alcazar-of-seville, name: Alcázar of Seville, kind: palace, city: Seville, region: Andalusia, country: Spain, lat: 37.383, lng: -5.9902, visitable: true, visit_site: "Royal Alcázar of Seville, with the Hall of Ambassadors where Charles V married", founded: 913, founded_estimated: true, built_by: "Abd al-Rahman III; Pedro I's palace of the 1360s; upper storey of the main courtyard added by Charles V from 1540", sources: [wp-alcazar-of-seville, wp-charles-v-holy-roman-emperor]}
+  - {key: monastery-of-yuste, name: Monastery of Yuste, kind: monastery, city: Cuacos de Yuste, region: Extremadura, country: Spain, lat: 40.11417, lng: -5.73889, visitable: true, visit_site: "The monastery and the emperor's apartments", founded: 1402, built_by: "The Hieronymite order; enlarged in 1556 for Charles V; restored from 1949", sources: [wp-monastery-of-yuste]}
+  - {key: tordesillas, name: Tordesillas, kind: town, region: Castile and León, country: Spain, lat: 41.5, lng: -5.0, visitable: true, visit_site: "Santa Clara convent, where Joanna was first buried; the royal palace that held her is demolished", sources: [wp-tordesillas, wp-joanna-of-castile]}
+  - {key: villalar-battlefield, name: Villalar battlefield, kind: battlefield, city: Villalar de los Comuneros, region: Castile and León, country: Spain, lat: 41.55, lng: -5.1333, sources: [wp-battle-of-villalar]}
+  - {key: palacio-de-pimentel, name: Palacio de Pimentel, kind: palace, city: Valladolid, region: Castile and León, country: Spain, lat: 41.6566, lng: -4.7245, visitable: true, visit_site: "Seat of the Valladolid Provincial Council, with a public exhibition space", sources: [wp-palacio-de-pimentel, wp-philip-ii-of-spain]}
+  - {key: pavia-battlefield, name: Pavia battlefield (Mirabello), historical_name: Visconti Park of Mirabello, kind: battlefield, city: Pavia, region: Lombardy, country: Italy, lat: 45.1975, lng: 9.165, sources: [wp-battle-of-pavia]}
+  - {key: cambrai, name: Cambrai, kind: city, region: Nord, country: France, lat: 50.1767, lng: 3.2356, visitable: true, sources: [wp-treaty-of-cambrai]}
+  - {key: la-goulette, name: La Goulette, kind: harbour, city: Tunis, region: Tunis Governorate, country: Tunisia, lat: 36.81806, lng: 10.305, visitable: true, visit_site: "Remains of the Spanish and Turkish fortifications", sources: [wp-la-goulette]}
+  - {key: muhlberg, name: Mühlberg, kind: town, region: Brandenburg, country: Germany, lat: 51.43306, lng: 13.21667, visitable: true, sources: [wp-battle-of-muhlberg]}
+  - {key: santo-domingo, name: Santo Domingo, historical_name: La Nueva Isabela, kind: city, region: Distrito Nacional, country: Dominican Republic, lat: 18.4625, lng: -69.9361, visitable: true, visit_site: "The Colonial Zone, a World Heritage Site", founded: 1496, built_by: Bartholomew Columbus, sources: [wp-santo-domingo]}
+  - {key: fortaleza-ozama, name: Fortaleza Ozama, kind: fortress, city: Santo Domingo, region: Distrito Nacional, country: Dominican Republic, lat: 18.4732, lng: -69.88171, visitable: true, visit_site: "The fortress and Tower of Homage, with a statue of Oviedo in front", founded: 1502, built_by: Nicolás de Ovando, architect: Gómez Garcia de Varela, sources: [wp-fortaleza-ozama]}
+  - {key: santa-maria-la-antigua-del-darien, name: Santa María la Antigua del Darién, kind: archaeological site, city: Unguía, region: Chocó, country: Colombia, lat: 8.214861, lng: -77.021361, founded: 1510, ended: 1524, built_by: Vasco Núñez de Balboa, sources: [wp-santa-maria-la-antigua-del-darien]}
+
+events:
+  - key: marriage-of-philip-and-joanna-1496
+    name: Marriage of Philip the Handsome and Joanna of Castile
+    type: Marriage
+    date: 1496-10-20
+    place: lier
+    people: [{person: philip-i-of-castile, role: groom}, {person: joanna-of-castile, role: bride}]
+    prominence: 3
+    note: "An alliance against France that, after several deaths in Joanna's family, brought Spain to the Habsburgs. A proxy wedding had been held in Valladolid."
+    sources: [wp-joanna-of-castile, wp-lier-belgium]
+  - {key: philip-and-joanna-driven-ashore-1506, people: [{person: philip-i-of-castile, role: shipwrecked}, {person: joanna-of-castile, role: shipwrecked}], sources: [wp-joanna-of-castile]}
+  - key: charles-v-accepted-cortes-of-valladolid-1518
+    name: The Cortes of Castile accept Charles as king
+    type: Proclamation
+    year: 1518
+    month: 2
+    place: valladolid
+    people: [{person: charles-v-holy-roman-emperor, role: accepted as king}, {person: joanna-of-castile, role: co-monarch}]
+    prominence: 3
+    note: "Charles, a foreigner to Castile who had arrived the autumn before, had to promise to learn Castilian, appoint no foreigners, take no precious metals out beyond the royal fifth and respect his mother's rights."
+    sources: [wp-charles-v-holy-roman-emperor]
+  - key: charles-v-slave-trade-charter-1518
+    name: Charles authorises slave voyages direct from Africa to the Americas
+    type: Law
+    date: 1518-08-28
+    people: [{person: charles-v-holy-roman-emperor, role: issued it}]
+    prominence: 4
+    note: "Until then enslaved Africans had usually been taken to Castile or Portugal first. The charter changed the nature and scale of the Atlantic slave trade."
+    sources: [wp-charles-v-holy-roman-emperor]
+  - key: imperial-election-1519
+    name: Charles elected Holy Roman Emperor
+    type: Election
+    date: 1519-06-28
+    people: [{person: charles-v-holy-roman-emperor, role: elected}, {person: francis-i-of-france, role: defeated candidate}, {person: henry-viii-of-england, role: defeated candidate}, {person: frederick-iii-elector-of-saxony, role: declined and backed Charles}]
+    prominence: 4
+    note: "Charles paid the electors heavily; how much the bribes mattered is debated."
+    sources: [wp-charles-v-holy-roman-emperor]
+  - key: coronation-of-charles-v-aachen-1520
+    name: Coronation of Charles V in Aachen
+    type: Coronation
+    date: 1520-10-23
+    place: aachen
+    people: [{person: charles-v-holy-roman-emperor, role: crowned}]
+    prominence: 3
+    note: "Crowned King of Germany."
+    sources: [wp-charles-v-holy-roman-emperor]
+  - key: revolt-of-the-comuneros
+    name: Revolt of the Comuneros
+    type: Rebellion
+    year: 1520
+    end_year: 1521
+    place: toledo
+    places: [{place: valladolid, role: held by the rebels}, {place: tordesillas, role: seat of the Junta}]
+    people: [{person: charles-v-holy-roman-emperor, role: ruler rebelled against}, {person: joanna-of-castile, role: refused to sign for the rebels}, {person: adrian-vi, role: regent of Castile}]
+    prominence: 4
+    note: "The cities of Castile rose against Charles, his Flemish officials and his taxes while he was away in Germany, and tried to rule through his mother. Toledo, under María Pacheco, held out until October 1521."
+    sources: [wp-revolt-of-the-comuneros]
+  - key: comuneros-reach-joanna-tordesillas-1520
+    name: The Comuneros reach Queen Joanna at Tordesillas
+    type: Rebellion
+    date: 1520-08-29
+    place: tordesillas
+    part_of: revolt-of-the-comuneros
+    people: [{person: joanna-of-castile, role: sought as sole ruler}]
+    prominence: 2
+    note: "They hoped to make her sole sovereign. She presided over their assembly once, on 24 September, but would not sign."
+    sources: [wp-revolt-of-the-comuneros, wp-joanna-of-castile]
+  - key: battle-of-villalar-1521
+    name: Battle of Villalar
+    type: Battle
+    date: 1521-04-23
+    place: villalar-battlefield
+    part_of: revolt-of-the-comuneros
+    people: [{person: charles-v-holy-roman-emperor, role: "victor (not present)"}]
+    prominence: 3
+    note: "Royalist cavalry broke the rebels in heavy rain. Their leaders, Juan de Padilla, Juan Bravo and Francisco Maldonado, were beheaded in Villalar the next day."
+    sources: [wp-battle-of-villalar]
+  - key: diet-of-worms-1521
+    name: Diet of Worms (1521)
+    type: Diet
+    year: 1521
+    month: 1
+    place: worms
+    people: [{person: charles-v-holy-roman-emperor, role: presided}, {person: frederick-iii-elector-of-saxony, role: protected Luther}]
+    prominence: 5
+    note: "Martin Luther refused to take back his writings before the emperor in April. The Edict of Worms then outlawed him. The diet ran from January to 25 May at the bishop's palace."
+    sources: [wp-diet-of-worms-1521]
+  - key: italian-war-of-1521
+    name: Italian War of 1521-1526
+    type: War
+    year: 1521
+    end_year: 1526
+    people: [{person: charles-v-holy-roman-emperor, role: victor}, {person: francis-i-of-france, role: defeated}, {person: henry-viii-of-england, role: ally of Charles}, {person: leo-x, role: ally of Charles}]
+    prominence: 3
+    note: "Francis I and Venice against Charles V, England and the pope, fought in Italy, Navarre, the Low Countries and France."
+    sources: [wp-italian-war-of-1521]
+  - key: battle-of-pavia-1525
+    name: Battle of Pavia
+    type: Battle
+    date: 1525-02-24
+    place: pavia-battlefield
+    part_of: italian-war-of-1521
+    people: [{person: charles-v-holy-roman-emperor, role: "victor (not present)"}, {person: francis-i-of-france, role: captured}]
+    prominence: 5
+    note: "On Charles's 25th birthday his army, under Charles de Lannoy, destroyed the French and took King Francis prisoner. He was held in Madrid."
+    sources: [wp-battle-of-pavia, wp-charles-v-holy-roman-emperor]
+  - key: treaty-of-madrid-1526
+    name: Treaty of Madrid
+    type: Treaty
+    date: 1526-01-14
+    place: madrid
+    part_of: italian-war-of-1521
+    people: [{person: charles-v-holy-roman-emperor, role: signatory}, {person: francis-i-of-france, role: signed as a prisoner}]
+    prominence: 3
+    note: "Francis gave up Burgundy and his claims in Italy, Artois and Flanders, and sent two sons as hostages. Once free he refused to keep it."
+    sources: [wp-italian-war-of-1521]
+  - key: marriage-of-charles-v-and-isabella-1526
+    name: Marriage of Charles V and Isabella of Portugal
+    type: Marriage
+    year: 1526
+    month: 3
+    place: alcazar-of-seville
+    places: [{place: alhambra, role: honeymoon, note: "They stayed for several months"}]
+    people: [{person: charles-v-holy-roman-emperor, role: groom}, {person: isabella-of-portugal, role: bride}]
+    prominence: 3
+    note: "They met on 10 March and married the same night, just after midnight, in the Hall of Ambassadors."
+    sources: [wp-charles-v-holy-roman-emperor, wp-isabella-of-portugal]
+  - key: war-of-the-league-of-cognac
+    name: War of the League of Cognac
+    type: War
+    year: 1526
+    end_year: 1530
+    people: [{person: charles-v-holy-roman-emperor, role: victor}, {person: francis-i-of-france, role: League of Cognac}, {person: clement-vii, role: League of Cognac}]
+    prominence: 3
+    note: "France, the pope, Venice, Milan and Florence against Charles V. It left the Habsburgs dominant in Italy."
+    sources: [wp-war-of-the-league-of-cognac]
+  - key: sack-of-rome-1527
+    name: Sack of Rome (1527)
+    type: Sack
+    date: 1527-05-06
+    place: rome
+    part_of: war-of-the-league-of-cognac
+    people: [{person: charles-v-holy-roman-emperor, role: "emperor of the mutinous army (denied responsibility)"}, {person: clement-vii, role: took refuge in Castel Sant'Angelo}, {person: benvenuto-cellini, role: eyewitness}]
+    prominence: 5
+    note: "Charles's unpaid German, Spanish and Italian troops stormed and looted the city and stayed until February 1528. Its population fell from 55,000 to 10,000."
+    sources: [wp-sack-of-rome-1527]
+  - key: treaty-of-cambrai-1529
+    name: Treaty of Cambrai (the Ladies' Peace)
+    type: Treaty
+    date: 1529-08-05
+    place: cambrai
+    part_of: war-of-the-league-of-cognac
+    people: [{person: margaret-of-austria-duchess-of-savoy, role: negotiated for Charles V}, {person: charles-v-holy-roman-emperor, role: party}, {person: francis-i-of-france, role: party}]
+    prominence: 3
+    note: "Charles's aunt Margaret and Francis's mother, Louise of Savoy, made the peace. France gave up its Italian claims and kept Burgundy."
+    sources: [wp-treaty-of-cambrai]
+  - key: coronation-of-charles-v-bologna-1530
+    name: Charles V crowned emperor by the pope
+    type: Coronation
+    date: 1530-02-24
+    place: san-petronio-bologna
+    people: [{person: charles-v-holy-roman-emperor, role: crowned}, {person: clement-vii, role: crowned him}]
+    prominence: 4
+    note: "The last time a pope crowned a Holy Roman Emperor. Bologna was chosen because many Romans blamed Charles for the sack. He was crowned King of Italy there two days earlier."
+    sources: [wp-coronation-of-charles-v, wp-san-petronio-bologna]
+  - key: conquest-of-tunis-1535
+    name: Conquest of Tunis
+    type: Conquest
+    year: 1535
+    place: tunis
+    places: [{place: la-goulette, role: fortress taken first, note: "Charles had its fort rebuilt and left a garrison"}]
+    people: [{person: charles-v-holy-roman-emperor, role: commander}, {person: suleiman-the-magnificent, role: his fleet lost its base}]
+    prominence: 4
+    note: "Charles led a fleet and about 30,000 soldiers against Suleiman's admiral Hayreddin Barbarossa, who escaped. Gold taken from the Inca ruler Atahualpa helped to pay for it."
+    sources: [wp-conquest-of-tunis-1535, wp-la-goulette]
+  - key: revolt-of-ghent-1539
+    name: Revolt of Ghent
+    type: Rebellion
+    year: 1539
+    end_year: 1540
+    place: ghent
+    places: [{place: prinsenhof-ghent, role: submission, note: "On 3 May 1540 the city's leaders begged for mercy here, some with nooses round their necks"}]
+    people: [{person: charles-v-holy-roman-emperor, role: put it down}]
+    prominence: 3
+    note: "Charles's birthplace refused to pay for his war with France. He entered with an army on 14 February 1540, had 25 leaders executed and took away the city's freedoms. People of Ghent still call themselves noose bearers."
+    sources: [wp-revolt-of-ghent]
+  - key: algiers-expedition-1541
+    name: Algiers expedition
+    type: Campaign
+    year: 1541
+    month: 10
+    place: algiers
+    people: [{person: charles-v-holy-roman-emperor, role: defeated commander}]
+    prominence: 3
+    note: "Storms wrecked Charles's fleet a day after he landed to besiege Algiers, and he had to withdraw. About 150 ships were lost. Hernán Cortés was with him."
+    sources: [wp-battle-of-algiers-1541, wp-charles-v-holy-roman-emperor]
+  - key: new-laws-1542
+    name: New Laws of the Indies
+    type: Law
+    date: 1542-11-20
+    people: [{person: charles-v-holy-roman-emperor, role: issued them}]
+    prominence: 4
+    note: "Meant to stop colonists enslaving the peoples of the Americas, after protests by Bartolomé de las Casas and others. In Peru the colonists rebelled and killed the viceroy who enforced them."
+    sources: [wp-new-laws]
+  - key: schmalkaldic-war
+    name: Schmalkaldic War
+    type: War
+    year: 1546
+    month: 7
+    end_year: 1547
+    people: [{person: charles-v-holy-roman-emperor, role: victor}]
+    prominence: 3
+    note: "Charles V and Maurice of Saxony against the league of Lutheran princes and cities."
+    sources: [wp-schmalkaldic-war]
+  - key: battle-of-muhlberg-1547
+    name: Battle of Mühlberg
+    type: Battle
+    date: 1547-04-24
+    place: muhlberg
+    part_of: schmalkaldic-war
+    people: [{person: charles-v-holy-roman-emperor, role: victor}]
+    prominence: 4
+    note: "Charles's army crossed the Elbe in fog and surprised the Protestants, capturing the Elector John Frederick of Saxony."
+    sources: [wp-battle-of-muhlberg]
+  - key: valladolid-debate-1550
+    name: Valladolid debate
+    type: Conference
+    year: 1550
+    end_year: 1551
+    place: national-museum-of-sculpture-valladolid
+    people: [{person: charles-v-holy-roman-emperor, role: convened it}]
+    prominence: 4
+    note: "Bartolomé de las Casas and Juan Ginés de Sepúlveda argued over whether the conquest of the Americas and its treatment of their peoples were just. Neither side was declared the winner. It was held in the Colegio de San Gregorio, now this museum."
+    sources: [wp-valladolid-debate, wp-charles-v-holy-roman-emperor]
+  - key: siege-of-metz-1552
+    name: Siege of Metz
+    type: Siege
+    date: 1552-10-19
+    end_year: 1553
+    place: metz
+    part_of: italian-war-of-1551
+    people: [{person: charles-v-holy-roman-emperor, role: defeated besieger}]
+    prominence: 3
+    note: "Charles failed to retake the city from the French under the Duke of Guise. Typhus, dysentery and scurvy forced him to give up on 2 January 1553."
+    sources: [wp-siege-of-metz-1552]
+  - key: peace-of-augsburg-1555
+    name: Peace of Augsburg
+    type: Treaty
+    date: 1555-09-25
+    place: augsburg
+    people: [{person: charles-v-holy-roman-emperor, role: "party (signed for him by his brother Ferdinand)"}]
+    prominence: 4
+    note: "Let each prince of the Empire choose Lutheranism or Catholicism for his lands."
+    sources: [wp-peace-of-augsburg, wp-charles-v-holy-roman-emperor]
+  - key: abdication-of-charles-v-1555
+    name: Charles V gives up the Netherlands
+    type: Abdication
+    date: 1555-10-25
+    place: coudenberg-palace
+    people: [{person: charles-v-holy-roman-emperor, role: abdicated}, {person: philip-ii-of-spain, role: successor}]
+    prominence: 4
+    note: "The only public one of his abdications. Lame with gout, he leaned on William the Silent and told the States General that his life had been one long journey. He gave Spain to Philip in January 1556 and the Empire to his brother Ferdinand that August."
+    sources: [wp-charles-v-holy-roman-emperor, wp-palace-of-coudenberg]
+  - key: oviedo-claribalte-1519
+    name: Oviedo's Don Claribalte published
+    type: Publication
+    year: 1519
+    place: valencia
+    people: [{person: gonzalo-fernandez-de-oviedo, role: author}]
+    prominence: 1
+    note: "A romance of chivalry he said he wrote in Santo Domingo, which seems to make it the first Spanish literary work created in the New World."
+    sources: [wp-gonzalo-fernandez-de-oviedo]
+  - key: oviedo-natural-history-1526
+    name: Oviedo's Natural History of the Indies published
+    type: Publication
+    date: 1526-02-15
+    place: toledo
+    people: [{person: gonzalo-fernandez-de-oviedo, role: author}]
+    prominence: 2
+    note: "La Natural hystoria de las Indias, known as the Sumario, printed at his own expense. It includes a picture of a hammock."
+    sources: [wp-gonzalo-fernandez-de-oviedo]
+  - key: oviedo-general-history-1535
+    name: Oviedo's General History of the Indies published
+    type: Publication
+    year: 1535
+    place: seville
+    people: [{person: gonzalo-fernandez-de-oviedo, role: author}]
+    prominence: 3
+    note: "The first part of his Historia general de las Indias, one of the few primary sources on the early Spanish Caribbean. Much of the longer work was not printed until 1851."
+    sources: [wp-gonzalo-fernandez-de-oviedo]
+
+links:
+  - {parent: maximilian-i-holy-roman-emperor, child: philip-i-of-castile, sources: [wp-philip-i-of-castile]}
+  - {parent: maximilian-i-holy-roman-emperor, child: margaret-of-austria-duchess-of-savoy, sources: [wp-philip-i-of-castile]}
+  - {parent: isabella-i-of-castile, child: joanna-of-castile, sources: [wp-joanna-of-castile]}
+  - {parent: ferdinand-ii-of-aragon, child: joanna-of-castile, sources: [wp-joanna-of-castile]}
+  - {parent: isabella-i-of-castile, child: catherine-of-aragon, sources: [wp-joanna-of-castile]}
+  - {parent: ferdinand-ii-of-aragon, child: catherine-of-aragon, sources: [wp-joanna-of-castile]}
+  - {parent: philip-i-of-castile, child: charles-v-holy-roman-emperor, sources: [wp-charles-v-holy-roman-emperor]}
+  - {parent: joanna-of-castile, child: charles-v-holy-roman-emperor, sources: [wp-charles-v-holy-roman-emperor]}
+  - {parent: manuel-i-of-portugal, child: isabella-of-portugal, sources: [wp-isabella-of-portugal]}
+  - {spouse: joanna-of-castile, to: philip-i-of-castile, year: 1496, sources: [wp-joanna-of-castile]}
+  - {patron: charles-v-holy-roman-emperor, artist: titian, sources: [wp-charles-v-holy-roman-emperor]}
+
+moments:
+  - {person: charles-v-holy-roman-emperor, role: born, place: prinsenhof-ghent, year: 1500, sources: [wp-prinsenhof-ghent, wp-charles-v-holy-roman-emperor]}
+  - {person: charles-v-holy-roman-emperor, role: baptised, place: saint-bavos-cathedral-ghent, year: 1500, sources: [wp-saint-bavos-cathedral, wp-charles-v-holy-roman-emperor]}
+  - {person: charles-v-holy-roman-emperor, role: commissioned, place: palace-of-charles-v, year: 1527, sources: [wp-palace-of-charles-v]}
+  - {person: charles-v-holy-roman-emperor, role: retired, place: monastery-of-yuste, year: 1557, sources: [wp-charles-v-holy-roman-emperor]}
+  - {person: charles-v-holy-roman-emperor, role: died, place: monastery-of-yuste, year: 1558, sources: [wp-charles-v-holy-roman-emperor, wp-monastery-of-yuste]}
+  - {person: charles-v-holy-roman-emperor, role: reburied, place: el-escorial, year: 1574, sources: [wp-charles-v-holy-roman-emperor]}
+  - {person: joanna-of-castile, role: born, place: toledo, year: 1479, sources: [wp-joanna-of-castile]}
+  - {person: joanna-of-castile, role: confined, place: tordesillas, year: 1509, sources: [wp-joanna-of-castile]}
+  - {person: joanna-of-castile, role: died, place: tordesillas, year: 1555, sources: [wp-joanna-of-castile]}
+  - {person: joanna-of-castile, role: buried, place: capilla-real-granada, sources: [wp-joanna-of-castile]}
+  - {person: philip-i-of-castile, role: born, place: bruges, year: 1478, sources: [wp-philip-i-of-castile]}
+  - {person: philip-i-of-castile, role: died, place: burgos, year: 1506, sources: [wp-philip-i-of-castile]}
+  - {person: philip-i-of-castile, role: buried, place: capilla-real-granada, sources: [wp-philip-i-of-castile]}
+  - {person: isabella-of-portugal, role: first buried, place: capilla-real-granada, year: 1539, sources: [wp-isabella-of-portugal]}
+  - {person: philip-ii-of-spain, role: born, place: palacio-de-pimentel, year: 1527, sources: [wp-philip-ii-of-spain, wp-palacio-de-pimentel]}
+  - {person: philip-ii-of-spain, role: died, place: el-escorial, year: 1598, sources: [wp-philip-ii-of-spain]}
+  - {person: gonzalo-fernandez-de-oviedo, role: born, place: madrid, year: 1478, sources: [wp-gonzalo-fernandez-de-oviedo]}
+  - {person: gonzalo-fernandez-de-oviedo, role: arrived and later served as mayor, place: santa-maria-la-antigua-del-darien, year: 1514, sources: [wp-santa-maria-la-antigua-del-darien]}
+  - {person: gonzalo-fernandez-de-oviedo, role: governor, place: fortaleza-ozama, year: 1533, sources: [wp-fortaleza-ozama]}
+  - {person: gonzalo-fernandez-de-oviedo, role: lived, place: santo-domingo, sources: [wp-gonzalo-fernandez-de-oviedo]}
+  - {person: gonzalo-fernandez-de-oviedo, role: died, place: valladolid, year: 1557, sources: [wp-gonzalo-fernandez-de-oviedo]}
+
+artworks:
+  - key: portrait-of-isabella-of-portugal-titian
+    name: Portrait of Isabella of Portugal
+    kind: painting
+    medium: oil on canvas
+    made: 1548
+    museum: museo-del-prado
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/b/b7/Isabella_of_Portugal_by_Titian.jpg"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Isabella_of_Portugal_by_Titian.jpg/500px-Isabella_of_Portugal_by_Titian.jpg"
+    image_page: "https://commons.wikimedia.org/wiki/File:Isabella_of_Portugal_by_Titian.jpg"
+    image_license: Public domain
+    image_credit: "Titian, Museo del Prado, via Wikimedia Commons"
+    people: [{person: titian, role: creator}, {person: isabella-of-portugal, role: subject}, {person: charles-v-holy-roman-emperor, role: patron}]
+    places: [{place: monastery-of-yuste, role: held}]
+    prominence: 3
+    note: "Painted after her death from earlier portraits, for Charles V, who took his pictures of her with him into retirement at Yuste."
+    sources: [commons-isabella-of-portugal-titian, wp-isabella-of-portugal]
+  - key: equestrian-portrait-of-charles-v-titian
+    people: [{person: charles-v-holy-roman-emperor, role: subject}]
+    sources: [wp-charles-v-holy-roman-emperor]
+  - key: meeting-of-charles-v-and-the-bey-of-tunis-niccolo-dell-abbate
+    people: [{person: charles-v-holy-roman-emperor, role: subject}]
+
+discrepancies:
+  - key: catholic-monarchs-marriage-year
+    question: "In what year did Isabella of Castile and Ferdinand of Aragon marry?"
+    about: [{event: marriage-of-isabella-and-ferdinand-1469}, {person: isabella-i-of-castile}, {person: ferdinand-ii-of-aragon}]
+    field: date
+    claims:
+      - {value: "1469", sources: [wp-joanna-of-castile, wp-isabella-i-of-castile]}
+      - {value: "1476", sources: [goodwin-spain-2015], note: "Pages 2-4, as excerpted online"}
+    note: "The record keeps 1469."
+  - key: isabella-i-of-castile-death-year
+    question: "In what year did Isabella I of Castile die?"
+    about: [{person: isabella-i-of-castile}]
+    field: died
+    claims:
+      - {value: "1504", sources: [wp-joanna-of-castile, wp-isabella-i-of-castile]}
+      - {value: "1506", sources: [goodwin-spain-2015], note: "Pages 2-4, as excerpted online"}
+    note: "The record keeps 26 November 1504. 1506 is the year her son-in-law Philip died and Ferdinand's claim to rule Castile came to a head."
+  - key: oviedo-1514-post
+    question: "Where was Oviedo posted when he first went to the Americas in 1514?"
+    about: [{person: gonzalo-fernandez-de-oviedo}, {place: santa-maria-la-antigua-del-darien}, {place: santo-domingo}]
+    field: place
+    claims:
+      - {value: "Santo Domingo, as supervisor of gold smelting", sources: [wp-gonzalo-fernandez-de-oviedo]}
+      - {value: "Santa María la Antigua del Darién, arriving with Pedrarias's expedition and later serving as mayor", sources: [wp-santa-maria-la-antigua-del-darien]}
+    note: "Both places are linked to him; only Darién carries the year 1514."
+  - key: charles-v-isabella-wedding-day
+    question: "Did Charles V and Isabella of Portugal marry on 10 or 11 March 1526?"
+    about: [{event: marriage-of-charles-v-and-isabella-1526}]
+    field: date
+    claims:
+      - {value: "10 March 1526", sources: [wp-charles-v-holy-roman-emperor], note: "They met on 10 March and married 'that very same night', just after midnight"}
+      - {value: "11 March 1526", sources: [wp-isabella-of-portugal], note: "'Just after midnight on 11 March', though its opening makes her queen from 10 March"}
+    note: "The event has the month only."
+  - key: charles-v-retired-to-yuste-year
+    question: "When did Charles V move to the Monastery of Yuste?"
+    about: [{person: charles-v-holy-roman-emperor}, {place: monastery-of-yuste}]
+    field: date
+    claims:
+      - {value: "1557", sources: [wp-charles-v-holy-roman-emperor], note: "He sailed from the Low Countries in September 1556 and reached Yuste in 1557"}
+      - {value: "1556", sources: [wp-monastery-of-yuste]}
+    note: "The record uses 1557."
+  - key: joanna-of-castile-confinement-place
+    question: "Where in Tordesillas was Joanna of Castile confined?"
+    about: [{person: joanna-of-castile}, {place: tordesillas}]
+    field: place
+    claims:
+      - {value: "The Royal Palace, since demolished", sources: [wp-joanna-of-castile]}
+      - {value: "The Santa Clara convent", sources: [wp-tordesillas], note: "The same article also says she was confined in the demolished royal palace and first buried in the convent"}
+    note: "The record links her to the town."
