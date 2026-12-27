@@ -1,0 +1,176 @@
+batch:
+  title: "Roman leaders: Gaius Marius"
+  requested: "Include Marius next, after Sulla and Cinna"
+  date: 2026-12-26
+
+# Built from the English Wikipedia articles on Gaius Marius (revision 1391610312), the Jugurthine War (1378624070), the
+# Cimbrian War (1391469425), the battles of Aquae Sextiae (1378114910) and Vercellae (1378115012), the March on Rome
+# (1380492292) and the place articles cited below.
+#
+# Left out:
+# - The "Marian reforms" of the army as an event: his article says specialists now dismiss them. His note says so.
+# - His tribunate (119 BC), praetorship (115) and Further Spain (114-113): named in his coverage note. A governorship under
+#   the realm "Roman Republic" would show him as leading Rome in those years.
+# - Minturnae, where he is often said to have been caught in 88 BC: the text of these articles says only that he was
+#   captured and got away, and names the town only in a painting's caption.
+# - Where he was buried: not in his article.
+# - His wife Julia, his son the younger Marius, Jugurtha and Catulus: not in the database. The notes name them.
+# - The Munich bust often called Marius is only "so-called", so the picture is a coin struck in his lifetime.
+
+sources:
+  - {key: wp-marius, title: "Gaius Marius (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gaius_Marius"}
+  - {key: wp-jugurthine-war, title: "Jugurthine War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Jugurthine_War"}
+  - {key: wp-cimbrian-war, title: "Cimbrian War (Wikipedia)", url: "https://en.wikipedia.org/wiki/Cimbrian_War"}
+  - {key: wp-battle-of-aquae-sextiae, title: "Battle of Aquae Sextiae (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Aquae_Sextiae"}
+  - {key: wp-battle-of-vercellae, title: "Battle of Vercellae (Wikipedia)", url: "https://en.wikipedia.org/wiki/Battle_of_Vercellae"}
+  - {key: wp-march-on-rome-88-bc, title: "March on Rome (88 BC) (Wikipedia)", url: "https://en.wikipedia.org/wiki/March_on_Rome_(88_BC)"}
+  - {key: wp-social-war-91-bc, title: "Social War (91–87 BC) (Wikipedia)", url: "https://en.wikipedia.org/wiki/Social_War_(91%E2%80%9387_BC)"}
+  - {key: wp-casamari-abbey, title: "Casamari Abbey (Wikipedia)", url: "https://en.wikipedia.org/wiki/Casamari_Abbey"}
+  - {key: wp-gafsa, title: "Gafsa (Wikipedia)", url: "https://en.wikipedia.org/wiki/Gafsa"}
+  - {key: wp-constantine-algeria, title: "Constantine, Algeria (Wikipedia)", url: "https://en.wikipedia.org/wiki/Constantine,_Algeria"}
+  - {key: wp-carthage, title: "Carthage (Wikipedia)", url: "https://en.wikipedia.org/wiki/Carthage"}
+  - {key: wp-numantia, title: "Numantia (Wikipedia)", url: "https://en.wikipedia.org/wiki/Numantia"}
+
+people:
+  - key: marius
+    name: Marius
+    type: Government
+    roles: [general]
+    sex: male
+    born: -157
+    born_estimated: true
+    died: -86
+    realm: Roman Republic
+    prominence: 4
+    sitelinks: 66
+    sitelinks_on: 2026-12-26
+    image_url: "https://upload.wikimedia.org/wikipedia/commons/a/a3/RRC_326.1_Gaius_Fundanius_depicting_Gaius_Marius_triumphator.png"
+    image_thumb: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/RRC_326.1_Gaius_Fundanius_depicting_Gaius_Marius_triumphator.png/500px-RRC_326.1_Gaius_Fundanius_depicting_Gaius_Marius_triumphator.png"
+    image_page: "https://commons.wikimedia.org/wiki/File:RRC_326.1_Gaius_Fundanius_depicting_Gaius_Marius_triumphator.png"
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read: life dates, seven consulships, the wars with Jugurtha and the Cimbri, the crisis of 100 BC, exile, return and death. Not captured: his tribunate, praetorship and governorship of Further Spain, his journey to Galatia (98 BC), and his wife Julia and son."
+    note: "Gaius Marius, Roman general and consul seven times, more than anyone else in the Republic. He beat Jugurtha, the Teutones and the Cimbri, then fell out with Sulla, fled to Africa, and came back to take Rome with Cinna. Uncle by marriage of Julius Caesar. The army reforms named after him are now widely doubted. The picture is a coin of 101 BC showing his triumph."
+    sources: [wp-marius]
+
+titles:
+  - {person: marius, title: Consul of Rome, realm: Roman Republic, from: -107, to: -107, note: "First consulship, with Lucius Cassius Longinus. The people then gave him the command against Jugurtha", sources: [wp-marius]}
+  - {person: marius, title: Consul of Rome, realm: Roman Republic, from: -104, to: -100, note: "Second to sixth consulships, five in a row, the first four to meet the threat from the Cimbri and Teutones", sources: [wp-marius]}
+  - {person: marius, title: Consul of Rome, realm: Roman Republic, from: -86, to: -86, note: "Seventh consulship, with Cinna, after an irregular election with no rivals. Died on 13 January, within a fortnight of taking office", sources: [wp-marius]}
+
+places:
+  - {key: casamari-abbey, name: Casamari Abbey, historical_name: Cereatae, kind: abbey, city: Veroli, region: Lazio, country: Italy, lat: 41.671, lng: 13.487, visitable: true, visit_site: "Casamari Abbey, on the site of Cereatae", sources: [wp-casamari-abbey]}
+  - {key: numantia, name: Numantia, kind: archaeological site, region: Soria, country: Spain, lat: 41.8096, lng: -2.4443, visitable: true, visit_site: "Numantia archaeological site", sources: [wp-numantia]}
+  - {key: gafsa, name: Gafsa, historical_name: Capsa, kind: city, region: Gafsa Governorate, country: Tunisia, lat: 34.4225, lng: 8.7842, visitable: true, sources: [wp-gafsa]}
+  - {key: constantine-algeria, name: Constantine, historical_name: Cirta, kind: city, region: Constantine Province, country: Algeria, lat: 36.35, lng: 6.6, visitable: true, visit_site: "Cirta National Museum", sources: [wp-constantine-algeria]}
+  - {key: carthage, name: Carthage, kind: ancient city, region: Tunis Governorate, country: Tunisia, lat: 36.8528, lng: 10.3233, visitable: true, visit_site: "Archaeological Site of Carthage, with the Baths of Antoninus", sources: [wp-carthage]}
+
+events:
+  - key: jugurthine-war
+    name: Jugurthine War
+    type: War
+    year: -111
+    end_year: -105
+    people: [{person: marius, role: Roman commander}, {person: sulla, role: took Jugurtha prisoner}]
+    prominence: 3
+    note: "Rome against Jugurtha, king of Numidia, in what is now Algeria and Tunisia. Marius took over the command in 107 BC. It ended when Bocchus of Mauretania handed Jugurtha to Sulla, then serving under Marius, and the two men quarrelled over the credit."
+    sources: [wp-jugurthine-war, wp-marius]
+  - key: marius-destroys-capsa-107-bc
+    name: Marius destroys Capsa
+    type: Sack
+    year: -107
+    place: gafsa
+    part_of: jugurthine-war
+    people: [{person: marius, role: Roman commander}]
+    prominence: 2
+    note: "Marius reached the town by a surprise march through the desert. It surrendered, but he killed the men, enslaved the rest and razed it."
+    sources: [wp-marius, wp-gafsa]
+  - key: triumph-of-marius-104-bc
+    name: Marius's triumph over Jugurtha
+    type: Ceremony
+    year: -104
+    place: rome
+    people: [{person: marius, role: celebrated}]
+    prominence: 2
+    note: "At the start of his second consulship Marius paraded the captive Jugurtha through Rome. Jugurtha died afterwards in the prison called the Tullianum."
+    sources: [wp-marius]
+  - key: cimbrian-war
+    name: Cimbrian War
+    type: War
+    year: -113
+    end_year: -101
+    people: [{person: marius, role: Roman commander}]
+    prominence: 4
+    note: "Rome against the migrating Cimbri, Teutones and Ambrones, who beat several Roman armies and threatened Italy itself. Marius was elected consul five years running and ended it."
+    sources: [wp-cimbrian-war, wp-marius]
+  - key: battle-of-aquae-sextiae-102-bc
+    name: Battle of Aquae Sextiae
+    type: Battle
+    year: -102
+    place: aix-en-provence
+    part_of: cimbrian-war
+    people: [{person: marius, role: victor}]
+    prominence: 3
+    note: "Marius destroyed the Teutones and Ambrones, under Teutobod, as they made for Italy. Aquae Sextiae is modern Aix-en-Provence; the exact field is not given."
+    sources: [wp-battle-of-aquae-sextiae, wp-marius]
+  - key: battle-of-vercellae-101-bc
+    name: Battle of Vercellae
+    type: Battle
+    year: -101
+    month: 7
+    place: vercelli
+    part_of: cimbrian-war
+    people: [{person: marius, role: victor}, {person: sulla, role: led cavalry}]
+    prominence: 3
+    note: "On 30 July, on the Raudine Plain, Marius and Catulus destroyed the Cimbri under Boiorix and ended the war."
+    sources: [wp-battle-of-vercellae, wp-marius]
+  - key: saturninus-crisis-100-bc
+    name: Marius puts down Saturninus
+    type: Rebellion
+    year: -100
+    place: rome
+    people: [{person: marius, role: consul}]
+    prominence: 2
+    note: "The tribune Saturninus and his ally Glaucia had a rival candidate killed. Marius, until then their ally, besieged Saturninus on the Capitoline on the Senate's orders. He surrendered, but a mob broke into the senate house and killed him there."
+    sources: [wp-marius]
+  - {key: social-war-91-bc, people: [{person: marius, role: Roman commander}, {person: sulla, role: Roman commander}], sources: [wp-social-war-91-bc]}
+  - {key: sullas-march-on-rome-88-bc, people: [{person: marius, role: driven out}], sources: [wp-march-on-rome-88-bc]}
+  - {key: cinna-takes-rome-87-bc, people: [{person: marius, role: victor}], sources: [wp-marius]}
+
+moments:
+  - {person: marius, role: born, place: casamari-abbey, year: -157, sources: [wp-marius, wp-casamari-abbey]}
+  - {person: marius, role: served, place: numantia, year: -134, sources: [wp-marius]}
+  - {person: marius, role: wintered, place: constantine-algeria, year: -107, sources: [wp-marius, wp-constantine-algeria]}
+  - {person: marius, role: exiled, place: carthage, year: -88, sources: [wp-marius]}
+  - {person: marius, role: died, place: rome, year: -86, sources: [wp-marius]}
+
+artworks:
+  - key: marius-sur-les-ruines-de-carthage-leon-cogniet
+    people: [{person: marius, role: subject}]
+    places: [{place: carthage, role: depicts}]
+
+discrepancies:
+  - key: jugurthine-war-start
+    question: When did the Jugurthine War start?
+    about: [{event: jugurthine-war}]
+    field: date
+    claims:
+      - {value: "111 BC", sources: [wp-jugurthine-war]}
+      - {value: "112 BC", sources: [wp-marius]}
+    note: "The record uses 111 BC, from the war's own article."
+  - key: marius-capsa-year
+    question: When did Marius take and destroy Capsa?
+    about: [{event: marius-destroys-capsa-107-bc}]
+    field: date
+    claims:
+      - {value: "End of 107 BC", sources: [wp-marius]}
+      - {value: "106 BC", sources: [wp-gafsa]}
+    note: "The record uses 107 BC, from the article on Marius."
+  - key: battle-of-vercellae-site
+    question: Where was the Battle of Vercellae fought?
+    about: [{event: battle-of-vercellae-101-bc}]
+    field: place
+    claims:
+      - {value: "In or near modern Vercelli, Piedmont", sources: [wp-battle-of-vercellae], note: "The traditional view"}
+      - {value: "In the Polesine, possibly near Rovigo", sources: [wp-battle-of-vercellae], note: "Historians who have the Cimbri follow the Adige from the Brenner Pass"}
+    note: "The record uses Vercelli, the traditional site."
