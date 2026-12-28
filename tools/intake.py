@@ -141,6 +141,8 @@ class Plan:
     open_discrepancies: list = field(default_factory=list)   # (record label, discrepancy) for records this batch touches
 
 
+# Wording in a note that means the sources tell it differently.
+RIVAL_ACCOUNTS = re.compile(r"\b(?:(?:accounts|sources|historians|versions) (?:differ|disagree|vary|conflict)|(?:other|some) (?:accounts|sources|historians) (?:say|claim|give|hold)|(?:some|others) (?:say|claim))\b", re.I)
 SECTIONS = ["sources", "places", "realms", "people", "events", "museums", "artworks", "links", "moments", "titles", "discrepancies", "log"]
 PLAN_GROUPS = SECTIONS + ["external"]   # the preview also lists external links, which live on records, not in a section
 REGIONS = ("Western Europe", "Northern Europe", "Eastern Europe", "Middle East and North Africa", "Sub-Saharan Africa",
@@ -646,6 +648,17 @@ def plan_files(world: World, docs: list[tuple[str, dict]]) -> Plan:
                 kind = next((kk for kk in ("person", "place", "event") if kk in a), None)
                 if kind:
                     ref(kind, a[kind], f"log `{k}`")
+
+    # A note that says accounts differ, on a record with no discrepancy, hides the rival versions: the site lists them
+    # under "Conflicting stories" only when each is a claim with its sources.
+    covered = {(kk, a[kk]) for _, d in docs for x in as_list(d.get("discrepancies")) for a in as_list(x.get("about")) for kk in ABOUT_KINDS if kk in a}
+    covered |= {(kk, a[kk]) for x in (world.discrepancies or {}).values() for a in x.get("about") or [] for kk in ABOUT_KINDS if kk in a}
+    for _, d in docs:
+        for kind, sect in (("person", "people"), ("place", "places"), ("event", "events"), ("artwork", "artworks")):
+            for x in as_list(d.get(sect)):
+                said = next((m.group(0) for f in ("note", "coverage_note") if (m := RIVAL_ACCOUNTS.search(str(x.get(f) or "")))), None)
+                if said and (kind, x.get("key")) not in covered:
+                    p.warnings.append(f"{kind} `{x.get('key')}`: its note says “{said}” but no discrepancy lists the versions: add one with a claim and sources for each")
 
     # Records already in the database that this batch changes or cites: show their open discrepancies,
     # so a new source gets checked against what's disputed. (Discrepancies written in this batch are listed above.)

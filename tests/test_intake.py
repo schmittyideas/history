@@ -324,6 +324,20 @@ def test_a_moment_year_must_be_a_year_not_a_full_date():
     assert "a life moment takes a year only" in text and "1135-12-01" in text and "use `1135`" in text, plan.errors
     assert "buried" not in text, plan.errors  # a plain year is fine
 
+def test_rival_accounts_in_a_note_need_a_discrepancy():
+    db = FakeDB(snapshot())
+    src = [{"key": "s", "title": "S", "url": "https://example.org/s"}]
+    person = {"key": "moctezuma", "name": "Moctezuma", "born": 1466, "died": 1520, "note": "Killed in 1520; accounts differ on how.", "sources": ["s"]}
+    batch = {"batch": {"title": "t"}, "sources": src, "people": [person]}
+    hit = lambda plan: [w for w in plan.warnings if "no discrepancy lists the versions" in w]
+    assert len(hit(intake.plan_files(intake.World(db), [("p.yaml", batch)]))) == 1
+    listed = {**batch, "discrepancies": [{"key": "moctezuma-death", "question": "How did he die?", "about": [{"person": "moctezuma"}],
+              "claims": [{"value": "Stoned", "sources": ["s"]}, {"value": "Stabbed", "sources": ["s"]}]}]}
+    assert not hit(intake.plan_files(intake.World(db), [("p.yaml", listed)]))
+    plain = {**batch, "people": [{**person, "note": "Killed in 1520."}]}
+    assert not hit(intake.plan_files(intake.World(db), [("p.yaml", plain)]))
+
+
 def test_discrepancies_are_stored_and_surfaced():
     db = FakeDB(snapshot())
     src = [{"key": "a", "title": "A"}, {"key": "b", "title": "B"}]
@@ -458,4 +472,4 @@ def test_uncertain_links():
     assert any("no note saying why" in w for w in intake.plan_files(intake.World(db), [("c.yaml", quiet)]).warnings)
 
 if __name__ == "__main__":
-    test_example_plans_and_applies(); test_errors_are_caught(); test_bad_dates_are_errors_not_crashes(); test_restdb_reads_every_page(); test_person_image_fields(); test_artworks(); test_person_coverage(); test_museums(); test_place_dates_and_builders(); test_titles(); test_realms(); test_realm_countries(); test_discrepancies_are_stored_and_surfaced(); test_external_links(); test_event_places(); test_event_month(); test_event_part_of(); test_uncertain_links(); print("\nALL TESTS PASSED")
+    test_example_plans_and_applies(); test_rival_accounts_in_a_note_need_a_discrepancy(); test_errors_are_caught(); test_bad_dates_are_errors_not_crashes(); test_restdb_reads_every_page(); test_person_image_fields(); test_artworks(); test_person_coverage(); test_museums(); test_place_dates_and_builders(); test_titles(); test_realms(); test_realm_countries(); test_discrepancies_are_stored_and_surfaced(); test_external_links(); test_event_places(); test_event_month(); test_event_part_of(); test_uncertain_links(); print("\nALL TESTS PASSED")

@@ -1,0 +1,43 @@
+# The rival accounts of Moctezuma II's death, one claim per version, for the site's "Conflicting stories" area.
+# Re-sends moctezuma-ii-killers (2026-12-27), which had put the indigenous versions together as "The Spaniards".
+# Checked against the three Wikipedia articles cited, on 2026-12-28. The accounts themselves (Díaz, the Florentine
+# Codex, Durán) were not read directly.
+batch:
+  title: Moctezuma II, conflicting stories
+
+discrepancies:
+  - key: moctezuma-ii-killers
+    question: "How did Moctezuma II die, and who killed him?"
+    about: [{person: moctezuma-ii}, {event: death-of-moctezuma-ii-1520}]
+    field: note
+    claims:
+      - value: "Hit by stones his own people threw"
+        note: "Spanish accounts. Bernal Díaz says three stones hit him as he spoke to the crowd, and that he then refused food and treatment."
+        sources: [wp-moctezuma-ii, wp-hernan-cortes, wp-la-noche-triste]
+      - value: "Killed by the Spaniards, who cast his body out of the palace"
+        note: "The Florentine Codex, written by indigenous scholars under the friar Bernardino de Sahagún"
+        sources: [wp-moctezuma-ii]
+      - value: "Stabbed to death by Cortés's men"
+        note: "An indigenous text and an informant used by the friar Diego Durán, who also gives the Spanish version"
+        sources: [wp-moctezuma-ii]
+      - value: "Found strangled in his palace"
+        note: "Other indigenous annals"
+        sources: [wp-moctezuma-ii]
+    note: "Not settled: his article says the details of his death are unknown."
+  - key: moctezuma-ii-death-day
+    question: "On what day did Moctezuma II die?"
+    about: [{person: moctezuma-ii}, {event: death-of-moctezuma-ii-1520}]
+    field: died
+    claims:
+      - {value: "29 June 1520", sources: [wp-moctezuma-ii], note: "His own article, which also gives it as the day Bernal Díaz says he spoke to the crowd"}
+      - {value: "1 July 1520", sources: [wp-hernan-cortes], note: "The article on Cortés"}
+    note: "The record uses 29 June."
+  - key: moctezuma-ii-crowned
+    question: "When was Moctezuma II crowned?"
+    about: [{person: moctezuma-ii}]
+    field: crowned
+    claims:
+      - {value: "1502", sources: [wp-moctezuma-ii], note: "Most documents and most historians"}
+      - {value: "24 May 1503", sources: [wp-moctezuma-ii], note: "The chronicler Fernando de Alva Cortés Ixtlilxóchitl"}
+      - {value: "15 July 1503", sources: [wp-moctezuma-ii], note: "Some historians, from the date carved on the Stone of the Five Suns"}
+    note: "The record starts his reign in 1502."
