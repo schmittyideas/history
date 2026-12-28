@@ -208,13 +208,13 @@ realms:
 A year and a place then name the realm it was in: the site's Place card says "In 1453, part of: Byzantine Empire · Ottoman Empire", and a country picked on the Explore page gathers every realm that covered it. Re-sending a realm's country updates its years and note; it never duplicates or removes a country.
 
 ### `discrepancies`
-Where sources disagree. Record both sides rather than silently picking one, so a later source can settle it.
+Where sources disagree: a date, a place, an attribution, or a whole story (how someone died, who built something). Record every version rather than silently picking one, so a later source can settle it. The site shows them under "Conflicting stories" on the page of each record in `about`, so write `question`, `value` and `note` for a visitor to read.
 | Field | Meaning |
 |---|---|
 | `key`, `question` | Required. The question is what's disputed |
 | `about` | Records it concerns: list of `{person: …}`, `{place: …}`, `{event: …}`, `{artwork: …}`, `{realm: …}` (a realm's key) |
 | `field` | Which field, if one: `born`, `died`, `date`, `place`, … |
-| `claims` | What each side says: list of `{value, sources, note}` |
+| `claims` | What each side says: list of `{value, sources, note}`, one per version. `note` says who tells it |
 | `note` | Context while it's open, e.g. which value the record uses for now |
 | `status` | `open` (default) or `resolved` |
 | `resolution` | What the database uses and why. Expected when resolved |
@@ -294,6 +294,7 @@ Before anything is applied, the preview lists every addition and update, and fla
 - a place without coordinates (it can't appear on the map)
 - a possible duplicate: a new person whose name and dates closely match someone already in the database
 - an open discrepancy on any record the batch touches (see `discrepancies`)
+- a note that says accounts or sources differ, on a record no discrepancy is about
 - a section name it doesn't recognise (a typo would otherwise be silently ignored)
 
 Nothing is written until you approve.

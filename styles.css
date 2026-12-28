@@ -369,6 +369,16 @@ body.x-full { overflow: hidden; }
 .xrows li.xsucc { display: block; }
 .xfam { gap: 3px 12px; }
 .xfam dd { overflow-wrap: anywhere; }
+/* Conflicting stories: a question the sources answer differently, each version with its links. */
+.conflicts { display: grid; gap: 6px; min-width: 0; }
+.conflict-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.conflict-list > .conflict, .xrows li.conflict { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; border-left: 3px solid var(--madder); padding-left: 10px; font-size: 14px; }
+.xrows li.conflict { margin-bottom: 6px; }
+.conflict-q { font-style: italic; overflow-wrap: anywhere; }
+.conflict-tag { margin-left: 6px; font-family: var(--mono); font-style: normal; font-size: 10.5px; color: var(--muted); }
+.conflict ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.conflict ul li { display: list-item; overflow-wrap: anywhere; }
+.conflict-src { font-size: 12.5px; color: var(--muted); }
 /* Succession: the title in small capitals over "← predecessor · successor →". */
 .succ { display: block; margin-bottom: 4px; overflow-wrap: anywhere; }
 .succ:last-child { margin-bottom: 0; }

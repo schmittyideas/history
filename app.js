@@ -71,8 +71,8 @@ async function loadData() {
       if (!raw.entities.length) throw new Error("no rows returned (check read policies)");
       // Titles (sql/007) are optional: without them the Year view just has no rulers to show.
       const optional = t => getAll(t).catch(() => []);
-      [raw.titles, raw.realms, raw.sources, raw.source_links, raw.artworks, raw.artwork_people, raw.artwork_places, raw.artwork_events, raw.external_links, raw.event_places, raw.museums, raw.realm_countries] = await Promise.all(
-        ["titles", "realms", "sources", "source_links", "artworks", "artwork_people", "artwork_places", "artwork_events", "external_links", "event_places", "museums", "realm_countries"].map(optional));
+      [raw.titles, raw.realms, raw.sources, raw.source_links, raw.artworks, raw.artwork_people, raw.artwork_places, raw.artwork_events, raw.external_links, raw.event_places, raw.museums, raw.realm_countries, raw.discrepancies] = await Promise.all(
+        ["titles", "realms", "sources", "source_links", "artworks", "artwork_people", "artwork_places", "artwork_events", "external_links", "event_places", "museums", "realm_countries", "discrepancies"].map(optional));
       return { source: "live", raw };
     } catch (e) {
       return { source: "snapshot", raw: window.HISTORY_SNAPSHOT || {}, error: e.message };
@@ -80,6 +80,9 @@ async function loadData() {
   }
   return { source: "snapshot", raw: window.HISTORY_SNAPSHOT || {}, error: c.supabaseUrl ? "no publishable key in config.js" : null };
 }
+
+// The fields of a discrepancy that are only about when: a birth year, the day of a battle, a reign's end.
+const DATE_FIELD = /^(born|died|date|from|to|founded|start|end|start_date|end_year|made|crowned|reign|reign end|title start|title end|terms|married|marriage year|countries)$/i;
 
 function indexData(raw) {
   // Films (artworks of kind "film") join the events: on the timeline's events lane, in the Year view and on every
@@ -202,6 +205,15 @@ function indexData(raw) {
     },
     // Where a record has an entry in another database (sql/015): the entertainment database for a film, and so on.
     externalFor: (type, key) => (raw.external_links || []).filter(l => l.record_type === type && l.record_key === key),
+    // Where sources disagree about a record (sql/005): each question with its rival claims, their sources looked up.
+    // How something happened comes before which day it happened, and settled questions come last.
+    conflictsFor: (type, key) => {
+      const byKey = Object.fromEntries((raw.sources || []).map(s => [s.key, s]));
+      const rank = d => (d.status === "resolved" ? 2 : 0) + (DATE_FIELD.test(d.field || "") ? 1 : 0);
+      return (raw.discrepancies || []).filter(d => (d.about || []).some(a => a[type] === key)).sort((a, b) => rank(a) - rank(b) || a.id - b.id)
+        .map(d => ({ ...d, claims: (d.claims || []).map(c => ({ ...c, sources: [c.sources || []].flat().map(k => byKey[k]).filter(Boolean) })) }));
+    },
+    realmKey: Object.fromEntries((raw.realms || []).map(r => [r.name, r.key])),
     // Raw artwork tables for the Explore page's Work card. Films are events on the timeline (above), but in Explore
     // they are works: filmArtworks are added to the Work card's index there.
     artworks: (raw.artworks || []).filter(w => w.kind !== "film"), filmArtworks: (raw.artworks || []).filter(w => w.kind === "film"),
@@ -1002,6 +1014,7 @@ function select(id) {
   box.append(
     h("div", { class: "kind", style: `color:${colorFor(p)}`, text: (p.type || "Person") + (db.marriedIn.has(id) ? " · married in" : "") }),
     h("h2", { text: p.name }), ...(personPicture(p) || []), dl,
+    ...conflictSection("person", p.key),
     ...workGallery(db.picturedWorks(id, "creator"), "Works in open museum collections", db),
     ...workGallery(db.picturedWorks(id, "subject"), "Shown in", db),
     h("button", { type: "button", class: "btn ghost", onclick: () => run(p.name, { pushTrail: true }), text: `Show ${p.name}'s family` })
@@ -1056,7 +1069,7 @@ function selectEvent(id) {
      ...externalRow("artwork", e.key),
      ["Sources", sourceLinks(db.sourcesFor("artwork", e.key))]]
       .forEach(([k, v]) => dl.append(h("dt", { text: k }), h("dd", {}, ...(Array.isArray(v) ? v : [v]))));
-    box.append(h("div", { class: "kind", style: "color:var(--madder)", text: "Film" }), h("h2", { text: e.name }), dl);
+    box.append(h("div", { class: "kind", style: "color:var(--madder)", text: "Film" }), h("h2", { text: e.name }), dl, ...conflictSection("artwork", e.key));
     drawMap();
     return;
   }
@@ -1077,7 +1090,7 @@ function selectEvent(id) {
    ["Sources", sourceLinks(db.sourcesFor("event", e.key))],
    ["Obsidian note", obsidianLink(e.obsidian_link)]]
     .forEach(([k, v]) => dl.append(h("dt", { text: k }), h("dd", {}, ...(Array.isArray(v) ? v : [v]))));
-  box.append(h("div", { class: "kind", style: "color:var(--madder)", text: e.type || "Event" }), h("h2", { text: e.name }), dl);
+  box.append(h("div", { class: "kind", style: "color:var(--madder)", text: e.type || "Event" }), h("h2", { text: e.name }), dl, ...conflictSection("event", e.key));
   drawMap();
 }
 
@@ -1118,6 +1131,7 @@ function selectPlace(id) {
   const dl = h("dl");
   rows.forEach(([k, v]) => dl.append(h("dt", {}, k), h("dd", {}, ...(Array.isArray(v) ? v : [v]))));
   box.append(h("div", { class: "kind", style: "color:var(--ink)", text: cap(pl.kind) || "Place" }), h("h2", { text: pl.name }), dl,
+    ...conflictSection("place", pl.key),
     h("p", { class: "hint", text: "Everything that happened here is listed in date order under the map." }));
   drawMap();
   diningNearby(pl, dl);
@@ -1232,6 +1246,26 @@ function sourceLinks(sources) {
     const label = wiki ? "Wikipedia: " + s.title.replace(/\s*\(Wikipedia\)\s*$/, "") : s.title;
     return s.url ? h("a", { class: "ext", href: s.url, target: "_blank", rel: "noopener", text: label + " ↗" }) : label;
   }));
+}
+
+// "Conflicting stories": every question the sources answer differently about a record, each version with who tells it
+// and its links, then what this site uses. Shared by the side panel, the Explore cards and the Year view's realm focus.
+const claimText = v => /^\d{4}-\d{2}-\d{2}$/.test(v) ? fmtDate(v) : /^-\d{1,4}$/.test(v) ? fmtYear(Number(v)) : String(v);
+function conflictItem(d) {
+  return h("li", { class: "conflict" }, h("div", { class: "conflict-q" }, d.question, d.status === "resolved" ? h("span", { class: "conflict-tag", text: "settled" }) : null),
+    h("ul", {}, ...d.claims.map(c => h("li", {}, h("b", { text: claimText(c.value) }), c.note ? `${/[.?!]$/.test(claimText(c.value)) ? "" : "."} ${c.note}` : null,
+      h("div", { class: "conflict-src" }, ...(c.sources.length ? sourceLinks(c.sources) : ["No source recorded"]))))),
+    d.resolution || d.note ? h("p", { class: "hint", text: d.resolution || d.note }) : null);
+}
+const conflictsTitle = ds => `Conflicting stories (${ds.length})`;
+function conflictSection(type, key) {
+  const ds = S.db.conflictsFor(type, key);
+  return ds.length ? [h("section", { class: "conflicts" }, h("h3", { class: "works-h", text: conflictsTitle(ds) }), h("ul", { class: "conflict-list" }, ...ds.map(conflictItem)))] : [];
+}
+// The same in an Explore card: the first two, and the rest when the card is expanded.
+function xConflicts(kind, type, key) {
+  const ds = S.db.conflictsFor(type, key);
+  return ds.length ? xSec(conflictsTitle(ds), xList(kind, ds, 2, conflictItem)) : null;
 }
 
 function obsidianLink(name) {
@@ -1906,6 +1940,8 @@ function renderYear() {
     gridFor(realm).append(card);
   });
   out.append(rulers);
+  // With a realm in focus, what the sources dispute about the realm itself (when it began or ended).
+  if (Y.realm) out.append(...conflictSection("realm", db.realmKey[Y.realm]));
   out.append(makersSection(a, b, single, label, realmCountry));
 
   // Events in the span, in date order.
@@ -2977,6 +3013,7 @@ function eventCard() {
       stars ? h("span", { class: "yrs", title: `Prominence ${e.prominence} of 5`, text: ` ${stars}` }) : null),
     wholes.length ? h("div", { class: "xsub" }, "Part of ", ...wholes.flatMap((w, i) => [i ? ", in " : null, xEvent(w)]).filter(Boolean)) : null,
     e.note ? h("p", { class: "xnote-text", text: e.note }) : null,
+    xConflicts("event", "event", e.key),
     parts.length ? xSec(`Events in it (${parts.length})`, xList("event", parts, 6, o => row2([xEvent(o), db.placeById[o.place_id] ? [" · ", xPlace(db.placeById[o.place_id])] : null].flat().filter(Boolean), xYear(o.start_year)))) : null,
     xSec("Who took part", ppl.length ? xChips("event", ppl.sort((a, b) => (b.person === main) - (a.person === main) || fame(b.person) - fame(a.person)), 8,
       x => h("span", { class: "xchip" }, xPerson(x.person), x.role ? h("span", { class: "yrs", text: ` ${x.role}` }) : null)) : h("p", { class: "hint", text: "Nobody linked yet." })),
@@ -3006,6 +3043,7 @@ function filmCard(e) {
     shows.length ? xSec("Shows", xList("event", shows, 5, o => row2(xEvent(o), xYear(o.start_year)))) : null,
     set.length ? xSec("Set in", xList("event", set, 5, pl => row2(xPlace(pl), cap(pl.kind || "")))) : null,
     shot.length ? xSec("Filmed at", xList("event", shot, 5, pl => row2(xPlace(pl), cap(pl.kind || "")))) : null,
+    xConflicts("work", "artwork", e.key),
     ext ? xSec("Elsewhere", h("p", { class: "xnote-text" }, ...ext[1])) : null,
     h("div", { class: "xfoot" }, "Sources: ", ...sourceLinks(db.sourcesFor("artwork", e.key)), " · ",
       h("button", { type: "button", class: "plink", onclick: toTimeline(() => revealEvent(e.id)), text: "See it on the timeline" })),
@@ -3033,6 +3071,7 @@ function placeCard() {
     h("div", { class: "xmap", id: "x-map" }),
     h("div", { class: "xborder", id: "x-border", hidden: "" }),
     xSec("What happened here", xList("place", happened, 6, x => row2(x.node, xYear(x.y)), "Nothing recorded here yet.")),
+    xConflicts("place", "place", pl.key),
     setHere.length ? xSec(`Films set here (${setHere.length})`, xList("place", setHere, 3, e => row2([xFilm(e),
       ...(db.portrayedIn(e).length ? [" · ", ...joinNodes(db.portrayedIn(e).slice(0, 3).map(p => xPerson(p)))] : [])], xYear(e.start_year)))) : null,
     films.length ? xSec(`Films shot here (${films.length})`, xList("place", films, 3, e => row2(xFilm(e), xYear(e.start_year)))) : null,
@@ -3276,6 +3315,7 @@ function personCard() {
     xSec("Succession", xList("person", db.successionOf(p.id), 3, s => h("li", { class: "xsucc" }, successionLine(s, xPerson)))),
     family.length ? xSec("Family", h("dl", { class: "xfam" }, ...familyRows(p.id, xPerson).flatMap(([k, v]) => [h("dt", { text: k }), h("dd", {}, ...v)]))) : null,
     evs.length ? xSec("Events", xList("person", evs, 5, x => row2([xEvent(x.event), x.role ? ` (${x.role})` : ""], xYear(x.event.start_year)))) : null,
+    xConflicts("person", "person", p.key),
     portrayed.length ? xSec(`Portrayed in (${portrayed.length})`, xList("person", portrayed, 4, f => row2(xFilm(f), xYear(f.start_year)))) : null,
     xSec("Places", new Set(stopsForPerson(p.id).map(s => s.place.id)).size >= 2
       ? h("button", { type: "button", class: "xexp xjourney", title: `Follow ${p.name}'s life stop by stop, full screen`, onclick: () => openJourney(p.id, "explore"), text: "Journey ⤢" }) : null,
@@ -3361,6 +3401,7 @@ function workCard() {
       m ? h("p", {}, "Now: ", m.museum_url || w.museum_url || m.website ? h("a", { class: "ext", href: w.museum_url || m.website, target: "_blank", rel: "noopener", text: m.name + " ↗" }) : m.name,
         m.city ? `, ${m.city}` : "", w.accession_number ? h("span", { class: "yrs", text: ` · ${w.accession_number}` }) : null) : null),
     subjects.length ? xSec("Shows", xChips("work", subjects, 6, o => h("span", { class: "xchip" }, xPerson(o)))) : null,
+    xConflicts("work", "artwork", w.key),
     after ? xSec("A copy of", h("p", {}, xWork(after))) : null,
     during.length ? xSec(`While it was made${C && during.some(e => inCountryEvent(e, C)) ? ` (${C} first)` : ""}`, xList("work", during, 4, e => row2([xEvent(e), db.placeById[e.place_id] ? [" · ", xPlace(db.placeById[e.place_id])] : null], fmtYear(e.start_year)))) : null,
     w.note ? h("p", { class: "xnote-text", text: w.note }) : null,

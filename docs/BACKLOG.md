@@ -1,6 +1,6 @@
 # History Timeline backlog
 
-Last updated 2026-12-26 · Board: [GitHub Project](https://github.com/users/schmittyideas/projects/1)
+Last updated 2026-12-28 · Board: [GitHub Project](https://github.com/users/schmittyideas/projects/1)
 
 One list of bugs, tasks and ideas for the site, the data and the tooling.
 
@@ -182,6 +182,13 @@ Source: Ty, 2026-10-08.
 `type: enhancement` · `area: site` · `status: done` · `issue: #310`
 
 The Explore search, the Timeline search and the Year form each remember their last five searches in this browser (newest first, a repeat moves to the top) and offer them in a small list under the box when it is focused and empty. Picking one (click, or arrow keys and Enter) runs it again; Clear forgets them. Source: Ty, 2026-10-30. Done 2026-10-30.
+
+#### [P2] Conflicting stories on person, event, place and work pages
+`type: enhancement` · `area: site` · `status: done`
+
+Where sources disagree, the page now lists each question, every version with who tells it and its links, and what the record uses. Moctezuma II's death has its four versions apart, plus the day of his death and his crowning. CLAUDE.md has the rule for recording them, and the preview warns when a note says accounts differ but no entry lists them. Done 2026-12-28.
+Next: eleven older notes say accounts differ with no entry, among them Cuauhtémoc's execution, La Malinche's birthplace and the Cholula massacre.
+Source: project request, 2026-12-28.
 
 #### [P3] Roman dictators and consuls count as leaders of Rome
 `type: enhancement` · `area: site` · `status: done`
