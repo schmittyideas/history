@@ -1,6 +1,6 @@
 # History Timeline backlog
 
-Last updated 2026-12-28 · Board: [GitHub Project](https://github.com/users/schmittyideas/projects/1)
+Last updated 2027-01-02 · Board: [GitHub Project](https://github.com/users/schmittyideas/projects/1)
 
 One list of bugs, tasks and ideas for the site, the data and the tooling.
 
@@ -145,6 +145,13 @@ Batch 14 (55 pre-1500 masters, sculptors, major architects and graphic artists, 
 Source: Ty, 2026-10-10.
 
 ## Done
+
+#### [P2] Catherine of Aragon, Arthur and Flodden
+`type: enhancement` · `area: data` · `status: done`
+
+Catherine and Arthur, Prince of Wales went from bare records to lives with places and events: her birthplace, both marriages, the 1513 regency, her letter from Woburn, the 1529 hearing and the houses she was sent to. 13 conflicting stories, among them what killed Arthur and whether she made the speech to the troops. Done 2027-01-02.
+Left out: her other pregnancies, her patronage of scholars, and the Earl of Surrey, who won Flodden and isn't in the database. The header of `inbox/2027-01-02-catherine-arthur-flodden.yaml` has the full list.
+Source: Ty, 2027-01-02.
 
 #### [P2] Battlefields: where each battle was fought, and what you can visit
 `type: enhancement` · `area: data` · `status: done`
