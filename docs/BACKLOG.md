@@ -76,6 +76,12 @@ Source: Ty, 2026-10-08.
 Part 1 (Charles V, his parents, Isabella of Portugal and Oviedo) and part 2 (the Americas: Cortés, Las Casas, Pizarro, Moctezuma II, Cuauhtémoc, Atahualpa, Magellan and Elcano) went in on 2026-12-27. Part 2 left out Almagro, Manco Inca, Cuitláhuac, Lapulapu, Balboa and the later Inca resistance. Possible next batches of about 100–150 rows each: Philip II's Spain (El Escorial, Alba, John of Austria, Lepanto, the Dutch revolt); the Golden Age (Cervantes, Garcilaso, Teresa of Ávila, Loyola). Robert Goodwin's book is source `goodwin-spain-2015`; only pages 2–4 have been read, so citing more needs passages with page numbers.
 Source: Ty, 2026-12-27 (reading about Spain in the 1500s).
 
+#### [P3] The Mexican treasure: fill in the envoys and the missing stops
+`type: task` · `area: data` · `status: ready`
+
+The treasure Cortés sent Charles V, its stops (Seville, Valladolid, Tordesillas, Brussels, Mechelen) and the people recorded as seeing it went in on 2027-01-02. Left: Francisco de Montejo and Puertocarrero as people; the nuncio Giovanni Ruffo and the Venetian ambassador Cornaro, who have no English Wikipedia article; where Henry VIII was shown pieces in 1522; and reading Las Casas, Oviedo and Ruffo in the original.
+Source: project request, 2027-01-02.
+
 #### [P3] Period emblems for realms, with today's flag as context
 `type: enhancement` · `area: data` · `status: ready` · `issue: #27`
 
