@@ -1,0 +1,266 @@
+batch:
+  title: "Catherine of Aragon, Arthur and Flodden"
+  requested: "Add Catherine of Aragon, the Battle of Flodden, her letter from Woburn and her speech to the troops; find out more about her first husband and why he died"
+  date: 2027-01-02
+
+# All three were already in the database as bare records (york-tudor, scotland and english-royal-families-3b), so
+# this batch updates those keys and adds their places, events and conflicting stories.
+#
+# Checked on 2027-01-02. Read as full text from Wikipedia: Catherine of Aragon (revision 1394081577), Arthur, Prince
+# of Wales (1394260494), the parts of Battle of Flodden used here (1377060654), St Laurence's Church, Tickenhill
+# Palace, Buckden Towers and the Alcalá palace. Every other source was read through a stored copy that gives a
+# summary, not the full page. The original letters, Peter Martyr's letter and Guy's, Cunningham's, Tremlett's and
+# Fox's books were not read: their views are as the cited pages report them. Arthur's sitelinks are the 49 other
+# language links on his English article plus English itself, because Wikidata is blocked here.
+#
+# Left out:
+# - Her landing at Plymouth on 2 October 1501 and the stop at Baynard's Castle: no place record yet; in notes only.
+# - Her pregnancies other than Mary I, the Field of the Cloth of Gold and the Evil May Day appeal.
+# - The Earl of Surrey, who won Flodden, and the other commanders: not in the database yet.
+# - Prince of Wales as a title row: no other Prince of Wales has one, so it is in Arthur's note.
+# - Artwork records for the two portraits: their pictures are links on the person.
+# - Warwick Castle as her intended destination in 1513: in the march's note only.
+
+sources:
+  - {key: nationalarchives-katherine-1513, title: "Katherine of Aragon and an army for the North in 1513 (The National Archives)", url: "https://blog.nationalarchives.gov.uk/katherine-of-aragon-and-an-army-for-the-north-in-1513/"}
+  - {key: smithsonian-catherine-flodden-2020, title: "When Catherine of Aragon Led England's Armies to Victory Over Scotland (Smithsonian Magazine, 2020)", url: "https://www.smithsonianmag.com/history/when-catherine-aragon-led-englands-armies-victory-over-scotland-180975982/", author: Meilan Solly}
+  - {key: englishhistory-katharine-letter-1513, title: "Letter from Katharine of Aragon to King Henry VIII, 16 September 1513 (English History)", url: "https://englishhistory.net/tudor/letter/letter-katharine-aragon-husband-king-henry-viii-16-september-1513/"}
+  - {key: bho-letters-papers-1513-09-11, title: "Letters and Papers of Henry VIII: September 1513, 11-20 (British History Online)", url: "https://prod.british-history.ac.uk/node/88365"}
+  - {key: tudorsociety-death-of-arthur, title: "2 April: the death of Prince Arthur (The Tudor Society)", url: "https://www.tudorsociety.com/2-april-the-death-of-prince-arthur/"}
+  - {key: medievalists-arthur-tudor, title: "Arthur Tudor, Prince of Wales (Medievalists.net)", url: "https://www.medievalists.net/2013/08/arthur-tudor-prince-of-wales/"}
+  - {key: prendergast-blackfriars-2024, title: "'Inventions Invented against Me': The Five Catherines of Aragon at the Blackfriars Trial (2024)", url: "https://www.cambridge.org/core/product/9065323C32BCDE7F8DDC54D8B8549805/core-reader", author: Maria Teresa Micaela Prendergast}
+  - {key: wp-alcala-archiepiscopal-palace, title: "Archiepiscopal Palace of Alcalá de Henares (Wikipedia)", url: "https://en.wikipedia.org/wiki/Archiepiscopal_Palace_of_Alcal%C3%A1_de_Henares"}
+  - {key: wp-tickenhill-palace, title: "Tickenhill Palace (Wikipedia)", url: "https://en.wikipedia.org/wiki/Tickenhill_Palace"}
+  - {key: wp-dogmersfield-park, title: "Dogmersfield Park (Wikipedia)", url: "https://en.wikipedia.org/wiki/Dogmersfield_Park"}
+  - {key: wp-ludlow-castle, title: "Ludlow Castle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ludlow_Castle"}
+  - {key: wp-st-laurences-church-ludlow, title: "St Laurence's Church, Ludlow (Wikipedia)", url: "https://en.wikipedia.org/wiki/St_Laurence%27s_Church,_Ludlow"}
+  - {key: wp-durham-house-london, title: "Durham House, London (Wikipedia)", url: "https://en.wikipedia.org/wiki/Durham_House,_London"}
+  - {key: wp-blackfriars-london, title: "Blackfriars, London (Wikipedia)", url: "https://en.wikipedia.org/wiki/Blackfriars,_London"}
+  - {key: wp-the-more, title: "The More (Wikipedia)", url: "https://en.wikipedia.org/wiki/The_More"}
+  - {key: wp-elsyng-palace, title: "Elsyng Palace (Wikipedia)", url: "https://en.wikipedia.org/wiki/Elsyng_Palace"}
+  - {key: wp-ampthill, title: "Ampthill (Wikipedia)", url: "https://en.wikipedia.org/wiki/Ampthill"}
+  - {key: wp-buckden-towers, title: "Buckden Towers (Wikipedia)", url: "https://en.wikipedia.org/wiki/Buckden_Towers"}
+  - {key: wp-kimbolton-castle, title: "Kimbolton Castle (Wikipedia)", url: "https://en.wikipedia.org/wiki/Kimbolton_Castle"}
+  - {key: kimbolton-castle-site, title: "Kimbolton Castle (official site)", url: "https://kimboltoncastle.com/"}
+
+people:
+  - key: catherine-of-aragon
+    house: Trastámara
+    note: "Youngest daughter of Isabella and Ferdinand of Spain. Married Arthur, Prince of Wales in 1501, was widowed within five months, served as her father's ambassador to England in 1507 (the first known woman ambassador in Europe), and married Henry VIII on 11 June 1509. Regent in 1513, when the English beat the Scots at Flodden. She never accepted the annulment of 1533. Mother of Mary I. Baptised Catalina; she signed herself Katherine, Katharine, Katherina or Katharina, and her tomb reads Katharine."
+    image_url: https://upload.wikimedia.org/wikipedia/commons/6/6b/Catherine_of_Aragon_%281485-1536%29.jpg
+    image_thumb: https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Catherine_of_Aragon_%281485-1536%29.jpg/500px-Catherine_of_Aragon_%281485-1536%29.jpg
+    image_page: https://commons.wikimedia.org/wiki/File:Catherine_of_Aragon_(1485-1536).jpg
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read in full: birth, both marriages, the 1513 regency, the 1529 hearing, the houses she was sent to, death and burial. Not captured: her pregnancies other than Mary I, her patronage of Vives and the scholars, and her portraits."
+    sources: [wp-catherine-of-aragon]
+  - key: arthur-prince-of-wales
+    realm: England
+    prominence: 2
+    sitelinks: 50
+    sitelinks_on: 2027-01-02
+    note: "Eldest son of Henry VII and Elizabeth of York, and heir to the throne: Prince of Wales from 1489. Married Catherine of Aragon on 14 November 1501 and died at Ludlow Castle on 2 April 1502, aged 15, of an illness no one has identified. His death made his brother Henry the heir. No illness is reported before his marriage."
+    image_url: https://upload.wikimedia.org/wikipedia/commons/6/69/Anglo-Flemish_School%2C_Arthur%2C_Prince_of_Wales_%28Granard_portrait%29_-004.jpg
+    image_thumb: https://upload.wikimedia.org/wikipedia/commons/6/69/Anglo-Flemish_School%2C_Arthur%2C_Prince_of_Wales_%28Granard_portrait%29_-004.jpg
+    image_page: https://commons.wikimedia.org/wiki/File:Anglo-Flemish_School,_Arthur,_Prince_of_Wales_(Granard_portrait)_-004.jpg
+    image_license: Public domain
+    coverage: partly
+    coverage_note: "Article read in full: birth, marriage, Ludlow, death, burial and the theories about his death. Not captured: his tutors, household, offices as a child and the 1498 entry to Coventry."
+    sources: [wp-arthur-prince-of-wales]
+
+places:
+  - {key: archbishops-palace-alcala, name: "Archbishop's Palace, Alcalá de Henares", kind: palace, city: Alcalá de Henares, region: Community of Madrid, country: Spain, lat: 40.482435, lng: -3.369649,
+     founded: 1209, built_by: "Archbishop Rodrigo Ximénez de Rada", visitable: true, visit_site: "The Antiquarium, an open-air museum inside the walls, entered through Tower XIV",
+     note: "Catherine of Aragon was born here in 1485. A fire in 1939 destroyed two thirds of the palace.", sources: [wp-alcala-archiepiscopal-palace, wp-catherine-of-aragon]}
+  - {key: tickenhill-palace, name: Tickenhill Palace, historical_name: Tickenhill Manor, kind: palace, city: Bewdley, region: Worcestershire, country: England, lat: 52.3734, lng: -2.3176,
+     note: "Arthur's manor, where he married Catherine of Aragon by proxy in 1499 and where the couple stayed for a month on the way to Ludlow. Remodelled in 1738; some timbers from the 1460s remain.", sources: [wp-tickenhill-palace, wp-arthur-prince-of-wales]}
+  - {key: dogmersfield-park, name: Dogmersfield Park, kind: country house, city: Dogmersfield, region: Hampshire, country: England, lat: 51.258346, lng: -0.896029,
+     visitable: true, visit_site: "Four Seasons Hotel Hampshire (a hotel, in the later Georgian house)",
+     note: "The Bishops of Bath and Wells had a palace here, where Arthur and Catherine of Aragon first met on 4 November 1501.", sources: [wp-dogmersfield-park, wp-arthur-prince-of-wales]}
+  - {key: ludlow-castle, visit_site: "Ludlow Castle, a ruin open to visitors",
+     note: "Seat of the Council of Wales and the Marches. Arthur, Prince of Wales set up house here with Catherine of Aragon and died here on 2 April 1502.", sources: [wp-ludlow-castle, wp-arthur-prince-of-wales]}
+  - {key: st-laurences-church-ludlow, name: "St Laurence's Church, Ludlow", kind: church, city: Ludlow, region: Shropshire, country: England, lat: 52.36833, lng: -2.71861,
+     visitable: true, visit_site: "St Laurence's Church (free); look for Arthur at prayer in the west window of the nave",
+     note: "Arthur's body lay here before the journey to Worcester. His bowels, politely called his heart, were buried in the choir in a lead box, noted in 1723 as dug up not long before.", sources: [wp-st-laurences-church-ludlow, wp-arthur-prince-of-wales]}
+  - {key: worcester-cathedral, visit_site: "Worcester Cathedral (King John's tomb; Prince Arthur's tomb and chantry)", sources: [wp-arthur-prince-of-wales]}
+  - {key: durham-house-london, name: Durham House, kind: house, city: London, region: Greater London, country: England, lat: 51.50998, lng: -0.12261,
+     visitable: false, note: "The Bishop of Durham's house on the Strand. Catherine of Aragon lived here, short of money and close to a prisoner, between her two marriages. The last ruins were cleared in the reign of George III.", sources: [wp-durham-house-london, wp-catherine-of-aragon]}
+  - {key: buckingham, name: Buckingham, kind: town, region: Buckinghamshire, country: England, lat: 51.995, lng: -0.986,
+     note: "Catherine of Aragon had reached here on her way north when news came of the victory at Flodden in September 1513.", sources: [nationalarchives-katherine-1513, wp-catherine-of-aragon]}
+  - {key: woburn-abbey, note: "In 1513 a Cistercian abbey, from which Catherine of Aragon wrote to Henry VIII about Flodden. The abbey was dissolved in 1538; the house there now is later.", sources: [wp-woburn-abbey, wp-catherine-of-aragon]}
+  - {key: blackfriars-priory-london, name: "Blackfriars Priory, London", kind: priory, city: London, region: City of London, country: England, lat: 51.512, lng: -0.104,
+     founded: 1276, founded_estimated: true, ended: 1538, visitable: false,
+     note: "The Dominican priory that gave Blackfriars its name. The court on Henry VIII's marriage to Catherine of Aragon sat here in 1529. Coordinates are for the district.", sources: [wp-blackfriars-london, prendergast-blackfriars-2024]}
+  - {key: the-more-rickmansworth, name: The More, kind: palace, city: Rickmansworth, region: Hertfordshire, country: England, lat: 51.634014, lng: -0.438408,
+     ended: 1661, visitable: false, note: "Cardinal Wolsey's house until Henry VIII took it in 1531. Catherine of Aragon was sent here that winter. Nothing is left above ground.", sources: [wp-the-more, wp-catherine-of-aragon]}
+  - {key: elsyng-palace, name: Elsyng Palace, kind: palace, city: London, region: Greater London, country: England, lat: 51.672385, lng: -0.063448,
+     visitable: false, note: "In Enfield, in what are now the grounds of Forty Hall. Catherine of Aragon was kept here from September 1532 to February 1533. Only buried remains survive.", sources: [wp-elsyng-palace, wp-catherine-of-aragon]}
+  - {key: ampthill-castle, name: Ampthill Castle, kind: castle, city: Ampthill, region: Bedfordshire, country: England, lat: 52.0263, lng: -0.4906,
+     built_by: "Sir John Cornwall, later Lord Fanhope", visitable: true, visit_site: "Katherine's Cross in Ampthill Great Park, on the castle site",
+     note: "Built in the 15th century. Catherine of Aragon was living here when her marriage was annulled in May 1533. Coordinates are the town's; the park is just north of its centre.", sources: [wp-ampthill, wp-catherine-of-aragon]}
+  - {key: buckden-towers, name: Buckden Towers, historical_name: Buckden Palace, kind: palace, city: Buckden, region: Cambridgeshire, country: England, lat: 52.29417, lng: -0.2525,
+     visitable: true, visit_site: "The grounds of Buckden Towers; the buildings are not open",
+     note: "Palace of the Bishops of Lincoln, with a great brick tower of 1475. Catherine of Aragon was kept here from July 1533 to May 1534.", sources: [wp-buckden-towers, wp-catherine-of-aragon]}
+  - {key: kimbolton-castle, lat: 52.2964, lng: -0.3884, visitable: true, visit_site: "Kimbolton Castle, now a school, open to the public twice a year",
+     note: "Catherine of Aragon was moved here in spring 1534, kept to one room, and died on 7 January 1536. The castle was largely rebuilt between 1690 and 1720.", sources: [wp-kimbolton-castle, kimbolton-castle-site]}
+  - {key: branxton-church, name: "St Paul's Church, Branxton", kind: church, city: Branxton, region: Northumberland, country: England, lat: 55.6309, lng: -2.1683,
+     visitable: true, visit_site: "The church, on the road from Branxton village to the Flodden monument",
+     note: "Some of the dead of Flodden were buried here, and James IV's body is said to have rested here. Only the chancel arch is medieval; the rest dates from 1849. Coordinates are the village's.", sources: [wp-battle-of-flodden]}
+  - {key: flodden-battlefield, visit_site: "The 1910 monument and the signposted battlefield trail, reached from Branxton village", sources: [wp-battle-of-flodden]}
+
+links:
+  - {spouse: arthur-prince-of-wales, to: catherine-of-aragon, year: 1501, sources: [wp-arthur-prince-of-wales]}
+
+titles:
+  - {person: catherine-of-aragon, title: Regent of England, realm: England, from: 1513-06-11, to: 1513,
+     note: "Governor of the Realm and Captain General while Henry VIII was at war in France; she held it for six months.", sources: [wp-catherine-of-aragon]}
+
+events:
+  - {key: proxy-marriage-of-arthur-and-catherine-1499, name: "Proxy marriage of Arthur and Catherine of Aragon", type: Marriage, date: 1499-05-19, place: tickenhill-palace, prominence: 1,
+     people: [{person: arthur-prince-of-wales, role: groom}, {person: catherine-of-aragon, role: "bride (by proxy)"}],
+     note: "The Spanish ambassador Rodrigo de Puebla stood in for Catherine, who was still in Spain.", sources: [wp-arthur-prince-of-wales, wp-catherine-of-aragon]}
+  - {key: arthur-and-catherine-meet-1501, name: "Arthur and Catherine of Aragon meet", type: Ceremony, date: 1501-11-04, place: dogmersfield-park, prominence: 1,
+     people: [{person: arthur-prince-of-wales, role: groom}, {person: catherine-of-aragon, role: bride}, {person: henry-vii-of-england, role: "father of the groom"}],
+     note: "She had landed at Plymouth on 2 October. They had written to each other in Latin for years, but found they pronounced it too differently to talk.", sources: [wp-arthur-prince-of-wales, wp-dogmersfield-park]}
+  - {key: marriage-of-arthur-and-catherine-1501, name: "Marriage of Arthur and Catherine of Aragon", type: Marriage, date: 1501-11-14, place: old-st-pauls-cathedral, prominence: 3,
+     people: [{person: arthur-prince-of-wales, role: groom}, {person: catherine-of-aragon, role: bride}],
+     note: "Both were 15. The match sealed an alliance between England and Spain.", sources: [wp-arthur-prince-of-wales, wp-catherine-of-aragon]}
+  - {key: death-of-arthur-prince-of-wales-1502, name: "Death of Arthur, Prince of Wales", type: Death, date: 1502-04-02, place: ludlow-castle, prominence: 3,
+     places: [{place: st-laurences-church-ludlow, role: "lay in church", note: "Carried here on 23 April"}, {place: worcester-cathedral, role: burial, note: "Taken there from 25 April"}],
+     people: [{person: arthur-prince-of-wales, role: died}, {person: catherine-of-aragon, role: "widowed; ill but recovered"}, {person: henry-viii-of-england, role: became heir}],
+     note: "Husband and wife both fell ill in March. His death made the future Henry VIII heir to the throne.", sources: [wp-arthur-prince-of-wales, wp-catherine-of-aragon]}
+  - {key: marriage-of-henry-viii-and-catherine-1509, name: "Marriage of Henry VIII and Catherine of Aragon", type: Marriage, date: 1509-06-11, place: greenwich-palace, prominence: 3,
+     people: [{person: henry-viii-of-england, role: groom}, {person: catherine-of-aragon, role: bride}],
+     note: "A private ceremony in the friars' church beside the palace. It needed the pope's permission, because she was his brother's widow.", sources: [wp-catherine-of-aragon]}
+  - {key: catherine-of-aragon-marches-north-1513, name: "Catherine of Aragon marches north", type: Military, year: 1513, month: 9, place: buckingham, part_of: war-of-the-league-of-cambrai, prominence: 2,
+     places: [{place: richmond-palace, role: start, note: "She was here on 8 September, sending for armour"}],
+     people: [{person: catherine-of-aragon, role: regent}],
+     note: "With Henry in France and the Scots over the border, the regent raised a reserve army in the Midlands and set out to join it, heavily pregnant. Papers in the National Archives suggest she was making for Warwick Castle. The speech she is said to have made to the troops is doubted.", sources: [nationalarchives-katherine-1513, smithsonian-catherine-flodden-2020, wp-catherine-of-aragon]}
+  - {key: battle-of-flodden-1513, people: [{person: catherine-of-aragon, role: "regent of England"}],
+     places: [{place: branxton-church, role: burials, note: "Some of the dead were buried here"}], sources: [wp-battle-of-flodden]}
+  - {key: catherine-of-aragon-letter-from-woburn-1513, name: "Catherine of Aragon's letter to Henry VIII after Flodden", type: Letter, date: 1513-09-16, place: woburn-abbey, prominence: 2,
+     people: [{person: catherine-of-aragon, role: author}, {person: henry-viii-of-england, role: recipient}, {person: james-iv-of-scotland, role: "his coat was sent"}],
+     note: "She sent Henry, then besieging Tournai, a piece of the dead James IV's coat for his banners. She had thought of sending the body itself, but \"Englishmen's hearts would not suffer it\". She asked how James should be buried, and said she was leaving on a pilgrimage to Walsingham.", sources: [englishhistory-katharine-letter-1513, wp-battle-of-flodden, wp-catherine-of-aragon, bho-letters-papers-1513-09-11]}
+  - {key: blackfriars-legatine-court-1529, name: "Catherine of Aragon at the Blackfriars court", type: Trial, date: 1529-06-21, place: blackfriars-priory-london, prominence: 3,
+     people: [{person: catherine-of-aragon, role: respondent}, {person: henry-viii-of-england, role: petitioner}],
+     note: "Before the pope's legates, Wolsey and Campeggio, she knelt to Henry, defended their marriage, asked for the case to go to Rome, and walked out. The pope later recalled the case.", sources: [prendergast-blackfriars-2024, wp-catherine-of-aragon]}
+
+moments:
+  - {person: catherine-of-aragon, role: born, place: archbishops-palace-alcala, year: 1485, sources: [wp-catherine-of-aragon]}
+  - {person: catherine-of-aragon, role: lived, place: tickenhill-palace, year: 1501, sources: [wp-arthur-prince-of-wales]}
+  - {person: catherine-of-aragon, role: lived, place: ludlow-castle, year: 1502, sources: [wp-catherine-of-aragon]}
+  - {person: catherine-of-aragon, role: lived, place: durham-house-london, sources: [wp-catherine-of-aragon]}
+  - {person: catherine-of-aragon, role: lived, place: the-more-rickmansworth, year: 1531, sources: [wp-catherine-of-aragon]}
+  - {person: catherine-of-aragon, role: lived, place: hatfield-hertfordshire, year: 1532, sources: [wp-catherine-of-aragon]}
+  - {person: catherine-of-aragon, role: lived, place: elsyng-palace, year: 1532, sources: [wp-catherine-of-aragon]}
+  - {person: catherine-of-aragon, role: lived, place: ampthill-castle, year: 1533, sources: [wp-catherine-of-aragon]}
+  - {person: catherine-of-aragon, role: lived, place: buckden-towers, year: 1533, sources: [wp-catherine-of-aragon]}
+  - {person: arthur-prince-of-wales, role: lived, place: ludlow-castle, year: 1493, sources: [wp-arthur-prince-of-wales]}
+  - {person: arthur-prince-of-wales, role: died, place: ludlow-castle, year: 1502, sources: [wp-arthur-prince-of-wales]}
+  - {person: arthur-prince-of-wales, role: heart buried, place: st-laurences-church-ludlow, year: 1502, sources: [wp-st-laurences-church-ludlow]}
+
+discrepancies:
+  - key: arthur-prince-of-wales-cause-of-death
+    question: "What killed Arthur, Prince of Wales, five months after his wedding?"
+    about: [{person: arthur-prince-of-wales}, {event: death-of-arthur-prince-of-wales-1502}]
+    claims:
+      - {value: Sweating sickness, sources: [tudorsociety-death-of-arthur, wp-arthur-prince-of-wales, wp-catherine-of-aragon], note: "His biographer Sean Cunningham: Arthur looked well at the wedding and took part in Maundy Thursday rites nine days before he died, the disease could kill within hours, sickness kept people from his funeral, and Catherine was ill too."}
+      - {value: "Tuberculosis (consumption)", sources: [wp-arthur-prince-of-wales, medievalists-arthur-tudor], note: "A suggestion the sources report without naming who made it"}
+      - {value: Testicular cancer, sources: [tudorsociety-death-of-arthur], note: "The historian John Guy, who says it could also explain why the marriage was not consummated"}
+      - {value: "A mild form of cystic fibrosis, then a chest infection", sources: [tudorsociety-death-of-arthur], note: "The medical anthropologist Kyra Kramer, who thinks it would explain why reports of his health differ"}
+      - {value: Plague or influenza, sources: [wp-arthur-prince-of-wales], note: "Also suggested, without a name"}
+      - {value: Pneumonia or diabetes, sources: [tudorsociety-death-of-arthur, medievalists-arthur-tudor], note: "Also suggested, without a name"}
+    note: "Not settled. A report of the time blamed \"a malign vapour which proceeded from the air\"."
+  - key: arthur-and-catherine-consummation
+    question: "Was the marriage of Arthur and Catherine of Aragon consummated?"
+    about: [{person: arthur-prince-of-wales}, {person: catherine-of-aragon}, {person: henry-viii-of-england}, {event: marriage-of-arthur-and-catherine-1501}, {event: annulment-of-henry-viii-and-catherine}]
+    claims:
+      - {value: "No", sources: [wp-catherine-of-aragon, wp-arthur-prince-of-wales, tudorsociety-death-of-arthur], note: "Catherine, who maintained it until her death, and her governess Elvira Manuel"}
+      - {value: "Yes", sources: [wp-arthur-prince-of-wales, wp-catherine-of-aragon], note: "Henry VIII, seeking an annulment. It rested on Arthur's words the morning after, that he had been \"in the midst of Spain last night\", which modern historians generally dismiss as a boy's boast."}
+    note: "Never proved. Henry's case for ending his own marriage to her turned on it."
+  - key: arthur-prince-of-wales-birth-day
+    question: "On which day was Arthur, Prince of Wales born?"
+    about: [{person: arthur-prince-of-wales}]
+    field: born
+    claims:
+      - {value: "19 September 1486", sources: [wp-arthur-prince-of-wales], note: "His article gives 19/20 September"}
+      - {value: "20 September 1486", sources: [wp-arthur-prince-of-wales], note: "The same article puts the birth at about 1 am on the night of 19/20 September, and has him turn 15 on 20 September 1501"}
+    note: "The record uses 20 September."
+  - key: catherine-of-aragon-1513-speech
+    question: "Did Catherine of Aragon make a rousing speech to the troops in 1513?"
+    about: [{person: catherine-of-aragon}, {event: catherine-of-aragon-marches-north-1513}, {event: battle-of-flodden-1513}]
+    claims:
+      - {value: "Yes: she told them to defend their land, and that English courage surpassed all other nations'", sources: [smithsonian-catherine-flodden-2020, wp-catherine-of-aragon], note: "Peter Martyr d'Anghiera, who was in Valladolid in Spain and had the story second-hand. Her Wikipedia article accepts it."}
+      - {value: "No: the speech is almost certainly invented", sources: [smithsonian-catherine-flodden-2020], note: "Her biographer Giles Tremlett, who adds that it may still catch the spirit of the moment. Many historians share the doubt."}
+      - {value: "She probably spoke, but perhaps not so stirringly", sources: [smithsonian-catherine-flodden-2020], note: "Her biographer Julia Fox"}
+    note: "Not settled. The speech is not entered as an event of its own."
+  - key: catherine-of-aragon-flodden-news-place
+    question: "Where was Catherine of Aragon when she heard of the victory at Flodden?"
+    about: [{person: catherine-of-aragon}, {event: catherine-of-aragon-marches-north-1513}, {place: buckingham}, {place: woburn-abbey}]
+    field: place
+    claims:
+      - {value: At or near Buckingham, sources: [nationalarchives-katherine-1513, smithsonian-catherine-flodden-2020, wp-catherine-of-aragon], note: "The National Archives, and her article"}
+      - {value: Woburn Abbey, sources: [wp-battle-of-flodden], note: "The article on the battle, which has the herald Thomas Hawley bring her the first news and the king's coat there"}
+      - {value: "With an army 100 miles from London", sources: [bho-letters-papers-1513-09-11, wp-catherine-of-aragon], note: "An Italian newsletter of the time"}
+    note: "The record uses Buckingham. All agree that she wrote to Henry from Woburn on 16 September."
+  - key: catherine-of-aragon-regency-start
+    question: "When did Catherine of Aragon become regent in 1513?"
+    about: [{person: catherine-of-aragon}]
+    field: from
+    claims:
+      - {value: "11 June 1513", sources: [wp-catherine-of-aragon], note: "The day Henry appointed her, in her article"}
+      - {value: "30 June 1513", sources: [nationalarchives-katherine-1513], note: "The National Archives, for the start of her rule"}
+    note: "The record uses 11 June."
+  - key: catherine-of-aragon-ampthill-stay
+    question: "When was Catherine of Aragon at Ampthill Castle?"
+    about: [{person: catherine-of-aragon}, {place: ampthill-castle}]
+    claims:
+      - {value: "February to July 1533", sources: [wp-catherine-of-aragon], note: "Her article, which then sends her to Buckden"}
+      - {value: "1531 to 1533", sources: [wp-ampthill], note: "The town's article, which then sends her to Kimbolton"}
+    note: "The record uses 1533."
+  - key: catherine-of-aragon-moved-to-kimbolton
+    question: "In which month of 1534 was Catherine of Aragon moved to Kimbolton?"
+    about: [{person: catherine-of-aragon}, {place: kimbolton-castle}, {place: buckden-towers}]
+    claims:
+      - {value: April 1534, sources: [wp-kimbolton-castle], note: "The castle's article"}
+      - {value: May 1534, sources: [wp-catherine-of-aragon, wp-buckden-towers], note: "Her article and that of Buckden Towers"}
+  - key: catherine-of-aragon-cause-of-death
+    question: "Was Catherine of Aragon poisoned?"
+    about: [{person: catherine-of-aragon}]
+    claims:
+      - {value: "Poisoned", sources: [wp-catherine-of-aragon], note: "Rumours at the time, which blamed Gregory di Casale, Anne Boleyn or Henry. They grew when a black growth was found on her heart."}
+      - {value: "Cancer", sources: [wp-catherine-of-aragon], note: "Modern medical experts, who explain the black heart this way"}
+    status: resolved
+    resolution: "Cancer. Her article says modern medical experts agree that it, not poison, discoloured her heart."
+  - key: catherine-of-aragon-last-letter
+    question: "Did Catherine of Aragon write a last letter to Henry VIII as she was dying?"
+    about: [{person: catherine-of-aragon}, {person: henry-viii-of-england}]
+    claims:
+      - {value: "Yes: it forgives him, commends Mary to him, and ends \"mine eyes desire you above all things\"", sources: [wp-catherine-of-aragon], note: "The traditional account; its wording varies between sources"}
+      - {value: "The letter may not be genuine", sources: [wp-catherine-of-aragon], note: "Its authenticity has been questioned, though not the attitude it shows"}
+  - key: james-iv-fate-at-flodden
+    question: "Did James IV really die at Flodden?"
+    about: [{person: james-iv-of-scotland}, {event: battle-of-flodden-1513}]
+    claims:
+      - {value: "Yes: his body was found on the field", sources: [wp-battle-of-flodden], note: "Lord Dacre found it. Hall's Chronicle says two captured Scottish courtiers recognised it at Berwick."}
+      - {value: "He left the field and was killed between Duns and Kelso", sources: [wp-battle-of-flodden], note: "A legend recorded by Lindsay of Pitscottie"}
+      - {value: "He escaped and went on pilgrimage; the body was Lord Bonhard's", sources: [wp-battle-of-flodden], note: "A story told by John Lesley"}
+      - {value: "He escaped; the body may have been Lord Elphinstone's", sources: [wp-battle-of-flodden], note: "A rumour reported by George Buchanan"}
+    note: "The record has him killed in the battle. The article calls the survival stories legends."
+  - key: flodden-scottish-losses
+    question: "How many Scots died at Flodden?"
+    about: [{event: battle-of-flodden-1513}]
+    claims:
+      - {value: "About 5,000", sources: [wp-battle-of-flodden], note: "George Buchanan, 1582, from lists made in the Scottish counties"}
+      - {value: "About 10,000", sources: [wp-battle-of-flodden], note: "A French account written just after the battle, Henry VIII and Brian Tuke"}
+      - {value: "12,000", sources: [wp-battle-of-flodden], note: "William Knight, writing on 20 September 1513; Edward Hall, thirty years later, says at least 12,000"}
+      - {value: "17,000", sources: [wp-battle-of-flodden], note: "A plaque on the victor's monument at Thetford"}
+      - {value: "18,000 or 20,000", sources: [wp-battle-of-flodden], note: "Italian newsletters"}
+  - key: flodden-scottish-army-size
+    question: "How large was the Scottish army in the Flodden campaign?"
+    about: [{event: battle-of-flodden-1513}]
+    claims:
+      - {value: "About 30,000", sources: [wp-battle-of-flodden], note: "The battle's article, on the invasion"}
+      - {value: "42,000, down to about 34,000 by the day of battle", sources: [wp-battle-of-flodden], note: "The same article, on the battle"}
+      - {value: "60,000", sources: [wp-battle-of-flodden], note: "Brian Tuke, an English royal clerk, at the time"}
+    note: "The record says about 34,000."
